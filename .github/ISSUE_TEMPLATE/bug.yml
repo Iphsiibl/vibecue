@@ -1,0 +1,30 @@
+name: 报告问题 / Report a bug
+description: 页面、复制、翻译或进度异常 / Report a UI, copying, translation, or progress issue
+body:
+  - type: markdown
+    attributes:
+      value: |
+        中英文任选其一。提交前请从文字、日志和截图中移除密钥、项目私密信息和个人资料。
+
+        Write in Chinese or English. Remove secrets, private project details, and personal data from text, logs, and screenshots.
+  - type: textarea
+    id: steps
+    attributes:
+      label: 如何复现？ / How can we reproduce it?
+      description: 从哪个模板开始？依次做了什么？ / Which template did you open and what did you do next?
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 预期和实际结果 / Expected and actual results
+      placeholder: |
+        例如，切换到英文后应留在第 3 步，实际回到了第 1 步。
+        For example, switching to English returned me to step 1 instead of staying on step 3.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: 设备、浏览器和页面语言 / Device, browser, and site language
+      placeholder: iPhone · Safari · English

@@ -1,0 +1,35 @@
+name: 提议新场景 / Suggest a use case
+description: 新增或改进提示词和工作流 / Suggest or improve a prompt or workflow
+body:
+  - type: markdown
+    attributes:
+      value: |
+        中英文任选其一。请用虚构数据举例，删去密钥、私人代码和个人信息。
+
+        Write in Chinese or English. Use fictional examples and remove secrets, private code, and personal data.
+  - type: textarea
+    id: task
+    attributes:
+      label: 想完成什么？ / What are you trying to do?
+      description: 哪一步容易卡住或返工？ / Where do you get stuck or have to redo work?
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: 怎样算完成？ / How would you check the result?
+      placeholder: |
+        例如，切换排序后，已收藏的书仍保持选中。
+        For example, changing the sort order keeps saved books selected.
+  - type: dropdown
+    id: format
+    attributes:
+      label: 适合哪种形式？ / Which format would help?
+      options:
+        - 独立提示词 / Standalone prompt
+        - 多步工作流 / Workflow
+        - 都可以 / Either
+  - type: input
+    id: related
+    attributes:
+      label: 相关模板名称或链接 / Related template name or link
