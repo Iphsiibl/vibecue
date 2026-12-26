@@ -6,12 +6,12 @@
 
 Pick a task below and use the copy button on its code block. Add your goal and constraints above the prompt before sending it to your coding assistant. For a workflow, verify each step before moving on. Open any title in the app to customize the prompt and save progress.
 
-| [Workflows](#all-workflows) · 9 | [Standalone prompts](#all-prompts) · 24 |
+| [Workflows](#all-workflows) · 12 | [Standalone prompts](#all-prompts) · 32 |
 | --- | --- |
 | [Build an MVP from scratch](#mvp) · [Prototype an interaction](#creative) | [Scope the first release](#single-mvp) · [Choose your tech stack](#single-stack) · [Design a lean data model](#single-model) · [Build a clickable prototype](#single-prototype) |
 | [Extend an existing app](#feature) · [Integrate an AI feature](#api) | [Define a feature request](#single-change) · [Trace an unfamiliar feature](#single-trace) · [Keep older data working](#single-migrate) · [Replace mocks with an API](#single-api) |
 | [Find and fix a bug](#debug) · [Fix a performance bottleneck](#performance) | [Pinpoint the root cause](#single-debug) · [Diagnose a sluggish page](#single-performance) · [Track down a race condition](#single-race) · [Debug a failing CI build](#single-ci) |
-| [Design a responsive page](#ui) | [Polish the visual hierarchy](#single-polish) · [Build from a screenshot](#single-reference) · [Fix the mobile layout](#single-mobile) · [Fill gaps in UI feedback](#single-states) |
+| [Design a responsive page](#ui) · [Design a landing page](#web-design) · [Redesign an existing page](#ui-redesign) · [Unify a product’s UI](#ui-system) | [Polish the visual hierarchy](#single-polish) · [Build from a screenshot](#single-reference) · [Fix the mobile layout](#single-mobile) · [Fill gaps in UI feedback](#single-states) · [Give text room to breathe](#single-spacing) · [Give color a clear role](#single-color) · [Redesign the hero section](#single-hero) · [Unify imagery and icons](#single-assets) · [Make motion explain change](#single-motion) · [Make dashboards scannable](#single-dashboard) · [Simplify a long form](#single-form) · [Critique a page design](#single-ui-review) |
 | [Refactor in small steps](#refactor) | [Add missing edge cases](#single-tests) · [Review the current diff](#single-review) · [Untangle a complex function](#single-refactor) · [Narrow the code search](#single-context) |
 | [Deploy a static site](#release) | [Prepare a chat handoff](#single-handoff) · [Write a tested README](#single-readme) · [Check release readiness](#single-release) · [Write clear release notes](#single-changelog) |
 
@@ -475,6 +475,156 @@ Check the primary interaction and restart control on narrow and wide screens. Re
 Check the full experience from first visit through completion, restart, and exit. Try a fresh session, phone rotation, backgrounding and resuming, and interrupted touch input. Check that visitors can continue, that restart clears prior state, and that resource use stays stable.
 Suggest the simplest way to share. If viewers need to recreate the result, store only the non-sensitive parameters needed to rebuild the scene. Verify it in a fresh session. Do not publish or send anything without authorization.
 Provide a repeatable walkthrough, devices tested, and untested conditions. Use observed feedback to select one follow-up change and state the intended benefit. Without real feedback, suggest one neutral user testing question.
+```
+
+[↑ Back to index](#index)
+
+<a name="web-design"></a>
+
+### [Design a landing page ↗](https://iphsiibl.github.io/vibecue/?lang=en#web-design)
+
+Build a distinctive product site and guide visitors from their first impression to a useful action.
+
+**Example task** · Build a warm, quiet site for a pottery studio. First-time visitors should see what they can make, how long a class takes, and which sessions they can book.
+
+#### 1 · Set the focus
+
+> Describe what you offer, who should visit, and where they should click. A feeling is enough to describe the style.
+
+```text
+Lead the visual design and implementation of this landing page. Review the brand materials, real copy, imagery, and destination links. Identify the biggest question a visitor needs answered before deciding. Write a specific headline that answers it, a supporting sentence, and a button label that names the outcome.
+Consider two compositions using the same content. Describe what draws attention first and how the eye reaches the action. Choose one based on the product and available assets. Translate the desired mood into type, space, color, and the balance of text and imagery. Pick a recurring detail inspired by the product.
+Start with a short design proposal. Only ask questions that affect the direction. Flag missing facts and never invent reviews or sales figures.
+```
+
+#### 2 · Build the hero
+
+> Share product images, a recording, or brand fonts. If assets are scarce, describe how the product actually works.
+
+```text
+Implement a working first screen in the existing stack. Align navigation, headline, and primary action to a clear grid. Tune line length and weight using the real headline, keep meaningful phrases together, and make the main action legible against every background.
+Show the value of the product directly. Preserve the subject and texture in physical product shots. For software, show a real action and its result. If assets are missing, use original typography or a working miniature demo built from available content. Omit unrelated decoration.
+Preview the hero on a wide screen and phone. Adjust visual weight, crop, and button position. Share the preview location and list any assets that still need replacing.
+```
+
+#### 3 · Connect the page
+
+> Add real prices, audience details, and booking or purchase links. Share only material that can appear in public.
+
+```text
+Complete the page in the order visitors are likely to ask questions. Answer one real question per section with a demo, process image, close-up, or compact comparison. Cut repeated claims and vary the layout to suit the content.
+Carry the hero alignment and signature detail through the page. Vary section width and the rhythm of images and text. Optimize images and reserve space while they load. Connect navigation and primary actions to real destinations, with clear hover, keyboard focus, pending, success, and failure states.
+Follow the main action to its destination or a safe test result. Flag missing endpoints. Do not fake a successful booking or submit a real order.
+```
+
+#### 4 · Test and refine
+
+> If possible, ask a first-time visitor what the page offers and watch where they click first.
+
+```text
+Review the whole page with identical real content on desktop and mobile. Zoom out to judge emphasis and pacing. At normal size, inspect headline breaks, image sharpness, reading comfort, and how easy it is to spot the main action. Try a slow hero image, a longer headline, and enlarged text.
+Use touch or the keyboard to try the main action and recover from a failure. Based on what you observe, fix the two biggest obstacles to understanding and acting, then retest under the same conditions.
+Show before-and-after evidence and interaction results. Separate measured facts, aesthetic judgments, and questions for actual visitors. If rendering is unavailable, provide a reproducible review procedure.
+```
+
+[↑ Back to index](#index)
+
+<a name="ui-redesign"></a>
+
+### [Redesign an existing page ↗](https://iphsiibl.github.io/vibecue/?lang=en#ui-redesign)
+
+Find visual friction in a screenshot or live page, refine the design, and protect existing behavior.
+
+**Example task** · Our order dashboard feels cramped and the filters overpower the orders. Help support staff spot pending orders while preserving sorting, bulk actions, and active filters.
+
+#### 1 · Read the screen
+
+> “It feels cramped” is enough. Share the page or a screenshot and point out what people should notice first.
+
+```text
+Review the current screen before editing. Describe what draws attention first and second, then compare that order with the main user task. If you can run the page, record the starting view and key behaviors at the same window size. With only a screenshot, flag dimensions and behavior you cannot verify.
+Rank up to three visual problems. For each, identify the location, visible evidence, effect on the task, and a way to tell whether the change worked. For instance, a filter and the main action may look equally prominent because they use the same color.
+List the information, controls, state, and brand details that must survive the redesign. Keep personal taste separate from usability defects.
+```
+
+#### 2 · Try a local change
+
+> Pick one detail you want to keep. If you have a reference, point to the specific element you like.
+
+```text
+Design two alternatives for the highest-impact area using identical copy and data. Keep the layout in one and change type, spacing, and emphasis. In the other, regroup elements or change the reading order to bring the main task forward.
+Compare visual appeal, information density, and effort for users. Recommend one direction and implement a preview of that area. Explain the visible decisions, including the size relationship between headings and body text, spacing within and between groups, and which action gets the accent color.
+Compare before and after at the original dimensions. Record the rules worth reusing and components that might be affected. Keep the preview local to this area.
+```
+
+#### 3 · Refine the full page
+
+> After the preview, describe what feels easier and what still looks awkward. You can continue without more feedback.
+
+```text
+Apply the successful local changes to this page, using feedback to correct anything overdone. Align content edges and separate unrelated groups. Tune line length, line height, paragraph gaps, and heading levels. Keep labels close to their fields.
+Reserve the main accent for priority actions and keep status colors meaningful. Optically align icons with text. Review hover, pressed, focus, disabled, and error states. Remove borders and shadows that add no useful separation.
+Reuse existing styles and components. Preserve data handling, routing, keyboard order, and access to every action. Check nearby screens for unintended global styling changes.
+```
+
+#### 4 · Retest the redesign
+
+> Include the original screenshot and one common action. For data-heavy pages, share a sanitized long row.
+
+```text
+Repeat the original task with the same window, content, and interactions. Revisit each priority issue and show what changed with matching views or measurements. Check that extra spacing has not pushed key controls out of sight or made routine information much harder to reach.
+Try both a narrow screen and a short desktop window. Test long copy, empty results, and error feedback. Recheck affected filters, back navigation, dialogs, keyboard controls, and retained state. Repair regressions from this redesign and retest.
+Deliver a concise comparison, changed files, and unverified cases. If visual preferences still differ, propose one specific change worth comparing next.
+```
+
+[↑ Back to index](#index)
+
+<a name="ui-system"></a>
+
+### [Unify a product’s UI ↗](https://iphsiibl.github.io/vibecue/?lang=en#ui-system)
+
+Turn mismatched pages into shared type, color, and component rules that future screens can reuse.
+
+**Example task** · The course list, details, and signup form feel like different sites. Use the detail page typography and colors while keeping the compact list and form error messages.
+
+#### 1 · Compare screens
+
+> Share two or three screens or routes. Pick a favorite and explain why, or let the assistant choose a baseline.
+
+```text
+Compare representative screens at the same viewport width. Inspect headings, body text, buttons, forms, and navigation. Trace differences to component and style definitions. Without code access, record visible differences and mark the causes as unverified.
+List up to five inconsistencies that most affect the visual impression or learned behavior. Distinguish intentional variation from accidental drift. A table and an article may need different line spacing, while the same action should remain recognizable.
+Pick a baseline area and explain how it reflects the product. Identify brand details to keep, components to unify first, and deliberate exceptions. Leave files unchanged for now.
+```
+
+#### 2 · Set visual rules
+
+> Share any brand colors or font requirements. A description like “calmer” or “more approachable” also helps.
+
+```text
+Derive a small set of visual rules from the baseline and existing code. Choose type sizes, weights, and line heights for page titles, section headings, body text, and supporting copy. Demonstrate hierarchy, wrapping, and reading width with the longest actual title and a real paragraph.
+Name colors by purpose for text, surfaces, dividers, primary actions, and status feedback. Check readability against each background. Define the relationship between spacing within groups, between groups, and at page edges. Explain when to use compact or spacious layouts.
+Map these decisions onto existing theme or style variables first. Give concrete values, a before-and-after comparison for one component, and one exception. Keep only rules used by the current screens.
+```
+
+#### 3 · Update components
+
+> Start with a common control like a button, field, or search bar. Name any screens to leave untouched.
+
+```text
+Implement the selected rules with the current styling system. Migrate the most reused control on one representative screen. Inspect it before updating a second screen with a different content density. Keep the framework and business interfaces intact.
+Make action priority consistent and cover relevant default, focus, disabled, busy, and error states. Preserve event handlers, form semantics, keyboard behavior, and theme switching. Retain compact variants where the task requires them.
+Review other uses of shared styles and contain changes to the intended pages. Remove duplicate rules only after confirming there are no remaining references. Summarize migrated and outstanding areas.
+```
+
+#### 4 · Verify and document
+
+> Choose a task that spans screens, such as finding a course, viewing its details, signing up, and returning.
+
+```text
+Run one complete cross-page task. Compare the screens side by side at equal widths for heading hierarchy, alignment, action meaning, and status feedback. Repeat at phone width, with long text, and in another theme if one already exists. Check that deliberate density differences and interaction feedback remain intact.
+Fix styling leaks, clipping, or incorrect component usage introduced by this migration. Provide matching views or measurements and identify unverified states.
+Leave one real usage example in the existing component gallery or docs. Explain how a new screen should select styles and when exceptions apply. If no gallery exists, add a short note without introducing new documentation tooling.
 ```
 
 [↑ Back to index](#index)
@@ -959,6 +1109,166 @@ Review the commits and actual diff across the requested range. Combine revisions
 Write concise Markdown release notes for users. Group entries into new features, changes to existing behavior, fixes, and upgrade notes. Skip empty sections. Explain who is affected and what they can do now. For breaking changes, include any steps to take before upgrading and how to verify the result.
 
 Add a short, separate checklist for maintainers linking key changes to commits or files. Use performance numbers only when measured. Leave the date off unreleased versions.
+```
+
+[↑ Back to index](#index)
+
+<a name="single-spacing"></a>
+
+### [Give text room to breathe ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-spacing)
+
+Fix dense paragraphs, awkward line lengths, and tight spacing while keeping actions in reach.
+
+**Example task** · Instructions in the prompt dialog run together. Make them easy to scan and keep Copy within reach on a laptop.
+
+> Point out the hardest passage to read. Include your longest real sample and the actions that must stay visible.
+
+```text
+Open the densest view and inspect the rendered font, line length, line height, and paragraph gaps. Look at headings, hints, body text, and actions together. Identify which two levels are hard to distinguish. Limit changes to this area and reuse the existing type and spacing scales.
+
+Keep related text close and separate groups. Limit the reading width, break text into meaningful paragraphs, and check Chinese punctuation and English wrapping separately. Avoid global tracking changes or shrinking body text. Use one source for reading and editing so visual spacing never changes the copied text.
+
+Compare the same long passage on a wide screen, a short laptop screen, and a phone. Verify that both ends are reachable, the footer covers no text, and controls work with enlarged text. Report key style values before and after, actual results, and any checks you could not run.
+```
+
+[↑ Back to index](#index)
+
+<a name="single-color"></a>
+
+### [Give color a clear role ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-color)
+
+Keep the brand recognizable while improving contrast, action hierarchy, and status cues.
+
+**Example task** · Orange is everywhere in my app. Make Generate stand out and keep links, warnings, and selected items distinct.
+
+> Name the brand color to keep and one action to emphasize. A screenshot of the busiest view helps.
+
+```text
+Sample the colors actually rendered on this page. Group them by background, surfaces, body text, secondary content, primary action, and status. Identify competing accents and preserve a distinctive brand cue. Inspect a grayscale view to see whether tone and weight still communicate the hierarchy.
+
+Consolidate similar colors in existing style variables and reserve the strongest accent for the primary action. Reinforce selection, success, and errors with text, shapes, or outlines. Keep changes scoped so identical values used for different purposes can evolve independently.
+
+Measure contrast for body text, secondary labels, and focus rings against their rendered backgrounds. Check hover, selection, and errors. Repeat in dark mode if supported. List key color pairs before and after, measured results, and remaining issues.
+```
+
+[↑ Back to index](#index)
+
+<a name="single-hero"></a>
+
+### [Redesign the hero section ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-hero)
+
+Show what the product does with a clear headline, a credible visual, and one obvious next step.
+
+**Example task** · Our tool helps photographers deliver client galleries. Show a real gallery and let visitors explore a sample.
+
+> Describe your audience, the outcome you can deliver, and where the button should lead. Include a real example if available.
+
+```text
+Redesign the opening screen. In plain language, state who the product helps and what they can accomplish. Choose a compelling visual, such as actual output, a key interaction, or the product in use. Let the shape of the asset and its visual focus guide the placement of the headline. Explain the choice briefly, then implement it.
+
+Lead with a short outcome and use one supporting line to address the main hesitation. Emphasize one working action and give secondary links less weight. Use existing brand type and colors to connect the headline breaks, image focal point, and button. Never invent customers, metrics, or quotes.
+
+Inspect desktop and mobile screenshots for readable copy and a visible subject. Follow the primary action and report where it leads. Only claim conversion gains with measured experiment results.
+```
+
+[↑ Back to index](#index)
+
+<a name="single-assets"></a>
+
+### [Unify imagery and icons ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-assets)
+
+Choose informative visuals and bring consistency to crops, composition, and icon strokes.
+
+**Example task** · Our guesthouse photos have different proportions and the amenity icons vary in weight. Show daylight and space while keeping each room accurate.
+
+> Share available photos, illustrations, or an asset directory. Identify one strong reference and subjects that must stay visible.
+
+```text
+Review the photos, illustrations, and icons on this page. Explain what each communicates. Choose one strong brand reference and identify its composition, lighting, palette, or line quality. Remove redundant decoration and use the key placements to show actual product features or appearance.
+
+Prefer existing assets or material cleared for use. For missing images, provide a specific shot or illustration brief and aspect ratio. Mark empty slots clearly and never pass a mockup off as the real product. Implement consistent containers, focal crops, icon strokes, and optical sizes. Give informative images useful alt text and hide decorative images from screen readers.
+
+Reserve space to prevent layout shifts. Check the subject, sharpness, and failed loads at narrow and wide widths. List asset paths and outstanding needs.
+```
+
+[↑ Back to index](#index)
+
+<a name="single-motion"></a>
+
+### [Make motion explain change ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-motion)
+
+Show where content went, let people act again immediately, and respect reduced motion.
+
+**Example task** · After I drag a task into Done, I often lose track of it. Make the landing spot clear and let me undo immediately.
+
+> Describe the view before and after an action and the moment you wonder whether it worked.
+
+```text
+Find the point where someone is most likely to lose track of what changed. Sketch the starting state, transition, and final state. Identify what should stay still and what needs attention. Use motion only to explain a cause or show where something went.
+
+Implement a short transition using the existing motion conventions. Choose timing based on travel distance and how frequently the action repeats. Acknowledge input immediately and show success only after confirmation. Allow reversal mid-transition. Prevent queued animations, layout jumps, and lost focus. For reduced motion, use a static highlight or a text cue.
+
+Test rapid repeats, undo, a failed request, and keyboard input. Check that the final view matches the data. Include a short recording or replay steps and identify any untested cases.
+```
+
+[↑ Back to index](#index)
+
+<a name="single-dashboard"></a>
+
+### [Make dashboards scannable ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-dashboard)
+
+Organize metrics, tables, and filters so people can compare values and spot exceptions quickly.
+
+**Example task** · Support staff scan hundreds of refunds for approaching deadlines. Eight summary cards push all orders below the fold.
+
+> Name a question you ask every day. Provide a few sanitized rows and say which fields you compare side by side.
+
+```text
+Organize the dashboard around the first decision someone makes on arrival. Separate essential figures, supporting context, and occasional detail. Inspect the initial viewport with sanitized data at realistic volumes. Put frequently compared values in the same line of sight.
+
+Update the existing components. Combine redundant summaries and make it clear which filters apply to which results. Align numeric columns by place value and label units, time ranges, and comparison baselines. Use text or symbols to flag exceptions. Preserve sorting, filters, exports, drill-downs, and metric definitions.
+
+Check long names, large numbers, zeroes, and missing values. Compare visible row counts at the same viewport size and count the steps needed to locate an exception. Confirm that a narrow screen still shows which record each key number belongs to.
+```
+
+[↑ Back to index](#index)
+
+<a name="single-form"></a>
+
+### [Simplify a long form ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-form)
+
+Group fields in a natural order and help people find missing details, fix mistakes, and submit.
+
+**Example task** · Event attendees scroll past a full page of company details even when registering as individuals. Errors are hard to find after submission.
+
+> Describe a typical applicant, conditional questions, and any required fields that must stay mandatory.
+
+```text
+Walk through the form as a typical user. Identify fields people can fill out in sequence, details they must look up, and questions that depend on earlier answers. Group fields in the order people gather the information. Hide irrelevant groups only where existing business rules allow it. Keep required fields and the submission format intact.
+
+Update layout and copy. Keep labels visible after entry, size inputs to suggest the expected content, and place related fields together. Pair inline errors with a summary that links to each affected field. Make it clear when the next action submits the form. Preserve eligible input across section changes and validation failures.
+
+Test completion and a failed attempt followed by correction using both a keyboard and a phone. Check that the virtual keyboard and fixed footer leave the focused error visible. Use test data or simulated submissions and report what you observed.
+```
+
+[↑ Back to index](#index)
+
+<a name="single-ui-review"></a>
+
+### [Critique a page design ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-ui-review)
+
+Get precise visual annotations, explain their impact on use, and prioritize the next edits.
+
+**Example task** · My portfolio feels generic. Review only the opening screen and tell me what draws attention away from the work.
+
+> Share a screenshot or accessible page, the intended audience, the feeling you want, and a detail you want to keep.
+
+```text
+Review the visuals only. Leave code and design files unchanged. Look at the screenshot or rendered page and name the first three elements that attract attention. Compare that order with the page goal. If no visual is available, ask for the specific view and state you need.
+
+Identify one distinctive detail worth keeping. Give up to five annotations in order of impact. Locate each by region and visible copy. Describe the evidence, the effect on understanding or use, a specific edit, and a way to check it. Name the edges that should align or the group that should recede. Separate observations, taste, and assumptions that need testing.
+
+Finish with the order you would choose if limited to three edits. Explain what comes first and what can wait. Flag interaction and performance questions a screenshot cannot answer.
 ```
 
 [↑ Back to index](#index)
