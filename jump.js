@@ -19,8 +19,9 @@ const situations = [
 ]
 
 export function setupJump() {
-  const label = t('我现在遇到了…', 'I need help with…')
+  const label = t('按问题找', 'Find by issue')
   $('#jump').innerHTML = `
+    <a id="open-start" href="#start">${icon('rocket',16)}${t('新手起步','Quick start')}</a>
     <label>${icon('bulb', 16)}${label}${icon('down', 14)}
       <select id="jump-situation" aria-label="${label}">
         <option value="" disabled selected>${t('选择场景，打开对应工具', 'Choose a situation to open a tool')}</option>

@@ -1,0 +1,42 @@
+.guide-manual { --step-inset: 43px; overflow-wrap: anywhere }
+.guide-manual .guide-intro { color: #505461; margin-bottom: 25px }
+.guide-manual .guide-steps {
+  list-style: none; padding: 0; margin: 0; counter-reset: guide-step;
+  display: grid; gap: 21px;
+}
+.guide-manual .guide-steps li { counter-increment: guide-step; position: relative; padding-left: var(--step-inset) }
+.guide-manual .guide-steps li::before {
+  content: counter(guide-step); display: grid; place-items: center; position: absolute; top: 0; left: 0;
+  width: 27px; height: 27px; border-radius: 50%; font-size: 14px; font-weight: 650;
+  color: #bc3d11; background: var(--soft);
+}
+.guide-manual .guide-steps p { margin: 0; line-height: 1.8 }
+.guide-manual .guide-start {
+  display: inline-flex; align-items: center; justify-content: center; gap: 11px;
+  min-height: 44px; margin: 20px 0 28px var(--step-inset);
+}
+.guide-manual .guide-topics { border-top: 1px solid var(--line) }
+.guide-manual details { border-bottom: 1px solid var(--line) }
+.guide-manual summary {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
+  margin: 0; padding: 15px 1px; color: #343640; font-size: 15px; font-weight: 600;
+}
+.guide-manual summary:hover, .guide-manual details[open] summary { color: #be400e }
+.guide-manual summary:focus-visible { outline: 3px solid #ffac89; outline-offset: -3px; border-radius: 6px }
+.guide-manual details p { margin: 0 0 20px; max-width: 72ch }
+.guide-manual details a { color: #ba3b0d; text-decoration: underline; text-underline-offset: 3px }
+.guide-manual kbd { display: inline-block; text-align: center }
+.guide-manual .privacy { margin-top: 25px }
+.guide-manual .privacy p { margin: 5px 0 0; font-size: 14px; line-height: 1.8 }
+.guide-manual .guide-links { flex-wrap: wrap; margin-top: 14px }
+.guide-manual .guide-links > * { display: inline-flex; align-items: center; gap: 5px; min-height: 36px }
+.guide-manual .guide-links > :hover { text-decoration: underline; text-underline-offset: 4px }
+@media (max-width: 520px) {
+  .guide-manual { --step-inset: 35px }
+  .guide-manual .guide-intro { margin-bottom: 20px }
+  .guide-manual .guide-intro, .guide-manual .guide-steps p, .guide-manual details p { font-size: 14px }
+  .guide-manual .guide-steps { gap: 17px }
+  .guide-manual .guide-steps li::before { width: 24px; height: 24px; font-size: 13px }
+  .guide-manual .guide-start { display: flex; margin: 20px 0 24px }
+  .guide-manual .privacy { padding: 14px }
+}

@@ -6,6 +6,8 @@ import { clearDesign } from './design.js'
 import { presetPicker } from './preset-picker.js'
 import { presetText } from './data/presets.js'
 import { clearTools } from './toolkit.js'
+import { openStart, clearStart } from './start.js'
+import { guideBody } from './guide.js'
 
 const panel = $('#panel')
 const closeButton = `<button class="quiet locale" data-language aria-label="${t('Switch to English','切换到简体中文')}">${t('EN','中')}</button><button class="quiet" data-action="close" aria-label="${t('关闭','Close')}">${icon('close', 22)}</button>`
@@ -18,31 +20,15 @@ function show(type, content) {
   panel.querySelector('[data-action=close]').onclick = () => panel.close()
 }
 
+export function openFirst() {
+  openStart(show, closeButton)
+}
+
 export function openGuide() {
   show('guide', `<header class="panel-top">
       <div class="badge orange">${icon('book',23)}</div><h2 id="panel-title">${t('使用指南','Guide')}</h2>${closeButton}
     </header>
-    <div class="guide-body">
-      <h3>${t('01　先选工作流或独立提示词','01　Choose a workflow or a prompt')}</h3>
-      <p>${t('从零开发、修复 Bug 或追加需求，选工作流分步推进。只想审查改动、补测试或压缩上下文，选独立提示词。按 <b>/</b> 搜索，点击书签保存常用条目。','Pick a workflow for a new app, a bug fix, or a feature. Use a standalone prompt for a review, a test, or a handoff. Press <b>/</b> to search and bookmark items you use often.')}</p>
-      <h3>${t('02　用一个例子说明验收方式','02　Give one concrete example')}</h3>
-      <p>${t('在「本轮任务」里写下谁要做什么。用「项目名 · 要完成的动作」命名，例如「书架 · 收藏后刷新仍保留」。补上不能改变的行为和一条可复现的验收例子。','Describe who needs to do what. Name the task after the project and an observable result, such as “Bookshelf · Keep favorites after a refresh.” Add a behavior to preserve and a way to test it.')}</p>
-      <h3>${t('03　复制到 AI 编程助手','03　Paste the prompt into your coding assistant')}</h3>
-      <p>${t('复制当前步骤，粘贴到 Codex、Claude Code、Cursor 等工具中。橙色提示只用于说明。已有完整目标时也可复制整套。VibeCue 不会调用模型或运行代码。','Copy a step into Codex, Claude Code, Cursor, or another assistant. The orange tips stay here. If the scope is clear, copy the full workflow. VibeCue does not call a model or run your code.')}</p>
-      <h3>${t('04　验证后继续，需要时再交接','04　Verify before moving on')}</h3>
-      <p>${t('亲自检查关键路径和测试结果后，点击「完成并继续」。同一会话通常无需重复贴日志。更换会话时，在交接摘要里只写关键决定、文件路径、验证结果和未完成项。','Try the main path and check the tests before choosing Mark done. When changing sessions, include only key decisions, paths, verified outcomes, and unfinished work in the handoff.')}</p>
-      <h3>${t('05　追加新需求','05　Add a follow-up')}</h3>
-      <p>${t('点击「追加需求」，写出新增行为、要保留的旧行为和新的验收例子。原进度会保留，可在轮次菜单中切换，也能导出 Markdown。','Select Follow-up and describe what should change, what must stay the same, and how to test it. You can switch between rounds or export them as Markdown.')}</p>
-      <h3>${t('06　把页面问题说给 Agent 听','06　Describe a design problem')}</h3>
-      <p>${t('在「前端设计」选择喜欢的样例，勾选「字和内容太挤」等问题。复制提示词，连同脱敏截图或页面路径发给 Agent。想分步改版时，先选好语言，再点「带入分步工作流」。','In the design studio, pick a visual example and select issues such as crowded text. Send the prompt and a redacted screenshot or page path to your agent. For a guided redesign, choose your language first, then select Use in a workflow.')}</p>
-      <h3>${t('07　用工具箱调整协作方式','07　Tailor your prompts with the toolkit')}</h3>
-      <p>${t('反复修不好时试试急救箱。需求太泛时用增强器，只想改一处时用精准修改助手。在「Agent 行为预设」选择浏览器默认偏好，每次任务也可单独关闭。工具草稿只留在当前标签页。','Try the rescue kit for debugging loops, the enhancer for vague requests, and precision edits for narrow changes. Set a browser default in Agent presets or override it for one task. Tool drafts stay in this tab.')}</p>
-      <h3>${t('08　跨会话继续项目','08　Resume a project in a new session')}</h3>
-      <p>${t('在首页打开「项目空间」，选择一轮任务带入项目记忆。写清已排除的方案和下一步，再保存快照或导出 JSON。换设备时重新载入文件即可。','Open Projects on the homepage. Import a previous round, record rejected approaches and the next step, then save a snapshot or export JSON. Load that file on another device to continue.')}</p>
-      <div class="privacy"><b>${t('数据留在本机','Stored on this device')}</b><p>${t('设计和工具草稿只留在当前标签页。工作流、收藏、预设和主动保存的项目快照留在当前浏览器。请勿填写密钥或真实用户资料。分享链接只包含语言和模板编号。','Design and tool drafts stay in this tab. Workflows, bookmarks, preferences and saved snapshots stay in this browser. Keep secrets and personal data out of prompts. Shared links only specify the language and template.')}</p></div>
-      <div class="guide-links"><a href="https://github.com/Iphsiibl/vibecue/blob/main/docs/tools${english ? '.en' : ''}.md" target="_blank" rel="noopener noreferrer">${t('阅读实战案例','Read the walkthrough')} ${icon('upRight',16)}</a>
-        <button id="clear-data">${t('清除本地记录','Clear local data')}</button></div>
-    </div>`)
+    ${guideBody()}`)
   panel.onclick = null
   panel.oninput = null
   panel.onchange = null
@@ -52,6 +38,7 @@ export function openGuide() {
     $('#cancel').onclick = () => dialog.close()
     $('#confirm').onclick = () => {
       if (!clearData()) return
+      clearStart()
       clearDesign()
       clearTools()
       dialog.close()

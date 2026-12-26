@@ -2,7 +2,7 @@ import { t, english, setupLanguage, categoryLabel } from './i18n.js'
 import { icon } from './icons.js'
 import { findItem, categories, selectItems } from './library.js'
 import { $, badge, bookmark, copy, data, notify, remember, save } from './common.js'
-import { openWorkspace, openGuide } from './workspace.js'
+import { openWorkspace, openGuide, openFirst } from './workspace.js'
 import { showDesigner } from './design.js'
 import { isToolPage, showTools } from './toolkit.js'
 import { setupJump, refreshJump } from './jump.js'
@@ -137,8 +137,9 @@ function route() {
     $('[data-page=library]').setAttribute('aria-current', 'page')
     render(true)
   }
-  if (item || hash === 'guide') {
+  if (item || hash === 'guide' || hash === 'start') {
     if (item) openWorkspace(item)
+    else if (hash === 'start') openFirst()
     else openGuide()
     return
   }
@@ -186,7 +187,7 @@ for (const dialog of all('dialog')) {
 panel.addEventListener('close', () => {
   if (panel.open) return
   const hash = location.hash.slice(1)
-  if (findItem(hash) || hash === 'guide') history.replaceState(null, '', '#' + state.page)
+  if (findItem(hash) || hash === 'guide' || hash === 'start') history.replaceState(null, '', '#' + state.page)
   render()
   results.querySelector(`a[href="#${CSS.escape(hash)}"]`)?.focus({preventScroll:true})
 })
