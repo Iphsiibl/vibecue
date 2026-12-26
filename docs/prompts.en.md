@@ -27,9 +27,9 @@ Build a working first version (MVP). Define the scope and plan in steps one and 
 
 **Example task** · Build a local income tracker for freelancers. Enter an amount and a client, see monthly totals, and keep the records after a refresh.
 
-#### 1 · Define the scope
+#### 1 · Pick the essentials
 
-> Say who needs to do what. For example, “I want to log payments and see this month’s total.” You can start without an existing project.
+> Say who needs to do what. Check that the first version your assistant suggests lets you do the one thing that matters most before moving on.
 
 ```text
 Narrow this idea to a first version one person can try in minutes. If I haven’t shared an idea, ask what problem I want to solve and wait for my answer. Hold off on coding.
@@ -48,7 +48,7 @@ Trace how one input gets validated, stored, and displayed. Identify the decision
 Propose two or three small changes in order. Name the files, visible outcome, and verification method for each. Reuse existing components and dependencies where possible and justify additions. Deliver the plan before editing any files.
 ```
 
-#### 3 · Build the core flow
+#### 3 · Build a first version
 
 > Coding starts here. Open an empty folder in your coding assistant for a new project, or open the original folder for an existing one.
 
@@ -58,9 +58,9 @@ Edit only files needed for this path. If an external service needs a mock, isola
 Launch the project and complete the core task. Give me the address or file to open, where to click, a sample input, and the expected result. For commands, specify the working folder. Distinguish observed results from untested steps and explain how to proceed if blocked.
 ```
 
-#### 4 · Cover edge cases
+#### 4 · Try a mistake
 
-> List anything that broke in the main flow or confused you on your first try.
+> Leave a field empty or enter something invalid and try again. Tell your assistant where you clicked and what went wrong.
 
 ```text
 Check the implementation against the first release's acceptance examples. Address anything blocking the core task first. Then test empty data, invalid input, and retrying after failure. If data should persist, check it after a refresh or restart.
@@ -84,7 +84,7 @@ If no feedback exists, suggest one concrete observation to make during a trial. 
 
 ### [Extend an existing app ↗](https://iphsiibl.github.io/vibecue/?lang=en#feature)
 
-Trace the code, scope a new feature, then test it alongside the behavior users rely on.
+Describe what you want to add. Have your assistant build it, then try the new feature and make sure the old ones still work.
 
 **Example task** · Add a customer filter to the order list. Combine it with the date filter and keep the date range when the customer filter is cleared.
 
@@ -98,7 +98,7 @@ Make a three-row before-and-after comparison for the new use case, an existing u
 Leave the code untouched. Finish with what changes, what stays the same, and what is outside this task.
 ```
 
-#### 2 · Trace the impact
+#### 2 · Check what it affects
 
 > Describe how you normally reach the feature. Let the assistant locate the files and trace what might be affected.
 
@@ -118,7 +118,7 @@ Follow the surrounding code and make the smallest change that passes the new cas
 Rerun new and existing cases. Give me a starting point, steps to try, and observed results. Before migrating existing data or expanding scope, explain the impact, compatibility plan, and recovery steps. Wait for my approval.
 ```
 
-#### 4 · Check for regressions
+#### 4 · Test old and new uses
 
 > Try the new feature, then repeat the original action. Tell your assistant what surprised you and list new ideas separately.
 
@@ -134,7 +134,7 @@ Deliver a short acceptance report with passed, failed, and skipped checks. Turn 
 
 ### [Find and fix a bug ↗](https://iphsiibl.github.io/vibecue/?lang=en#debug)
 
-Reproduce a failure, isolate its cause with evidence, and verify the fix against nearby cases.
+Describe what you clicked and saw. Have your assistant reproduce the issue, find the cause, fix it, and try the same steps again.
 
 **Example task** · On a slow network, tapping Save twice quickly creates duplicate entries. A single action should create just one record.
 

@@ -9,8 +9,8 @@ export const flows = [
     example: 'Build a local income tracker for freelancers. Enter an amount and a client, see monthly totals, and keep the records after a refresh.',
     steps: [
       {
-        title: 'Define the scope',
-        tip: 'Say who needs to do what. For example, “I want to log payments and see this month’s total.” You can start without an existing project.',
+        title: 'Pick the essentials',
+        tip: 'Say who needs to do what. Check that the first version your assistant suggests lets you do the one thing that matters most before moving on.',
         prompt: `Narrow this idea to a first version one person can try in minutes. If I haven’t shared an idea, ask what problem I want to solve and wait for my answer. Hold off on coding.
 Describe the user, trigger, and observable outcome in one sentence. Map the shortest path to that outcome. Separate essentials from work that can wait for the next release.
 Give three acceptance examples covering normal use, no data, and a user mistake. Specify the starting state, action, and expected result for each.
@@ -24,15 +24,15 @@ Trace how one input gets validated, stored, and displayed. Identify the decision
 Propose two or three small changes in order. Name the files, visible outcome, and verification method for each. Reuse existing components and dependencies where possible and justify additions. Deliver the plan before editing any files.`,
       },
       {
-        title: 'Build the core flow',
+        title: 'Build a first version',
         tip: 'Coding starts here. Open an empty folder in your coding assistant for a new project, or open the original folder for an existing one.',
         prompt: `Implement the agreed plan. Inspect the target folder and preserve existing work. In an empty folder, create the minimum files needed to run the project. If you lack file access, tell me which folder to open or provide complete files with instructions for saving and running them. Test the riskiest assumption first, then trace one input through the UI, business rules, and actual data destination.
 Edit only files needed for this path. If an external service needs a mock, isolate it at the call boundary. Mark what remains disconnected and keep mock results separate from live verification.
 Launch the project and complete the core task. Give me the address or file to open, where to click, a sample input, and the expected result. For commands, specify the working folder. Distinguish observed results from untested steps and explain how to proceed if blocked.`,
       },
       {
-        title: 'Cover edge cases',
-        tip: 'List anything that broke in the main flow or confused you on your first try.',
+        title: 'Try a mistake',
+        tip: 'Leave a field empty or enter something invalid and try again. Tell your assistant where you clicked and what went wrong.',
         prompt: `Check the implementation against the first release's acceptance examples. Address anything blocking the core task first. Then test empty data, invalid input, and retrying after failure. If data should persist, check it after a refresh or restart.
 Reproduce each gap and fix only what affects acceptance. Give users a clear recovery action and preserve their input. Add a test that catches a violation of the business rule most likely to regress.
 Rerun affected checks. Return a compact checklist of observed results, evidence of failures or reasons for skipped checks, and any trade-offs that still need a decision.`,
@@ -49,7 +49,7 @@ If no feedback exists, suggest one concrete observation to make during a trial. 
   {
     id: 'feature',
     title: 'Extend an existing app',
-    desc: 'Trace the code, scope a new feature, then test it alongside the behavior users rely on.',
+    desc: 'Describe what you want to add. Have your assistant build it, then try the new feature and make sure the old ones still work.',
     category: '功能迭代',
     tags: ['New feature', 'Impact analysis', 'Regression tests'],
     example: 'Add a customer filter to the order list. Combine it with the date filter and keep the date range when the customer filter is cleared.',
@@ -62,7 +62,7 @@ Make a three-row before-and-after comparison for the new use case, an existing u
 Leave the code untouched. Finish with what changes, what stays the same, and what is outside this task.`,
       },
       {
-        title: 'Trace the impact',
+        title: 'Check what it affects',
         tip: 'Describe how you normally reach the feature. Let the assistant locate the files and trace what might be affected.',
         prompt: `Check that you can inspect the original project. If access is missing, tell me how to open it or share the files you need before naming change locations. Trace one action from the entry point through data reads, writes, and rendering. Read only code relevant to the decision.
 Name the key files and functions, similar code to reuse, the smallest change points, and existing entry points at risk. If an interface or storage format changes, explain how older data and callers will keep working.
@@ -76,7 +76,7 @@ Follow the surrounding code and make the smallest change that passes the new cas
 Rerun new and existing cases. Give me a starting point, steps to try, and observed results. Before migrating existing data or expanding scope, explain the impact, compatibility plan, and recovery steps. Wait for my approval.`,
       },
       {
-        title: 'Check for regressions',
+        title: 'Test old and new uses',
         tip: 'Try the new feature, then repeat the original action. Tell your assistant what surprised you and list new ideas separately.',
         prompt: `Review this change against the new, existing, and edge cases. Test old and new features together, then check state after undoing or retrying an action. Exercise at least one other caller of shared logic.
 For a regression introduced here, capture a reproducible example, apply a focused fix, and retest. Record pre-existing issues separately. Update affected usage instructions following project conventions.
@@ -87,7 +87,7 @@ Deliver a short acceptance report with passed, failed, and skipped checks. Turn 
   {
     id: 'debug',
     title: 'Find and fix a bug',
-    desc: 'Reproduce a failure, isolate its cause with evidence, and verify the fix against nearby cases.',
+    desc: 'Describe what you clicked and saw. Have your assistant reproduce the issue, find the cause, fix it, and try the same steps again.',
     category: '调试修复',
     tags: ['Debugging', 'Root cause', 'Regression tests'],
     example: 'On a slow network, tapping Save twice quickly creates duplicate entries. A single action should create just one record.',
