@@ -18,7 +18,7 @@ const rules = {
   schema: t('保持表、字段、索引和持久化格式不变。不要新增或执行数据迁移，也不要清空旧数据。', 'Keep tables, columns, indexes, and storage formats unchanged. Do not add or run migrations or clear existing data.'),
   dependencies: t('使用现有依赖与平台能力。不要安装、升级、移除依赖，也不要改动依赖清单或锁文件。', 'Use installed libraries and platform features. Do not add, upgrade, or remove packages or edit dependency manifests or lockfiles.'),
   refactor: t('跳过无关重构、文件移动、重命名、批量格式化和顺手清理。其他发现单独记录。', 'Skip unrelated refactors, file moves, renames, bulk formatting, and cleanup. Record unrelated findings separately.'),
-  regression: t('用同一组输入复查目标操作和最可能受影响的一条旧路径。说明预期、实测和未测项，附复现步骤或测试命令。', 'Use the same inputs to recheck the requested action and the existing flow most at risk. Report expected and observed outcomes, untested cases, and steps or commands to reproduce.'),
+  regression: t('用同一组输入复查目标操作和最可能受影响的一条旧路径。逐项写清我该怎么操作、预期看到什么、实际结果和未测项。', 'Use the same inputs to check the requested change and the existing flow most at risk. For each, give steps I can repeat, expected and observed outcomes, and any gaps.'),
   files: t('最后核对本轮差异，按文件列出路径、改动和必要性。把已有修改排除在清单之外。', 'Review the final diff. List each file path, what you changed, and why. Exclude edits that predate this task.'),
 }
 
@@ -33,7 +33,7 @@ function build(input) {
     task ? t('本轮修改', 'Requested change') + '\n' + task
       : t('先问我需要改动哪个位置、当前表现和预期结果。确认目标前不要改文件。', 'Ask me which area to change, what happens now, and what should happen instead. Wait for a clear target before editing.'),
     extra && t('允许范围与保留项', 'Allowed scope and what to preserve') + '\n' + extra,
-    t('开始前检查相关文件和已有改动，保护未提交的工作。若目标与限制冲突，先停下并说明原因，提出最小范围的调整，等我确认。', 'Inspect relevant files and protect any uncommitted work. If the request conflicts with a constraint, stop, explain why, propose the smallest scope adjustment, and wait for approval.'),
+    t('先检查相关文件，保护未提交的工作。只要求建议时不要动代码。若有多个可能的修改位置，先让我选。目标与限制冲突或必须扩大范围时，说明原因和最小调整，等我确认。', 'Inspect relevant files and protect any uncommitted work. Leave code untouched for advice-only requests. If several locations fit, ask me to choose. For conflicting constraints or a necessary scope increase, explain the smallest adjustment and wait for approval.'),
     steps.length && steps.join('\n'),
   ].filter(Boolean).join('\n\n')
 }
@@ -41,7 +41,7 @@ function build(input) {
 export const scope = {
   choices, defaults, build,
   taskLabel: t('这次只改什么？', 'What should change?'),
-  taskHint: t('写下具体位置、当前表现和期望结果。', 'Name the exact area, current behavior, and desired outcome.'),
+  taskHint: t('例如，订单页的长地址挡住了复制按钮。请让地址换行，保留按钮。', 'For example, a long address hides Copy on the order page. Wrap the address and keep Copy visible.'),
   extraLabel: t('允许范围与保留项', 'Scope and exclusions'),
   extraHint: t('例如，仅改订单详情页，保留列表和现有接口。', 'For example, only edit order details. Keep the list and API intact.'),
   example: {

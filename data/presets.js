@@ -51,7 +51,7 @@ export function presetText(id, fallback = '') {
   if (!isPreset(key)) return ''
   const [title, , instruction] = presets[key]
   return t('协作偏好 · ', 'Working style · ') + title + '\n' + instruction + '\n' +
-    t('以本轮明确要求和授权范围为准。', 'Explicit task requirements and authorization limits take priority.')
+    t('以本轮明确要求和授权范围为准。若只收到这段偏好，先问我想做什么，不改项目。', 'Explicit task requirements and authorization limits take priority. If this preference is all you received, ask for the task before changing anything.')
 }
 
 export function withPreset(text, id, fallback) {

@@ -17,7 +17,7 @@ const rules = {
   visual: t('涉及界面时，让核心内容和主操作最先被看到。用字号、对齐和组间留白拉开层级，用真实长文检查桌面与手机布局。', 'For UI work, draw attention to the content and primary action first. Use type scale, alignment, and spacing between groups. Test real, long copy on desktop and mobile.'),
   phases: t('按依赖顺序拆成能独立验证的小步，先打通最短使用路径。每步核验后再继续，失败时先定位原因。', 'Work in small, testable steps in dependency order. Start with the shortest usable path. Verify each step and investigate failures before continuing.'),
   budget: t('先搜索直接相关的入口和引用，证据不足时再扩大阅读范围。复用已有结论，只摘录能说明问题的日志。', 'Locate relevant entry points and references first. Read further only when evidence is missing. Reuse established findings and quote only decisive log lines.'),
-  verify: t('按任务给出一个正常场景和一个边界场景。对照预期说明实际结果，附可复查的步骤或测试命令，明确标出未测项。', 'Check a typical case and an edge case. Compare actual and expected results, include reproducible steps or test commands, and flag anything untested.'),
+  verify: t('用一个正常场景和一个边界场景验收。写清从哪里开始、做什么、应该看到什么，再对照实测结果。无法测试时标为未测，给我手动检查步骤。', 'Check a typical case and an edge case. Tell me where to start, what to do, and what to expect. Compare with actual results. Flag checks you could not run and give me manual steps.'),
   plain: t('用日常语言解释影响使用的关键选择，必要时举一个例子。告诉我从哪里开始、做什么、会看到什么。', 'Explain important user-facing decisions in everyday language, with one example if needed. Tell me where to start, what to do, and what I should see.'),
   concise: t('先给结论，再列必要依据和待决定事项。省去需求复述、过程流水账和未改动的代码。', 'Lead with the result. Include only essential evidence and open decisions. Skip recaps, activity logs, and unchanged code.'),
 }
@@ -33,7 +33,7 @@ function build(input) {
     task ? t('我的需求', 'My request') + '\n' + task
       : t('请先问我希望解决什么问题、谁会使用、什么结果算成功。等我回答后再开始。', 'First ask what problem I want to solve, who will use it, and how to recognize success. Wait for my answer before starting.'),
     extra && t('补充条件', 'Additional requirements') + '\n' + extra,
-    t('按原需求交付，明确区分事实与假设。只要求分析或方案时，请保持只读。', 'Deliver what I requested and distinguish facts from assumptions. If I ask only for analysis or a plan, leave files untouched.'),
+    t('按原需求交付，区分事实与假设。只问原因、分析或方案时，保持只读，以下要求仅作建议依据。若不确定是否要动代码，先问我。', 'Follow my request and separate facts from assumptions. For questions, analysis, or plans, leave files untouched and use the criteria below only to guide advice. If editing intent is unclear, ask first.'),
     steps.length && steps.join('\n'),
   ].filter(Boolean).join('\n\n')
 }
@@ -41,8 +41,8 @@ function build(input) {
 export const enhance = {
   choices, defaults, build,
   taskLabel: t('原始需求', 'Original request'),
-  taskHint: t('把你本来想发给 Agent 的话写在这里。', 'Write what you planned to ask your agent.'),
-  extraLabel: t('约束与验收', 'Constraints and success criteria'),
+  taskHint: t('写下想做的事，例如「帮我在书单里快速找到还没读完的书」。', 'Describe your goal, such as “Help me find unfinished books in my reading list.”'),
+  extraLabel: t('要保留什么，怎样算做好？', 'Limits and expected results'),
   extraHint: t('例如，保留已有快捷键，手机上也能完成操作。', 'For example, keep existing shortcuts and support the same task on mobile.'),
   example: {
     selected: ['specific', 'visual', 'verify', 'concise'],
