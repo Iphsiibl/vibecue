@@ -71,7 +71,8 @@ nav { gap: clamp(18px, 2.25vw, 34px); margin-left: clamp(24px, 3.3vw, 55px) }
 .design-options textarea { padding: 14px 16px; color: #2b2e35; outline: none; background: white; font-size: 15px; line-height: 1.85; resize: vertical; width: 100%; border: 1px solid #dfe1e6; border-radius: 12px; display: block }
 .design-options textarea::placeholder { color: #81848e }
 .design-options textarea:focus { border-color: #ff956d; box-shadow: 0 0 0 3px var(--soft) }
-.design-output { border: 1px solid #e2e3e8; border-radius: 18px; box-shadow: 0 5px 24px #181a2407; overflow: hidden; position: sticky; top: 24px; background: white; display: flex; flex-direction: column; max-height: calc(100dvh - 48px) }
+.design-quick { display: none }
+.design-output { border: 1px solid #e2e3e8; border-radius: 18px; box-shadow: 0 5px 24px #181a2407; overflow: hidden; position: sticky; top: 24px; background: white; display: flex; flex-direction: column; max-height: clamp(440px, 100dvh - 278px, 820px) }
 .design-output header { padding: 21px 25px; border-bottom: 1px solid var(--line); gap: 12px }
 .design-output h2 { gap: 9px; margin-right: auto }
 .design-output h2 svg { color: var(--accent) }
@@ -108,7 +109,14 @@ nav { gap: clamp(18px, 2.25vw, 34px); margin-left: clamp(24px, 3.3vw, 55px) }
   .design-title p { font-size: 14px; margin-top: 8px }
   .design-title a { font-size: 13px }
   .design-columns { display: flex; flex-direction: column; gap: 24px; align-items: stretch }
-  .design-output { position: static; max-height: none }
+  .design-output { position: static; max-height: none; scroll-margin-top: 16px }
+  .design-quick {
+    display: flex; gap: 10px; position: sticky; bottom: 0; z-index: 1;
+    margin: 14px -6px 0; padding: 10px 6px calc(10px + env(safe-area-inset-bottom));
+    background: white; box-shadow: 0 -12px 12px -6px #ffffffed;
+  }
+  .design-quick button { flex: 1; min-height: 44px; padding-inline: 6px }
+  .design-options :is(button,select,textarea) { scroll-margin-bottom: 80px }
   .design-modes { width: 100% }
   .design-modes button { font-size: 13px; padding: 0 4px }
   .design-label { margin: 24px 0 12px }

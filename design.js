@@ -33,7 +33,9 @@ function loadDraft() {
 
 export function clearDesign() {
   try { sessionStorage.removeItem(key) } catch { /* Storage may be unavailable. */ }
-  $('#designer').replaceChildren()
+  const root = $('#designer')
+  root.replaceChildren()
+  if (!root.hidden) showDesigner()
 }
 
 function addToWorkflow(form, brief) {
@@ -96,6 +98,10 @@ export function showDesigner() {
         <textarea rows="3" id="design-task"></textarea>
         <div class="design-label"><label for="design-keep">${t('必须保留的内容','What must stay the same')}</label><small>${t('选填','Optional')}</small></div>
         <textarea rows="2" id="design-keep" placeholder="${t('例如保留品牌色、现有组件和结算流程。','For example, keep brand colors, shared components, and checkout behavior.')}" ></textarea>
+        <div class="design-quick">
+          <button class="outline" data-preview>${t('查看预览','Preview')}${icon('down',15)}</button>
+          <button class="primary" data-quick-copy>${icon('copy',17)}${t('复制提示词','Copy prompt')}</button>
+        </div>
       </div>
       <section class="design-output" aria-labelledby="design-preview">
         <header><h2 id="design-preview">${icon('terminal',20)}${t('提示词预览','Prompt preview')}</h2>
@@ -165,7 +171,11 @@ export function showDesigner() {
         button.before(undo)
         setTimeout(() => undo.remove(),10000)
       }
-    } else if (button.matches('.design-copy')) {
+    } else if (button.matches('[data-preview]')) {
+      $('.design-output').scrollIntoView()
+      preview.focus({ preventScroll:true })
+      return
+    } else if (button.matches('.design-copy, [data-quick-copy]')) {
       copy(brief.text,t('已复制前端设计提示词','Design prompt copied'))
       return
     } else if (button.matches('.design-next')) {
