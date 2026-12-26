@@ -336,6 +336,22 @@ Write concise Markdown release notes for users. Group entries into new features,
 Add a short, separate checklist for maintainers linking key changes to commits or files. Use performance numbers only when measured. Leave the date off unreleased versions.`,
   },
   {
+    id: 'single-first-visit',
+    title: 'First-time user walkthrough',
+    desc: 'Try the whole site as a newcomer, from finding the first action to getting a result. Fix points of friction and try again.',
+    category: '界面设计',
+    tags: ['First visit', 'Site walkthrough', 'Usability'],
+    example: 'I’ve never coded or used this prompt library. I want to make a family chore tracker. Can I find a starting point, copy the right text, tell what to do next, and come back to add a feature? Push incremental commits to GitHub and deploy the site.',
+    tip: 'Give the agent a real goal and let it find its own way. For local changes only, add “Do not push or publish.”',
+    prompt: `Try the entire site as a first-time visitor who has never coded. Fix issues as you find them. Start at the homepage in a clean browser session. Complete a real task using only what the interface tells you, then visit the remaining features. Use test data to recover from a mistake, reload, resume, and make another change. Leave real user data alone.
+
+For each obstacle, note the goal, action, visible result, and what made the next step unclear. Fix blockers and potential data loss first. Then improve jargon, examples, feedback, and visual hierarchy. If the site offers prompts, copy them and check that they carry over the user’s goal, limit what can change, and explain how to verify success. When a beginner lacks technical details, have the agent inspect available information first and ask only questions that affect the outcome.
+
+Keep the design consistent and give text and sections room to breathe. Repeat the same task in Chinese and English on desktop and mobile. Check long labels, obscured controls, language switching, and saved input. Mark inaccessible pages as untested and separate code-based inferences from browser observations.
+
+Run checks and commit each coherent change. Only with authorization, push to the designated GitHub repository, deploy through the existing process, and verify the live site. Summarize the main obstacles, before-and-after behavior, test results, remaining gaps, and actual release status in plain language.`,
+  },
+  {
     id: 'single-spacing',
     title: 'Give text room to breathe',
     desc: 'Fix dense paragraphs, awkward line lengths, and tight spacing while keeping actions in reach.',

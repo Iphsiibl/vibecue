@@ -6,12 +6,12 @@
 
 选择下表中的任务，点击代码块右上角的复制按钮。把自己的任务和约束写在正文前，发给编程助手。工作流每次复制一步，验收后再继续。点击条目标题可在网页版编辑和保存进度。
 
-| [工作流](#all-workflows) · 12 | [独立提示词](#all-prompts) · 32 |
+| [工作流](#all-workflows) · 12 | [独立提示词](#all-prompts) · 33 |
 | --- | --- |
 | [从零到一开发 MVP](#mvp) · [创意互动原型](#creative) | [划定 MVP 范围](#single-mvp) · [选择技术栈](#single-stack) · [设计最小数据模型](#single-model) · [做一个可点击的原型](#single-prototype) |
 | [现有项目新增功能](#feature) · [接入 AI 功能](#api) | [梳理新增需求](#single-change) · [读懂陌生模块](#single-trace) · [让新版本兼容旧数据](#single-migrate) · [从模拟数据接入 API](#single-api) |
 | [Bug 定位与修复](#debug) · [性能瓶颈排查与优化](#performance) | [定位报错根因](#single-debug) · [排查页面卡顿](#single-performance) · [追踪偶发状态错乱](#single-race) · [排查 CI 构建失败](#single-ci) |
-| [从草图到响应式页面](#ui) · [从零设计产品落地页](#web-design) · [让现有网页更好看](#ui-redesign) · [统一多页产品的视觉风格](#ui-system) | [精修界面细节](#single-polish) · [按参考图实现页面](#single-reference) · [修好移动端布局](#single-mobile) · [补齐交互状态](#single-states) · [让文字和布局更舒展](#single-spacing) · [把配色用出层次](#single-color) · [重做首页第一屏](#single-hero) · [统一图片和图标风格](#single-assets) · [让动效说清操作结果](#single-motion) · [让数据后台一眼可读](#single-dashboard) · [让长表单更好填](#single-form) · [给页面做一次审美评审](#single-ui-review) |
+| [从草图到响应式页面](#ui) · [从零设计产品落地页](#web-design) · [让现有网页更好看](#ui-redesign) · [统一多页产品的视觉风格](#ui-system) | [精修界面细节](#single-polish) · [按参考图实现页面](#single-reference) · [修好移动端布局](#single-mobile) · [补齐交互状态](#single-states) · [新手视角全站体验与改进](#single-first-visit) · [让文字和布局更舒展](#single-spacing) · [把配色用出层次](#single-color) · [重做首页第一屏](#single-hero) · [统一图片和图标风格](#single-assets) · [让动效说清操作结果](#single-motion) · [让数据后台一眼可读](#single-dashboard) · [让长表单更好填](#single-form) · [给页面做一次审美评审](#single-ui-review) |
 | [小步重构旧代码](#refactor) | [补齐边界用例](#single-tests) · [审查本次改动](#single-review) · [拆分复杂逻辑](#single-refactor) · [缩小代码阅读范围](#single-context) |
 | [静态网站上线](#release) | [压缩上下文交接](#single-handoff) · [写一份可跑通的 README](#single-readme) · [发布前检查](#single-release) · [整理版本更新说明](#single-changelog) |
 
@@ -1108,6 +1108,28 @@
 面向使用者写简洁的 Markdown 更新说明，按新增能力、体验变化、问题修复和升级注意事项组织，省略空章节。每条写出谁受影响、现在能做什么。若行为不兼容，给出升级前要做的操作和检查结果的方法。
 
 另附一份供维护者核对的短清单，将关键变化对应到提交或文件。未测量的性能收益不写数字，未发布的版本不虚构日期。
+```
+
+[↑ 返回目录](#index)
+
+<a name="single-first-visit"></a>
+
+### [新手视角全站体验与改进 ↗](https://iphsiibl.github.io/vibecue/#single-first-visit)
+
+假装第一次打开网站，从找入口到拿到结果，找出容易卡住的地方，改完再走一遍。
+
+**任务示例** · 第一次用提示词工厂，完全不懂编程，想做一个家务打卡网页。检查我能否找到起点、复制正确的内容、知道下一步做什么，再回来加功能。请分批提交到 GitHub 并部署上线。
+
+> 写出一个真实目标，不用告诉 AI 该点哪个按钮。只想本地改动时，加一句「先不要推送或发布」。
+
+```text
+请站在第一次来、完全不懂编程的用户角度，实际体验整个网站，发现问题直接修复。先从干净的浏览器会话进入首页，只凭页面提示完成一个真实任务，再逐一走访其余功能。用测试数据尝试填错后恢复、刷新后继续和再次修改，避免动到真实用户数据。
+
+每次卡住，记下「我想做什么、点了哪里、实际看到什么、下一步为什么不清楚」。先修阻断任务和可能丢失输入的问题，再改术语、示例、操作反馈和视觉层级。若有可复制的提示词，实际复制并检查它能否带上用户目标、说清修改边界和验收方法。用户不会提供技术细节时，让 AI 先查可用信息，只追问影响结果的问题。
+
+沿用现有设计，给文字和区块留足间距。用同一任务复测中英文桌面和手机页面，检查长文案、按钮遮挡、语言切换和输入保留。无法实际打开的页面要标为未测，将代码推断与实测分开。
+
+按独立改动运行检查并及时提交。仅在已获授权时推送到指定 GitHub 仓库、沿用现有流程部署并在线复测。最后用日常语言总结关键卡点、修复前后差异、验证结果、未测项和实际发布状态。
 ```
 
 [↑ 返回目录](#index)

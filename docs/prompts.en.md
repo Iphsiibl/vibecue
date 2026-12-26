@@ -6,12 +6,12 @@
 
 Pick a task below and use the copy button on its code block. Add your goal and constraints above the prompt before sending it to your coding assistant. For a workflow, verify each step before moving on. Open any title in the app to customize the prompt and save progress.
 
-| [Workflows](#all-workflows) · 12 | [Standalone prompts](#all-prompts) · 32 |
+| [Workflows](#all-workflows) · 12 | [Standalone prompts](#all-prompts) · 33 |
 | --- | --- |
 | [Build an MVP from scratch](#mvp) · [Prototype an interaction](#creative) | [Scope the first release](#single-mvp) · [Choose your tech stack](#single-stack) · [Design a lean data model](#single-model) · [Build a clickable prototype](#single-prototype) |
 | [Extend an existing app](#feature) · [Integrate an AI feature](#api) | [Define a feature request](#single-change) · [Trace an unfamiliar feature](#single-trace) · [Keep older data working](#single-migrate) · [Replace mocks with an API](#single-api) |
 | [Find and fix a bug](#debug) · [Fix a performance bottleneck](#performance) | [Pinpoint the root cause](#single-debug) · [Diagnose a sluggish page](#single-performance) · [Track down a race condition](#single-race) · [Debug a failing CI build](#single-ci) |
-| [Design a responsive page](#ui) · [Design a landing page](#web-design) · [Redesign an existing page](#ui-redesign) · [Unify a product’s UI](#ui-system) | [Polish the visual hierarchy](#single-polish) · [Build from a screenshot](#single-reference) · [Fix the mobile layout](#single-mobile) · [Fill gaps in UI feedback](#single-states) · [Give text room to breathe](#single-spacing) · [Give color a clear role](#single-color) · [Redesign the hero section](#single-hero) · [Unify imagery and icons](#single-assets) · [Make motion explain change](#single-motion) · [Make dashboards scannable](#single-dashboard) · [Simplify a long form](#single-form) · [Critique a page design](#single-ui-review) |
+| [Design a responsive page](#ui) · [Design a landing page](#web-design) · [Redesign an existing page](#ui-redesign) · [Unify a product’s UI](#ui-system) | [Polish the visual hierarchy](#single-polish) · [Build from a screenshot](#single-reference) · [Fix the mobile layout](#single-mobile) · [Fill gaps in UI feedback](#single-states) · [First-time user walkthrough](#single-first-visit) · [Give text room to breathe](#single-spacing) · [Give color a clear role](#single-color) · [Redesign the hero section](#single-hero) · [Unify imagery and icons](#single-assets) · [Make motion explain change](#single-motion) · [Make dashboards scannable](#single-dashboard) · [Simplify a long form](#single-form) · [Critique a page design](#single-ui-review) |
 | [Refactor in small steps](#refactor) | [Add missing edge cases](#single-tests) · [Review the current diff](#single-review) · [Untangle a complex function](#single-refactor) · [Narrow the code search](#single-context) |
 | [Deploy a static site](#release) | [Prepare a chat handoff](#single-handoff) · [Write a tested README](#single-readme) · [Check release readiness](#single-release) · [Write clear release notes](#single-changelog) |
 
@@ -1109,6 +1109,28 @@ Inspect the requested commits and actual changes without editing files. For “s
 Write concise Markdown release notes for users. Group entries into new features, changes to existing behavior, fixes, and upgrade notes. Skip empty sections. Explain who is affected and what they can do now. For breaking changes, include any steps to take before upgrading and how to verify the result.
 
 Add a short, separate checklist for maintainers linking key changes to commits or files. Use performance numbers only when measured. Leave the date off unreleased versions.
+```
+
+[↑ Back to index](#index)
+
+<a name="single-first-visit"></a>
+
+### [First-time user walkthrough ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-first-visit)
+
+Try the whole site as a newcomer, from finding the first action to getting a result. Fix points of friction and try again.
+
+**Example task** · I’ve never coded or used this prompt library. I want to make a family chore tracker. Can I find a starting point, copy the right text, tell what to do next, and come back to add a feature? Push incremental commits to GitHub and deploy the site.
+
+> Give the agent a real goal and let it find its own way. For local changes only, add “Do not push or publish.”
+
+```text
+Try the entire site as a first-time visitor who has never coded. Fix issues as you find them. Start at the homepage in a clean browser session. Complete a real task using only what the interface tells you, then visit the remaining features. Use test data to recover from a mistake, reload, resume, and make another change. Leave real user data alone.
+
+For each obstacle, note the goal, action, visible result, and what made the next step unclear. Fix blockers and potential data loss first. Then improve jargon, examples, feedback, and visual hierarchy. If the site offers prompts, copy them and check that they carry over the user’s goal, limit what can change, and explain how to verify success. When a beginner lacks technical details, have the agent inspect available information first and ask only questions that affect the outcome.
+
+Keep the design consistent and give text and sections room to breathe. Repeat the same task in Chinese and English on desktop and mobile. Check long labels, obscured controls, language switching, and saved input. Mark inaccessible pages as untested and separate code-based inferences from browser observations.
+
+Run checks and commit each coherent change. Only with authorization, push to the designated GitHub repository, deploy through the existing process, and verify the live site. Summarize the main obstacles, before-and-after behavior, test results, remaining gaps, and actual release status in plain language.
 ```
 
 [↑ Back to index](#index)
