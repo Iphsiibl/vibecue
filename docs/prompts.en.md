@@ -23,16 +23,16 @@ Pick a task below and use the copy button on its code block. Add your goal and c
 
 ### [Build an MVP from scratch ↗](https://iphsiibl.github.io/vibecue/?lang=en#mvp)
 
-Turn an idea into a working first release. Test the core task and decide what comes next.
+Build a working first version (MVP). Define the scope and plan in steps one and two, build in step three, then try it yourself.
 
 **Example task** · Build a local income tracker for freelancers. Enter an amount and a client, see monthly totals, and keep the records after a refresh.
 
 #### 1 · Define the scope
 
-> Describe who will use it, when, and the one thing they need to accomplish. The tech stack can wait.
+> Say who needs to do what. For example, “I want to log payments and see this month’s total.” You can start without an existing project.
 
 ```text
-Narrow this idea to a first release one person can try in a few minutes. Hold off on coding.
+Narrow this idea to a first version one person can try in minutes. If I haven’t shared an idea, ask what problem I want to solve and wait for my answer. Hold off on coding.
 Describe the user, trigger, and observable outcome in one sentence. Map the shortest path to that outcome. Separate essentials from work that can wait for the next release.
 Give three acceptance examples covering normal use, no data, and a user mistake. Specify the starting state, action, and expected result for each.
 Ask up to two questions only if the answers would change the core flow or how data is saved. Label other assumptions and finish with a short scope checklist.
@@ -40,22 +40,22 @@ Ask up to two questions only if the answers would change the core flow or how da
 
 #### 2 · Choose an approach
 
-> Include the scope and acceptance examples. For an existing project, add the entry point or start command.
+> Stay in the same chat. Say whether you want to use a phone, computer, or browser. Your assistant can choose the technology.
 
 ```text
-Plan the shortest path from input to result within the agreed scope. Read only the project guidance, dependency list, and relevant entry points. For an empty project, choose a low-maintenance approach suited to the target environment.
+Plan the shortest path from input to result. For an existing project, inspect only the instructions, dependencies, and relevant entry points. For a new project, choose an approach that is easy to try on the target device and maintain. Tell me what I need to prepare.
 Trace how one input gets validated, stored, and displayed. Identify the decision most likely to cause rework and the cheapest way to test it.
 Propose two or three small changes in order. Name the files, visible outcome, and verification method for each. Reuse existing components and dependencies where possible and justify additions. Deliver the plan before editing any files.
 ```
 
 #### 3 · Build the core flow
 
-> Use this once the plan looks feasible. Include a realistic input with sensitive details removed.
+> Coding starts here. Open an empty folder in your coding assistant for a new project, or open the original folder for an existing one.
 
 ```text
-Implement the main use case from the agreed plan. Inspect the working tree first and preserve uncommitted work. Test the riskiest assumption early. Trace one concrete input through the UI, business rules, and actual data destination.
+Implement the agreed plan. Inspect the target folder and preserve existing work. In an empty folder, create the minimum files needed to run the project. If you lack file access, tell me which folder to open or provide complete files with instructions for saving and running them. Test the riskiest assumption first, then trace one input through the UI, business rules, and actual data destination.
 Edit only files needed for this path. If an external service needs a mock, isolate it at the call boundary. Mark what remains disconnected and keep mock results separate from live verification.
-Start the project and complete the core task. Report only the start command, sample input, observed output, and any gaps. If you cannot run it, explain why and give the shortest steps to verify it.
+Launch the project and complete the core task. Give me the address or file to open, where to click, a sample input, and the expected result. For commands, specify the working folder. Distinguish observed results from untested steps and explain how to proceed if blocked.
 ```
 
 #### 4 · Cover edge cases
@@ -73,7 +73,7 @@ Rerun affected checks. Return a compact checklist of observed results, evidence 
 > Try it yourself. If you saw a first-time user get stuck, describe what happened.
 
 ```text
-Review the first release as a new user. Follow the instructions to launch it and complete one core task with isolated test data. Keep existing user data intact. Fill any gaps in the existing setup, trial, or data storage instructions.
+Review the first release as a new user. Follow the instructions to launch it and complete one core task with isolated test data. Keep existing user data intact. Document how to launch, try, save data, and reopen the project. Create a short README if there are no instructions.
 Summarize what works, what remains blocked, and what is unverified, with brief evidence. If feedback is available, choose one change that directly improves the core task. Write a follow-up request with current and desired behavior, what must stay intact, and one acceptance example.
 If no feedback exists, suggest one concrete observation to make during a trial. Never invent feedback. Leave implementation for the next round.
 ```
@@ -90,37 +90,37 @@ Trace the code, scope a new feature, then test it alongside the behavior users r
 
 #### 1 · Define the change
 
-> Describe what happens today, what should change, and one behavior you need to preserve.
+> Open the original project in your coding assistant. Name the screen, describe the current steps and desired change, and give one example that must still work.
 
 ```text
-Translate this request into specific changes to existing behavior. Check the relevant page or entry point and nearby tests for similar cases. Label anything you cannot verify as an assumption.
+Translate the request into specific changes to existing behavior. Inspect the page or entry point and related tests. Without project access, work from my description or screenshots and tell me what to open next. Do not create a replacement app. Label unverified assumptions.
 Make a three-row before-and-after comparison for the new use case, an existing use case, and one edge case. Use concrete inputs and outputs. If the new and old rules conflict, identify the decision I need to make.
 Leave the code untouched. Finish with what changes, what stays the same, and what is outside this task.
 ```
 
 #### 2 · Trace the impact
 
-> Include the behavior comparison and the path to a similar feature if you know one.
+> Describe how you normally reach the feature. Let the assistant locate the files and trace what might be affected.
 
 ```text
-Trace one real action from its entry point through state updates, data reads and writes, and rendering. Search by symbol and expand only the definitions and callers that affect a decision.
+Check that you can inspect the original project. If access is missing, tell me how to open it or share the files you need before naming change locations. Trace one action from the entry point through data reads, writes, and rendering. Read only code relevant to the decision.
 Name the key files and functions, similar code to reuse, the smallest change points, and existing entry points at risk. If an interface or storage format changes, explain how older data and callers will keep working.
 Order the plan by dependency. Provide one check per change and flag modules that can stay untouched. Do not edit code yet.
 ```
 
 #### 3 · Add the feature
 
-> Include the affected areas and examples. For data migrations, establish compatibility and recovery steps first.
+> Start coding once the scope is clear. If old records must still work, share one example with personal details removed.
 
 ```text
 Implement the agreed behavior and plan. Review outstanding edits and record the baseline for the most relevant existing tests. Add a case for the new behavior using current test tools and confirm it fails for the expected reason before changing the implementation. If there is no harness, document repeatable manual steps and the baseline.
 Follow the surrounding code and make the smallest change that passes the new case. Preserve public interfaces and defaults for older data. Skip unrelated moves, formatting changes, and new frameworks.
-Rerun new and existing cases. Report only behavior changes, key files, and observed results. If a scope conflict emerges, preserve completed work and explain the conflict and options.
+Rerun new and existing cases. Give me a starting point, steps to try, and observed results. Before migrating existing data or expanding scope, explain the impact, compatibility plan, and recovery steps. Wait for my approval.
 ```
 
 #### 4 · Check for regressions
 
-> Attach the changed files or diff. List any new ideas separately at the end.
+> Try the new feature, then repeat the original action. Tell your assistant what surprised you and list new ideas separately.
 
 ```text
 Review this change against the new, existing, and edge cases. Test old and new features together, then check state after undoing or retrying an action. Exercise at least one other caller of shared logic.
@@ -140,17 +140,17 @@ Reproduce a failure, isolate its cause with evidence, and verify the fix against
 
 #### 1 · Reproduce the bug
 
-> Share expected and actual results, the environment, and minimal steps. Remove tokens and personal data from logs.
+> Start with what you clicked, what you expected, and what happened. A screenshot helps. Hide names, account details, and keys first.
 
 ```text
-Try to reproduce the failure before editing application logic. Capture the trigger, shortest steps, expected result, and actual result. Read only relevant error excerpts and entry points. Use isolated test data to avoid real charges, emails, or production writes.
+Try to reproduce the problem before changing application logic. Capture the trigger, shortest steps, and expected and actual results. If the project is unavailable or details are missing, tell me what to open or which step to describe. Inspect only relevant errors and entry points. Use isolated test data to avoid real charges, emails, or production writes.
 Find a working control case that differs by just one condition if possible. For intermittent failures, count both attempts and failures.
-Give a command or steps I can replay and the results you observed. If the bug does not reproduce, specify the smallest missing detail or next observation point. Keep hypotheses separate from confirmed causes.
+Give me steps I can repeat and the results you observed. If the issue does not recur, tell me where to look and which message to capture next time. Leave the cause open.
 ```
 
 #### 2 · Isolate the cause
 
-> Include failing and passing inputs, or the first relevant stack trace and how often it occurs.
+> If it only happens sometimes, describe one success, one failure, and anything you did differently. You do not need to read the code.
 
 ```text
 Trace the reproduction to the first point where the data diverges from expectations. Compare the failing and working paths there. Propose up to two explanations and an observation that would rule out each one.
@@ -160,7 +160,7 @@ Identify the trigger, earliest fault, how it reaches the user, and the rule a fi
 
 #### 3 · Apply a focused fix
 
-> Use this once evidence supports the cause. Include the failing steps and the rule the fix must restore.
+> Use this after the assistant has evidence for the cause. If the cause is still unclear, try the previous step’s suggested check first.
 
 ```text
 Check that repeatable evidence supports the diagnosis. If the cause is uncertain, stop after an experiment that distinguishes the hypotheses. Avoid speculative fixes.
@@ -170,12 +170,12 @@ Run the original failure and working control. Report before-and-after results, t
 
 #### 4 · Verify the fix
 
-> Share the diff and test results. For intermittent issues, keep the same network or timing conditions.
+> Repeat the original actions. For intermittent issues, try several times and note how many attempts still fail.
 
 ```text
 Review the patch as a maintainer seeing it for the first time. Replay the original conditions, vary one nearby input or condition, then exercise another normal path through shared code. For intermittent issues, report failures and attempts before and after under comparable conditions. One successful run is inconclusive.
 Check for leftover logs, debug flags, and unrelated edits. Verify that the regression test catches the original fault. Resolve only omissions introduced in this change.
-Return a brief issue update covering reproduction, cause, fix, verification evidence, and residual risk. If failures remain, identify the smallest starting point for further investigation.
+Explain the cause and fix in everyday terms. Include steps I can repeat, expected results, observed evidence, and remaining risks. If the issue persists, identify the most useful next check.
 ```
 
 [↑ Back to index](#index)
@@ -199,12 +199,12 @@ Check existing type, color, and component guidelines. Outline the initial focal 
 
 #### 2 · Build the layout
 
-> Include the selected outline, the longest heading, a few realistic entries, and any project asset paths.
+> Open the existing site, or use an empty folder for a new page. Include a long heading and a few realistic entries if available.
 
 ```text
-Build the page structure using the selected direction. Arrange headings, body copy, navigation, and primary actions with semantic markup. Define a small reusable set of type sizes, spacing, colors, and content widths. Follow the existing design system and use the supplied assets first.
+Build a previewable page in the chosen direction. Use the existing design system where available or start with the simplest runnable structure. Arrange headings, body copy, navigation, and primary actions. Define reusable type sizes, spacing, colors, and widths. Favor supplied assets.
 Test short and long content. Let the layout reflow when space runs out. Keep text readable on mobile without scaling down the whole page or clipping the copy.
-Inspect the actual page at roughly 390 and 1440 pixels wide. Record what appears before scrolling, where the main action sits, and which controls still need wiring. Mark anything you cannot preview as unchecked.
+Inspect the rendered page at about 390 and 1440 pixels wide. Give me the URL or file to open, what appears before scrolling, where the main action sits, and which controls still need wiring. Mark untested views as such.
 ```
 
 #### 3 · Wire up interactions
@@ -219,7 +219,7 @@ Complete the core task once by keyboard and once on a narrow screen. Report obse
 
 #### 4 · Check the details
 
-> If you have a reference, add a current screenshot at the same width. Point out what most affects reading or interaction.
+> If you can open the page, narrow the window. Tell your assistant what becomes hard to read or tap. A screenshot helps.
 
 ```text
 Compare the rendered page to the design goals with the same content and viewport. Check reading order, container widths, and visual hierarchy above the fold first. Then inspect type alignment, contrast, and image cropping. Pick up to three differences that matter most and fix them locally.
@@ -239,7 +239,7 @@ Capture existing behavior with tests, then simplify complex code one verifiable 
 
 #### 1 · Pick a target
 
-> Point to code that is easy to break, hard to test, or often edited in several places. Include a recent example.
+> Open the project and describe a time when fixing one area caused trouble elsewhere. The screen and action are enough.
 
 ```text
 Start from a recent difficult change. Read only relevant functions, direct callers, and existing tests. Identify the structure that forces changes in multiple places or makes them hard to verify. Use a real call path to show the cost.
@@ -249,7 +249,7 @@ Pick one small goal that can be reversed independently. Define observable succes
 
 #### 2 · Capture behavior
 
-> Share older inputs, sample API responses, or test entry points. Flag unusual results that must stay compatible.
+> Give an example you have used before, with the input and expected result. Flag unusual results that must stay the same.
 
 ```text
 Establish a baseline for the module without changing production logic. Exercise its public interface with a typical input, a boundary value, and a failure. Record return values, error semantics, and important side effects.
@@ -259,7 +259,7 @@ Run the checks on the old implementation and record the baseline. List suspected
 
 #### 3 · Refactor gradually
 
-> Confirm the baseline runs, then include the chosen target and input and output pairs to preserve.
+> Check that the previous step captured actual results on the old version. If the original behavior is unclear, have your assistant check it first.
 
 ```text
 Use the recorded baseline to complete only the selected goal. Extract one clearly defined responsibility within the existing module boundary, then migrate callers individually. Run relevant checks after each independently verifiable change.
@@ -269,7 +269,7 @@ Summarize each change, its verification results, and what can be reverted indepe
 
 #### 4 · Assess the trade-offs
 
-> Attach the diff and the original example of a costly change.
+> Try the original example again and compare the result. Let your assistant review the changed files.
 
 ```text
 Compare public behavior before and after the refactor, especially error handling, defaults, and side effect order. Run baseline checks and affected callers' tests. Look for new dependency directions, cycles, or unrelated formatting changes.
@@ -283,48 +283,48 @@ Use observed results to recommend which changes to keep, narrow, or undo. Flag r
 
 ### [Deploy a static site ↗](https://iphsiibl.github.io/vibecue/?lang=en#release)
 
-Check paths, deep links, and caching from build to launch. Prepare a rollback before publishing.
+Give people a working link to your site. Preview it locally, publish it, then check images and features at the live address.
 
 **Example task** · Publish our docs under the repository path on GitHub Pages. Images should load and copied article links should work in a fresh tab.
 
 #### 1 · Check readiness
 
-> Name the host, domain or repository subpath, and whether the existing site is serving users.
+> Open the site folder in your assistant. For a first launch, say who needs access, whether it can be public, and what you can spend. A custom domain can wait.
 
 ```text
-Assess whether this project can ship as a static site. Inspect only build scripts, routing, deployment configuration, and service entry points. Identify which features require a runtime service and which can run entirely in the browser.
-Confirm the base path, build command, output directory, and current release process. Check whether the client bundle could expose private configuration. Report only variable names and paths, keeping values hidden.
-List blockers, the smallest necessary adjustments, and where to recover the prior release. Clarify any ambiguous host or target first. Leave configuration and the live site untouched at this step.
+Assess whether static files can run this site. Check build scripts, routes, deployment settings, and services. Name features that need a server. If you cannot find the site files, tell me what to open first.
+If I have no host in mind, recommend one that fits the audience and budget. Explain who could see the site and source files. Identify the publish folder, any required commands, and the URL path. Check for exposed private settings. Report variable names and paths only.
+List blockers, the smallest necessary changes, and any account steps I must take. Distinguish a first launch from an update. Leave files and the live site untouched.
 ```
 
 #### 2 · Verify the build
 
-> Include the build command and exact public path, including the subdirectory if applicable.
+> This is a local rehearsal. Name the page visitors should open and the button they should try. Let your assistant identify the files to publish.
 
 ```text
-Make only essential configuration changes for the target base path. Use the project's lockfile and existing release process. Run a production build. Confirm that only public files are in the deployment directory and that it excludes local settings, test data, and credentials.
+Make only the changes needed for the target URL. Follow the existing lockfile and production build process if present. For plain HTML, CSS, and JavaScript, collect the files directly. Include only public content. Exclude local settings, test data, and credentials.
 Serve the finished build locally with a static server at the intended root or subpath. Check the home page, styles, scripts, images, and an internal link. Open the link directly and refresh it. Make sure development server fallbacks have not hidden missing files.
-Fix only build output or hosting path issues. Retest and report the candidate version, output location, and checks. Keep this step local.
+Fix only file or path issues and retest. Give me the local preview URL, an action to try, and the expected result. Identify the candidate version, file location, and failed checks. Keep this step local.
 ```
 
 #### 3 · Publish the release
 
-> Specify the repository, environment, and version authorized for deployment. For a preview, say “preview only.”
+> After trying the preview, say where to publish and who should have access. For a preview, say “Preview only. Leave the live site unchanged.” Sign in yourself and keep passwords private.
 
 ```text
-Verify that the authorized target, environment, and version match the locally tested build. Identify the last successful version and how to restore it. If the target is unclear, publication lacks authorization, or blockers remain, report only the gap and precise next step. Leave remote systems untouched in that case.
-Once ready, publish the specified version using the existing process. Exclude unrelated edits, avoid force pushes, and leave other environments alone. Track the job to completion. On failure, capture the first actionable error with essential context and avoid blind retries.
+Check the authorized destination, visibility, environment, and version against the local preview. For an update, identify how to restore the last release. For a first launch, explain how to take the site offline. Leave remote systems unchanged if blocked or missing permission. Direct me to any sign-in step without asking for passwords or tokens.
+Once ready, deploy the specified version through the chosen host. Exclude unrelated edits, avoid force pushes, and leave other environments alone. Track the job to completion. On failure, capture the first actionable error and essential context. Give the next step before retrying.
 Return the public URL, deployed version, deployment record, and rollback location. Report job status separately from live site verification.
 ```
 
 #### 4 · Check the live site
 
-> Provide the actual deployment URL and pick a core action that leaves production data intact.
+> Open the link in a private window. Visit an internal page and refresh it to check what a signed-out visitor can see.
 
 ```text
 Check the actual release URL. Verify the version through page content or asset identifiers. In a fresh session, visit the home page, open an internal link, and refresh it. Check key resource status codes and types, the first console error, and one core action with no production side effects.
 If results differ from local checks, gather evidence to distinguish an incomplete deployment, stale cache, incorrect asset paths, and script failures.
-Summarize URLs tested, passes, unverified items, and blockers. For a severe failure, give precise steps and checks for restoring the previous version. Execute a rollback only with authorization.
+Report tested URLs, passes, gaps, and blockers. For a serious failure, give steps to restore the previous version or take a first release offline, with checks. Act only with the appropriate authorization.
 ```
 
 [↑ Back to index](#index)
@@ -339,7 +339,7 @@ Prototype with mock responses, connect a model, then check quality, usage, and f
 
 #### 1 · Define inputs and outputs
 
-> Share two or three sanitized inputs and examples of good results. Include a case where a wrong answer is worse than no answer.
+> Give one example with personal details removed. Describe the result you want and a mistake the AI must avoid. Fictional test content is fine.
 
 ```text
 Scope the AI feature to one user action. Define where inputs come from, which data may be sent, what the output should look like, and how the user accepts it. Identify what deterministic code can handle and reserve the model for tasks that need it.
@@ -359,12 +359,12 @@ Test state changes with two rapid inputs and a failure during a request. Explain
 
 #### 3 · Connect the model
 
-> Name the provider, backend entry point, request budget, and environment variables. Never paste credentials.
+> Share the provider and budget if known. Otherwise, keep the demo running and ask what is missing for real requests. Never paste keys into chat.
 
 ```text
-Implement the real call using the project's server-side capabilities. Check which parameters the installed dependencies support. Read credentials in a trusted environment and keep secrets out of client code, the repository, and logs. For a static site without a trusted backend, retain the mock and specify the minimal server API.
+Use the existing server to connect the model and check supported parameters first. Read credentials only on a trusted server. Keep keys out of pages, source control, and logs. If a trusted endpoint, credentials, or provider is missing, keep the demo working. Explain what to configure, where to set it, and how to verify it before sending live requests.
 Send only required fields. Separate user material from task instructions. Set input and output limits, timeouts, and cancellation handling. Parse and validate responses before display and treat returned content as data.
-Verify call parameters and error mapping with test doubles first. Keep live trials within authorized services, data, and budget. Report configuration names, test results, and anything still disconnected.
+Test parameters and error handling with a simulated service first. Limit live trials to authorized services, data, and budget. Explain how I can verify a real model response with one test input. Flag any remaining gaps.
 ```
 
 #### 4 · Evaluate and tune
@@ -389,17 +389,17 @@ Measure one slow action under consistent conditions and decide if an optimizatio
 
 #### 1 · Set a baseline
 
-> Describe the slow action, data volume, and device. Add a target wait time if you have one.
+> Describe the device and slow action. For example, “On my phone, search results take two seconds to appear after typing.” A data count is optional.
 
 ```text
 Turn the slowdown into an action we can time repeatedly. Define start and stop signals, representative data volume, environment, and the result to preserve. Choose a primary metric users will notice and a second metric that must stay within bounds.
 Measure in isolation with existing tools. Separate first runs from repeat runs. Hold inputs and build mode constant across multiple samples. Report sample size, median, and range. Keep development and production measurements separate.
-Provide reproducible commands or steps, the raw baseline, and a way to check correctness. If you cannot measure, give a sampling plan. Leave business logic unchanged at this step.
+Provide repeatable steps, original timings, and a correctness check. If you cannot measure, tell me when to start and stop timing, how often to repeat the action, and what to record. Leave business logic unchanged.
 ```
 
 #### 2 · Find the bottleneck
 
-> Share the repeatable steps and baseline. If you have a trace, include only the slow section.
+> Reuse the timings from the previous step. You only need to know which action feels slow. Let the assistant locate the delay.
 
 ```text
 Break down where time goes during this one slow action. Use a performance trace, query timings, or rendering profile as appropriate. Distinguish the longest task from the work delaying the visible result. Avoid counting overlapping work twice.
@@ -409,7 +409,7 @@ Name the files and functions supported by the evidence. Report the bottleneck's 
 
 #### 3 · Change one thing
 
-> Pick a measured bottleneck and specify limits on correctness, data freshness, or memory use.
+> Wait for evidence of the delay, then say what must stay true. For example, “Search should be faster and still find brand-new notes.”
 
 ```text
 Make one independently reversible optimization to the confirmed bottleneck. Save the results for representative inputs first. Reduce redundant computation, data transfer, or waiting while preserving the original behavior. If caching, define its scope, capacity, and invalidation rules. Verify results after source data changes.
@@ -419,7 +419,7 @@ Report the single variable changed, its location, correctness results, and the t
 
 #### 4 · Repeat the benchmark
 
-> Provide the baseline, how the data was generated, and the one change made. Use the same device if possible.
+> Repeat the same action on the original device with the same amount of data if possible. Check both speed and results.
 
 ```text
 Repeat the measurement with the original inputs, build settings, device, and sampling rules. For both metrics, show before-and-after medians, ranges, absolute changes, and sample sizes. Flag any measurements whose conditions prevent direct comparison.
@@ -454,7 +454,7 @@ Hold off on coding. Finish with the one thing the first prototype should test an
 ```text
 Build the smallest runnable page for the chosen interaction. Pick the simplest suitable option among native HTML, SVG, and Canvas based on the visuals and behavior. Reuse existing capabilities where possible.
 Use basic shapes to complete the whole sequence from idle through activation, ongoing feedback, finish, and restart. Unify mouse and touch handling and support interrupted input. For continuous motion, update positions using elapsed time. Pause unnecessary work when the page is hidden.
-Complete the experience once and restart twice in a row. Check for accumulating event listeners or animations. Give launch instructions, interaction steps, and the two parameters that most affect how it feels.
+Complete the experience once and restart twice. Check for accumulating event listeners or animations. Tell me which file or URL to open, what to do, what I should see, and how to restart. Identify the two settings that most affect how it feels.
 ```
 
 #### 3 · Fine-tune the feel
@@ -469,7 +469,7 @@ Check the primary interaction and restart control on narrow and wide screens. Re
 
 #### 4 · Test and share
 
-> Include a first-time visitor’s observations. To reproduce the same result for others, specify what to preserve.
+> Describe what a first-time visitor did, if available. You can also try a fresh window yourself and say what should carry over when shared.
 
 ```text
 Check the full experience from first visit through completion, restart, and exit. Try a fresh session, phone rotation, backgrounding and resuming, and interrupted touch input. Check that visitors can continue, that restart clears prior state, and that resource use stays stable.
@@ -502,7 +502,7 @@ Start with a short design proposal. Only ask questions that affect the direction
 > Share product images, a recording, or brand fonts. If assets are scarce, describe how the product actually works.
 
 ```text
-Implement a working first screen in the existing stack. Align navigation, headline, and primary action to a clear grid. Tune line length and weight using the real headline, keep meaningful phrases together, and make the main action legible against every background.
+Use the existing project’s technology when available. In an empty folder, create a simple home page that opens in a browser. Build the chosen first screen. Align navigation, headline, and action to a clear grid. Tune line length and weight, keep meaningful phrases together, and make the main action easy to spot.
 Show the value of the product directly. Preserve the subject and texture in physical product shots. For software, show a real action and its result. If assets are missing, use original typography or a working miniature demo built from available content. Omit unrelated decoration.
 Preview the hero on a wide screen and phone. Adjust visual weight, crop, and button position. Share the preview location and list any assets that still need replacing.
 ```
@@ -542,7 +542,7 @@ Find visual friction in a screenshot or live page, refine the design, and protec
 > “It feels cramped” is enough. Share the page or a screenshot and point out what people should notice first.
 
 ```text
-Review the current screen before editing. Describe what draws attention first and second, then compare that order with the main user task. If you can run the page, record the starting view and key behaviors at the same window size. With only a screenshot, flag dimensions and behavior you cannot verify.
+Review the live page or a redacted screenshot without editing. Ask for one if neither is available. Describe what draws attention first and second, then compare that order with the main task. When possible, capture the current view and interactions. With screenshots alone, flag dimensions and behavior you cannot verify.
 Rank up to three visual problems. For each, identify the location, visible evidence, effect on the task, and a way to tell whether the change worked. For instance, a filter and the main action may look equally prominent because they use the same color.
 List the information, controls, state, and brand details that must survive the redesign. Keep personal taste separate from usability defects.
 ```
@@ -554,12 +554,12 @@ List the information, controls, state, and brand details that must survive the r
 ```text
 Design two alternatives for the highest-impact area using identical copy and data. Keep the layout in one and change type, spacing, and emphasis. In the other, regroup elements or change the reading order to bring the main task forward.
 Compare visual appeal, information density, and effort for users. Recommend one direction and implement a preview of that area. Explain the visible decisions, including the size relationship between headings and body text, spacing within and between groups, and which action gets the accent color.
-Compare before and after at the original dimensions. Record the rules worth reusing and components that might be affected. Keep the preview local to this area.
+Keep changes local to this area. Provide an accessible preview and compare it with the original at the same size. If you have only a screenshot, label any standalone mockup clearly and tell me which project files you need to change the real page.
 ```
 
 #### 3 · Refine the full page
 
-> After the preview, describe what feels easier and what still looks awkward. You can continue without more feedback.
+> Open the original project in your coding assistant before applying changes. After looking at the preview, describe what feels easier and what still looks awkward.
 
 ```text
 Apply the successful local changes to this page, using feedback to correct anything overdone. Align content edges and separate unrelated groups. Tune line length, line height, paragraph gaps, and heading levels. Keep labels close to their fields.
@@ -609,7 +609,7 @@ Map these decisions onto existing theme or style variables first. Give concrete 
 
 #### 3 · Update components
 
-> Start with a common control like a button, field, or search bar. Name any screens to leave untouched.
+> This step needs the original files. If you only shared screenshots, open the site folder first. Pick a shared control and name any screens to leave untouched.
 
 ```text
 Implement the selected rules with the current styling system. Migrate the most reused control on one representative screen. Inspect it before updating a second screen with a different content density. Keep the framework and business interfaces intact.
@@ -684,7 +684,7 @@ Make the main action easy to find. Compare spacing and alignment at the same vie
 > Attach a screenshot or page path. Say what users should notice first and where they should click next.
 
 ```text
-Polish this page around its primary action. Inspect the rendered page or screenshot and identify the three biggest distractions in the reading order. Explain how each one draws attention away. If you cannot see the page, first list what needs visual inspection.
+Polish this page around its primary action. Inspect the rendered view or screenshot and explain up to three distractions in the reading order. If you cannot see the page, tell me which screen and state to capture and wait for visual evidence before editing.
 
 Edit the affected component styles using the existing fonts, palette, and spacing variables. Prioritize baseline alignment, spacing between groups, text contrast, and the distinction between primary and secondary actions. Preserve business logic and the meaning of the copy.
 
@@ -699,16 +699,16 @@ Compare before and after using identical data and viewport sizes. Check long tex
 
 Trace the first useful error, reproduce it, and verify a small fix with a repeatable check.
 
-**Example task** · After I save a new nickname, the field sometimes goes blank until I refresh. I attached a redacted stack trace and response.
+**Example task** · I save a new nickname and see a success message, but the name sometimes goes blank until I refresh.
 
-> Share the shortest reproduction steps, expected and actual results, and logs around the first error. Remove tokens and personal details.
+> Start with what you clicked and saw. If you have an error screenshot, hide names, account details, and secrets.
 
 ```text
-Start with the first exception that explains the symptom. Give the shortest reproduction steps and expected result. Follow only relevant calls in the stack trace. Suggest at most two causes supported by evidence and one cheap check that could rule out each.
+Replay my actions and compare expected and observed results. If there is no error message, trace the first visible mismatch to the relevant code. Where logs are available, inspect only the first relevant error and its direct callers. Test up to two plausible causes with one inexpensive check each.
 
-Reproduce the failure before making the smallest change that addresses a confirmed cause. Avoid masking it by swallowing errors, increasing retries, or disabling validation. If you cannot reproduce it, stop at the next check most likely to distinguish the causes. Specify the smallest redacted excerpt you still need.
+Make the smallest fix for a confirmed cause. Avoid masking it by swallowing errors, increasing retries, or disabling validation. If you cannot reproduce it, hold off on edits. Tell me which screen to open, what to do, and which observation would help most.
 
-Rerun the original input and one related case that normally works. Summarize the trigger, fault location, fix, and observed results. Separate completed checks from pending ones.
+Rerun the original input and check one related feature that worked before. Summarize the cause, observations, and untested cases. End with a check I can repeat, including what to click and what would confirm the fix.
 ```
 
 [↑ Back to index](#index)
@@ -719,16 +719,16 @@ Rerun the original input and one related case that normally works. Summarize the
 
 Cover risky boundaries, failure paths, and past bugs without duplicating existing tests.
 
-**Example task** · Add coupon calculation tests for the minimum spend threshold, rounding, and refunds.
+**Example task** · Orders of $100 or more get $10 off. An order of $99.99 gets no discount. Test both sides of that threshold.
 
-> Name a function or user action and supply its business rules. Name each test after the condition, action, and observable outcome.
+> Give one example of what should happen under a specific condition. A button label is enough to locate the feature.
 
 ```text
-Read the public contract for this behavior and the closest related tests. Identify which rules already have coverage. Use the fewest input combinations that cover the riskiest branches. Consider exact thresholds, adjacent values, retries after failure, and known defects where relevant.
+Trace the user action to relevant code, documented rules, and existing tests. If a key rule is unclear, give me one concrete input and two plausible outcomes to choose from. Cover high-risk cases with a few examples, including thresholds, adjacent values, retries, and past bugs where relevant.
 
 Add cases in the existing test framework. Name each one after the condition and expected result. Assert observable behavior and control time, randomness, and network access. Derive expected values independently from the business rules. Never use the code under test to calculate its own expected result.
 
-Change only tests and run the relevant cases. If the implementation conflicts with a rule, preserve a reproducible example and report the discrepancy. Keep the expected result intact.
+Edit only tests and run the relevant cases. Report conflicts with the rules without changing expectations. If no test setup exists, give manual inputs and expected results without adding new tools. Show one example of the mistake these checks catch.
 ```
 
 [↑ Back to index](#index)
@@ -739,7 +739,7 @@ Change only tests and run the relevant cases. If the implementation conflicts wi
 
 Condense a long chat into a brief for your next session with key decisions and one next step.
 
-**Example task** · I’ll continue working on search suggestions in a new chat. Keep the debounce trade-offs, uncommitted changes, and failing tests.
+**Example task** · I want to continue search suggestions in a fresh chat. Keep why we wait for a pause in typing, changes outside the last commit, and failing examples.
 
 > Use this in the old chat. Save the result as “Project name · Next step” or paste it directly into the new chat.
 
@@ -748,7 +748,7 @@ Write a handoff I can paste into a fresh session to continue this task. Review t
 
 Cover the goal and completion criteria, confirmed constraints and reasons for decisions, key files and symbols, uncommitted changes, checks run and results, then unresolved questions. End with the smallest useful next action and how to tell it worked. Distinguish user requirements, your assumptions, and superseded plans.
 
-Return only the handoff. Aim for fewer than 200 words. Skip the trial-and-error history and full code blocks. Link to logs by path. Omit secrets, personal information, and unrelated changes.
+Return only the handoff in under 200 words if possible. Preserve one failed approach and its evidence when relevant so the next session can avoid repeating it. Omit long histories, code blocks, unrelated edits, secrets, and personal details. Reference logs by path.
 ```
 
 [↑ Back to index](#index)
@@ -761,14 +761,14 @@ Compare two viable stacks, estimate upkeep, and defer dependencies you can live 
 
 **Example task** · I’m building an internal event signup page on my own for about 200 signups a month. I need simple hosting and maintenance.
 
-> List familiar tools, budget, hosting options, and hard-to-reverse decisions. Leave unknowns open.
+> Say how many people will use it, whether they switch devices, and what you can spend monthly. No technical preferences required.
 
 ```text
-Recommend a stack within the project constraints. Start with the nonnegotiables. Compare at most two viable approaches, including one that reuses the current environment where possible. Assess each for initial deployment effort, data storage, routine maintenance, and the cost of switching. Flag unknown pricing or capacity.
+Recommend a technical approach. Infer constraints from the project and use case. Ask only questions that change the decision, such as whether users need their records on another phone. Compare up to two options, reusing existing tools where practical. Assess launch effort, data storage, upkeep, and switching costs. Flag unknown prices or limits.
 
-Pick one approach. Explain the immediate problem each new component solves. List components we can defer and the observable signal that would justify adding each one.
+Recommend one option in everyday language. Explain what I would need to maintain and what limits I would encounter. State the immediate problem each new component solves and when to revisit deferred components.
 
-Finish with an inexpensive experiment to test the shakiest assumption. Define a passing result and what to do if it fails. Leave dependencies untouched for now.
+Design a small experiment for the biggest uncertainty. Give an outcome I can observe and a fallback if it fails. This round is advice only. Do not edit files, install packages, or sign up for services.
 ```
 
 [↑ Back to index](#index)
@@ -801,14 +801,14 @@ Turn a reference image into working components, then compare the result at the o
 
 **Example task** · Build the podcast details page from the attached desktop mockup. Reuse our player and Subscribe button.
 
-> Include a reference you can use, the original viewport width, and the target route. Note what must match and where there is room to adapt.
+> Attach a reference you can use. Name the screen and the detail that matters most. Dimensions are optional.
 
 ```text
-Confirm you can see the reference image. If it is missing, ask for the image or enough layout detail to build from. Work from the overall content width and grid down to whitespace, type hierarchy, and reusable components. Mark any estimated measurements.
+Confirm the reference is visible and locate the page by name. If the image is missing, ask for it or a layout description. Estimate unknown proportions from the screenshot and label estimates. Identify content width, grid, spacing, type hierarchy, and reusable components.
 
 Build the page using the existing project structure and style variables. Keep text selectable, use semantic controls, and render repeated items from data. Flag missing assets. Never use the whole screenshot as a substitute for the page.
 
-Compare each region at the original viewport size. Fix the two most visible differences first, then check narrow screens. Explain any remaining discrepancies. If you cannot capture screenshots, list the areas that need manual comparison.
+Compare each region at a window size close to the reference. Fix up to two key differences, then check a narrow screen. Tell me how to open the page, which control to try, and what to expect. Share comparison screenshots or identify areas still needing manual review and why.
 ```
 
 [↑ Back to index](#index)
@@ -821,14 +821,14 @@ Measure what slows down one interaction, then benchmark a targeted fix under the
 
 **Example task** · Typing in search lags with 2,000 rows. Find out whether filtering or rendering takes longer.
 
-> Specify the action, data volume, and device where you see the slowdown. Attach a short performance trace if available.
+> Say which action feels slow, what result you wait for, and on which device. Rough data counts are enough. No profiling required.
 
 ```text
 Turn the slowdown into a repeatable benchmark. Keep the build mode, dataset size, device, and cache conditions fixed. Pick one metric that captures what the user feels. Define its start and end points, run the baseline several times, and record the variation.
 
 Use the available profiling tools to separate network delays, computation, and rendering. Find the largest cost we can control. Make one small change aimed at the measured bottleneck. Avoid speculative caching or new libraries.
 
-Repeat the benchmark under identical conditions. Report the sample count, before and after medians, variation, and any added costs. Check that behavior is unchanged. If you cannot measure it, provide only the sampling method and decision criteria. Make no speedup claims.
+Retest under identical conditions. Report sample size, before and after medians, variation, and added costs. Confirm behavior is unchanged. State where I should notice a difference. If measurement is unavailable, give me a start action, stop signal, and repeat count without claiming a speedup.
 ```
 
 [↑ Back to index](#index)
@@ -841,14 +841,14 @@ Rank reproducible issues by impact. Include the trigger, code location, and smal
 
 **Example task** · Review the cart merge logic on this branch. Check whether a guest’s item quantities can double when they sign in.
 
-> Specify a base branch or commit range. For uncommitted changes, ask for a review of the working tree.
+> Ask for a review of your latest changes and name the feature you worry about. Include version names if available.
 
 ```text
-Review the requested changes without editing files. Confirm the comparison range first. If none is specified, inspect both staged and unstaged changes. If there is no diff to inspect, identify the missing baseline and avoid guessing.
+Review these changes without editing files. If the scope is unspecified, inspect staged and unstaged changes and relevant new files. Skip sensitive settings. If there are no local changes, use recent commit messages to suggest a comparison by feature and date. Ask me to confirm it before reviewing.
 
 Follow only the callers and tests needed to understand the changes. Focus on boundary inputs, state consistency, recovery from failures, and compatibility with existing usage. Report only issues introduced by this diff that have a concrete impact. Skip style preferences.
 
-Order findings by impact. For each one, give the file and line or symbol, trigger, expected and actual behavior, smallest fix, and how to verify it. If you find no clear defects, say so. List any untested risks separately.
+Rank issues by impact. Start each finding with who would encounter what. Include the location, steps to reproduce, expected and actual behavior, and the smallest fix. Distinguish direct observations from code-based inferences. Say if no clear problems turn up and list untested risks.
 ```
 
 [↑ Back to index](#index)
@@ -881,14 +881,14 @@ Use sample records to define fields and test what happens to duplicates and dele
 
 **Example task** · Design a library app with multiple copies of each title. Keep the borrowing history after a reader returns a copy.
 
-> Give one typical record and one exception. Distinguish display names from stable, unique identifiers.
+> Give a fictional example of two things that can share a name and a record you must keep. Let the agent propose field names.
 
 ```text
 Work backward from the user actions to the smallest useful data model. Keep only what current reads and writes require. Show how one realistic fictional record changes from creation through an update. Then describe the entity relationships, key fields, types, required values, and uniqueness constraints.
 
 Follow the project’s naming conventions. Distinguish stable identifiers, editable properties, historical snapshots we must keep, and values we can derive. Specify units for time, money, and other ambiguous fields.
 
-Test the rules against a duplicate submission and deletion of a related object. Identify any information that could be lost. Return only the model draft and business decisions that need confirmation. Do not create tables or run migrations.
+Test the rules against duplicate submission and deletion of a related item. Show what would still appear on screen and what might be lost. Return the draft and open business decisions only. Do not create tables or run migrations.
 ```
 
 [↑ Back to index](#index)
@@ -901,14 +901,14 @@ Compare old and new records, plan a safe retry, and test recovery from a failed 
 
 **Example task** · Replace each local note’s single category with multiple tags. Users upgrading must keep their existing categories.
 
-> Share a redacted sample of each format. Mention whether older clients will continue writing records.
+> Describe what users see before and after the upgrade and what must survive. Use a fictional record. No real data export is needed.
 
 ```text
-Find where the app reads and writes data. Compare field types, defaults, and meanings in redacted samples of both versions. Walk through the new app reading an old record, retrying an interrupted upgrade, and handling writes from a client still on the old version.
+Inspect the read and write paths and test fixtures to infer the old format and new requirements. Create a fictional old record. Separate confirmed field types and defaults from assumptions. Trace reading an old record, retrying an interrupted upgrade, and a write from an older app.
 
 Favor a compatibility plan we can roll out gradually. Show input and output examples, conflict rules, the result of running the conversion twice, and when to halt the upgrade. Explain what cannot be reconstructed and how to preserve the originals.
 
-Verify record counts and key fields only in isolated tests or in-memory samples. Leave real data untouched. Provide test results and recovery steps someone can follow. Flag anything unverified.
+Verify counts and key fields in isolated tests or in-memory examples only. Leave real data untouched. Tell me what to compare on screen before and after upgrading, show test results and recovery steps, and flag anything unverified.
 ```
 
 [↑ Back to index](#index)
@@ -921,14 +921,14 @@ Find clipped content, keep key actions reachable on small screens, and recheck d
 
 **Example task** · The product table overflows on phones and hides the action buttons. Preserve the desktop column widths.
 
-> Give the narrowest target width, a long piece of real content, and the action people use most on mobile.
+> Which action is blocked on your phone? A redacted screenshot, phone model, or long title helps. No screen measurements required.
 
 ```text
-Start at the screen width where the layout breaks. Reproduce it with a long item. Inspect the overflowing element and its parents for fixed widths, intrinsic minimum sizes, positioning, or wrapping rules that cause the problem.
+Reproduce the mobile issue with a long item. If device dimensions are unknown, try 390px and 320px widths and identify these as simulations. Check the affected element and its parents for fixed widths, minimum sizes, positioning, or wrapping issues.
 
 Make a local adjustment using the existing breakpoints. Keep text readable and the main action within reach. If a wide table needs horizontal scrolling, confine it to the table region. Avoid hiding overflow globally or shrinking all text to remove the scrollbar.
 
-Check the target width, both sides of each affected breakpoint, and desktop. Include long text, overlays, and key actions with the on-screen keyboard open. Report the changed locations and observed results by width. List devices you could not simulate separately.
+Check narrow screens, both sides of affected breakpoints, and desktop. Include long text, dialogs, and actions with the keyboard open. Report test conditions and gaps. Give me steps to repeat on my phone and what a passing result looks like.
 ```
 
 [↑ Back to index](#index)
@@ -941,14 +941,14 @@ Replay slow requests, repeated clicks, and navigation in a controlled order to i
 
 **Example task** · Switching quickly between projects sometimes shows details from the previous project, especially on a slow connection.
 
-> List the actions in order, the incorrect state, and what restored it. Attach a redacted request timeline.
+> List what you clicked in order, what looked wrong, and how it recovered. Exact timing is optional.
 
 ```text
-Build a short timeline of the intermittent issue. Include user actions, request starts and completions, state writes, and UI reads. Identify which operation should be allowed to update the current state. Separate observed events from inferred timing.
+Replay my actions. Use relevant code and available records to trace clicks, requests, responses, updates, and what appeared on screen. State which action should determine the final result. Distinguish observed timing from inferences.
 
 Use the existing test tools or controlled mock responses to complete two operations in both normal and reverse order. Avoid fixed delays where possible. Find the first point where the state violates the expected rule.
 
-If the issue reproduces reliably, fix it where that state is owned and add a deterministic regression test. Otherwise, leave the code alone. Identify the fewest safe, redacted observations to collect and the next action that will distinguish possible causes.
+Once reproducible, fix only the logic that owns the update and add a regression test for both orders. Otherwise leave the code untouched. Give me a repeatable check such as “Open A, immediately open B, wait for loading to finish, and confirm B stays visible.” Flag anything unverified.
 ```
 
 [↑ Back to index](#index)
@@ -961,14 +961,14 @@ Separate calculations from side effects. Use the same inputs to verify that beha
 
 **Example task** · Extract discount calculations from form handling and order submission in checkout. Keep the public interface unchanged.
 
-> Name a function you often need to change but hesitate to touch. Specify which behavior must stay exactly the same.
+> Name a feature that often breaks when changed and what must stay the same. A button label works in place of a function name.
 
 ```text
-Inspect the target function and its direct callers. Find where overlapping responsibilities make one behavior especially hard to test in isolation. Record inputs, return values, errors, and the order of external side effects. Capture current behavior with normal, boundary, and failure examples. Note possible existing bugs separately.
+Trace the feature I described to the relevant function and its callers. Find where overlapping responsibilities make a behavior hard to test. Capture inputs, outputs, errors, and side-effect order for normal, boundary, and failure cases. Note possible existing bugs separately.
 
 Extract one well-defined piece of logic. Pass its dependencies explicitly and name it in business terms. Keep the public interface and observable behavior stable. Avoid unrelated cleanup, new frameworks, or fixes for other problems.
 
-Compare the same examples before and after, then run the relevant tests. Explain what can now change independently, which dependencies remain, and how to revert this change on its own.
+Compare the same examples before and after and run related tests. Give me one manual check and the result that should remain unchanged. Explain what can now change independently, which dependencies remain, and how to revert this edit alone.
 ```
 
 [↑ Back to index](#index)
@@ -981,14 +981,14 @@ Verify the candidate build, identify launch blockers, and prepare a concrete rol
 
 **Example task** · We’re publishing a static site under a repository subpath. Check asset URLs, page refreshes, and how to restore the last version.
 
-> Specify the target environment, last known good version, and most important user journey. Share configuration keys only.
+> Say where people will open the site and what they must be able to do. Version numbers are optional. Keep credentials private.
 
 ```text
-Check release readiness without triggering a production deployment. Identify the candidate and the last known good version. Inspect the actual build scripts and target platform configuration. Check only the asset paths, environment settings, data compatibility, and dependencies affected by this diff.
+Assess readiness without deploying to production. Identify the candidate and last working version from the project settings, build scripts, and release history. For a first launch, explain how to disable the new entry point if needed. Check only affected asset paths, configuration, compatibility, and dependencies.
 
 Run local checks that you can confirm make no external writes. Where possible, exercise one core user journey against the built output. Group commands or evidence into passed checks, release blockers, and pending checks. Omit configuration values.
 
-Give a smoke test to run immediately after launch, concrete rollback triggers, steps to restore the previous version, and a way to confirm recovery. Explain where missing information limits the assessment.
+Lead with a plain-language release recommendation and blockers. Tell me which address to open after launch, what to do, and what I should see. Give rollback triggers, recovery steps, and signs of a successful recovery. Flag anything you cannot confirm.
 ```
 
 [↑ Back to index](#index)
@@ -1008,7 +1008,7 @@ Build an interactive local prototype around the single user behavior most worth 
 
 Use a few realistic fictional records to connect the starting screen, key choice, and result. Every clickable control on the main path should provide feedback. Let the user go back, change a choice, and reset the demo. Label simulated data and actions that will not send or save anything. Defer unrelated account and backend work.
 
-Run through the demo yourself and record the outcome. Include startup instructions, a trial task that gives away no steps, and two places to watch for hesitation.
+Try the demo and record the result. Give me a preview link or explain where to start, what to enter, and what success looks like. Add a trial task that gives away no steps and two places to watch for hesitation. Flag any demo steps you could not run.
 ```
 
 [↑ Back to index](#index)
@@ -1021,14 +1021,14 @@ Map API fields to the UI in one place and handle missing values, errors, and ret
 
 **Example task** · Switch the orders list to a paginated API. Amounts come back in cents and the shipping address can be null.
 
-> Include API documentation and one success and one error response with credentials removed. Note units and nullable fields.
+> Name the screen that needs live data and what it should show. If available, share API documentation with credentials and secrets removed.
 
 ```text
-Compare the page’s data model with the documented API contract. List field mappings, type and unit conversions, and defaults. Flag missing details that could change the business meaning before proceeding. Never invent endpoints, permissions, or response values.
+Check existing requests, server code, and documentation for the real data source. Compare fields, units, types, and missing values with what the screen needs. If no reliable interface is available, explain which information is missing and who might have it. Never invent endpoints, permissions, or responses.
 
-Connect the API through the existing request layer. Centralize conversions so presentation components keep a stable data shape. Distinguish loading, a valid empty result, a failed request, and a malformed response. Handle stale responses and prevent duplicate writes on retry.
+Once the interface is known, connect it through the request layer. Centralize conversions and keep the UI data shape stable. Distinguish loading, empty results, failures, and malformed responses. Ignore stale responses and prevent duplicate writes on retry.
 
-Use sanitized samples for success, empty results, and errors. Check what the page actually displays. Report what the mocks verified and what still needs testing against the live service.
+Test success, empty results, and failures with sanitized samples. If an approved test environment is available, compare one real response with the displayed values. Give me a check I can repeat. Distinguish mock coverage from verified integration.
 ```
 
 [↑ Back to index](#index)
@@ -1059,16 +1059,16 @@ Test with a simulated slow response and a failure followed by a successful retry
 
 Compare CI with your local setup and isolate a remote-only failure one variable at a time.
 
-**Example task** · The build works locally, but GitHub Actions on Linux cannot find a component. I attached the failing step’s logs.
+**Example task** · The site runs on my computer, but the latest build in GitHub Actions has a red X and says it cannot find a component.
 
-> Share sanitized logs around the first failing step, the command that passes locally, and the commit ID.
+> Start with a link or redacted screenshot of the failed run. Mention the last change if you know it.
 
 ```text
-Find the first command that actually failed in CI. Separate its original error from cascading failures. Compare the local and CI commit, working directory, runtime, lockfile, and build flags. Check only whether environment variables exist. Keep their values out of the output.
+Use the project configuration and accessible run history to locate the failing revision, step, and first command that failed. If you cannot access the run, tell me exactly where to click, which step to expand, and the few lines to share with secrets hidden.
 
-Use the logs to choose the most likely difference. Design a local reproduction that changes just that condition. Once the cause is confirmed, make the smallest fix that preserves all quality checks. Never skip tests or delete the lockfile to hide the failure.
+Compare the local and CI revisions, working directories, operating systems, runtimes, lockfiles, and build flags. Check only whether settings exist. Vary one evidence-backed difference locally, then make the smallest fix for a confirmed cause. Preserve existing checks and lockfiles.
 
-Rerun the original command. Report before and after results and which steps still need a CI run. If evidence is missing, name the exact step and smallest additional log excerpt needed.
+Rerun the original command and compare results. Distinguish local success from a confirmed CI pass. Tell me how to verify that the original failing step actually ran and passed for the right revision. Do not push or trigger a release without permission.
 ```
 
 [↑ Back to index](#index)
@@ -1101,10 +1101,10 @@ Turn the actual diff into user-facing changes, upgrade steps, and known limitati
 
 **Example task** · Summarize changes from v1.3.0 to the release candidate. Explain how the new export format affects existing users.
 
-> Give the start and end tags or commit IDs and the intended audience. Use “Unreleased” if the version is still open.
+> Try “since the last release” and name the audience. Use “Unreleased” when there is no version number yet.
 
 ```text
-Review the commits and actual diff across the requested range. Combine revisions of the same feature and omit reverted changes and internal cleanup. If the starting point is unclear, first tell me which tag or commit ID you need.
+Inspect the requested commits and actual changes without editing files. For “since the last release,” check the release history and matching tag and state the range used. If unclear, offer dates and features I can recognize to pick a starting point. Combine related revisions and omit reverted changes and internal cleanup.
 
 Write concise Markdown release notes for users. Group entries into new features, changes to existing behavior, fixes, and upgrade notes. Skip empty sections. Explain who is affected and what they can do now. For breaking changes, include any steps to take before upgrading and how to verify the result.
 
