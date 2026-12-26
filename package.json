@@ -1,0 +1,11 @@
+{
+  "name": "vibecue",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Vibe Coding 提示词工厂",
+  "scripts": {
+    "test": "node --test",
+    "start": "python -m http.server 5173 --bind 127.0.0.1"
+  }
+}
