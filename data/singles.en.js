@@ -391,4 +391,60 @@ Prefer existing assets or material cleared for use. For missing images, provide 
 
 Reserve space to prevent layout shifts. Check the subject, sharpness, and failed loads at narrow and wide widths. List asset paths and outstanding needs.`,
   },
+  {
+    id: 'single-motion',
+    title: 'Make motion explain change',
+    desc: 'Show where content went, let people act again immediately, and respect reduced motion.',
+    category: '界面设计',
+    tags: ['Microinteractions', 'Motion design', 'Reduced motion'],
+    example: 'After I drag a task into Done, I often lose track of it. Make the landing spot clear and let me undo immediately.',
+    tip: 'Describe the view before and after an action and the moment you wonder whether it worked.',
+    prompt: `Find the point where someone is most likely to lose track of what changed. Sketch the starting state, transition, and final state. Identify what should stay still and what needs attention. Use motion only to explain a cause or show where something went.
+
+Implement a short transition using the existing motion conventions. Choose timing based on travel distance and how frequently the action repeats. Acknowledge input immediately and show success only after confirmation. Allow reversal mid-transition. Prevent queued animations, layout jumps, and lost focus. For reduced motion, use a static highlight or a text cue.
+
+Test rapid repeats, undo, a failed request, and keyboard input. Check that the final view matches the data. Include a short recording or replay steps and identify any untested cases.`,
+  },
+  {
+    id: 'single-dashboard',
+    title: 'Make dashboards scannable',
+    desc: 'Organize metrics, tables, and filters so people can compare values and spot exceptions quickly.',
+    category: '界面设计',
+    tags: ['Dashboards', 'Tables', 'Information density'],
+    example: 'Support staff scan hundreds of refunds for approaching deadlines. Eight summary cards push all orders below the fold.',
+    tip: 'Name a question you ask every day. Provide a few sanitized rows and say which fields you compare side by side.',
+    prompt: `Organize the dashboard around the first decision someone makes on arrival. Separate essential figures, supporting context, and occasional detail. Inspect the initial viewport with sanitized data at realistic volumes. Put frequently compared values in the same line of sight.
+
+Update the existing components. Combine redundant summaries and make it clear which filters apply to which results. Align numeric columns by place value and label units, time ranges, and comparison baselines. Use text or symbols to flag exceptions. Preserve sorting, filters, exports, drill-downs, and metric definitions.
+
+Check long names, large numbers, zeroes, and missing values. Compare visible row counts at the same viewport size and count the steps needed to locate an exception. Confirm that a narrow screen still shows which record each key number belongs to.`,
+  },
+  {
+    id: 'single-form',
+    title: 'Simplify a long form',
+    desc: 'Group fields in a natural order and help people find missing details, fix mistakes, and submit.',
+    category: '界面设计',
+    tags: ['Forms', 'Grouping', 'Error recovery'],
+    example: 'Event attendees scroll past a full page of company details even when registering as individuals. Errors are hard to find after submission.',
+    tip: 'Describe a typical applicant, conditional questions, and any required fields that must stay mandatory.',
+    prompt: `Walk through the form as a typical user. Identify fields people can fill out in sequence, details they must look up, and questions that depend on earlier answers. Group fields in the order people gather the information. Hide irrelevant groups only where existing business rules allow it. Keep required fields and the submission format intact.
+
+Update layout and copy. Keep labels visible after entry, size inputs to suggest the expected content, and place related fields together. Pair inline errors with a summary that links to each affected field. Make it clear when the next action submits the form. Preserve eligible input across section changes and validation failures.
+
+Test completion and a failed attempt followed by correction using both a keyboard and a phone. Check that the virtual keyboard and fixed footer leave the focused error visible. Use test data or simulated submissions and report what you observed.`,
+  },
+  {
+    id: 'single-ui-review',
+    title: 'Critique a page design',
+    desc: 'Get precise visual annotations, explain their impact on use, and prioritize the next edits.',
+    category: '界面设计',
+    tags: ['Screenshot annotations', 'Design critique', 'Visual review'],
+    example: 'My portfolio feels generic. Review only the opening screen and tell me what draws attention away from the work.',
+    tip: 'Share a screenshot or accessible page, the intended audience, the feeling you want, and a detail you want to keep.',
+    prompt: `Review the visuals only. Leave code and design files unchanged. Look at the screenshot or rendered page and name the first three elements that attract attention. Compare that order with the page goal. If no visual is available, ask for the specific view and state you need.
+
+Identify one distinctive detail worth keeping. Give up to five annotations in order of impact. Locate each by region and visible copy. Describe the evidence, the effect on understanding or use, a specific edit, and a way to check it. Name the edges that should align or the group that should recede. Separate observations, taste, and assumptions that need testing.
+
+Finish with the order you would choose if limited to three edits. Explain what comes first and what can wait. Flag interaction and performance questions a screenshot cannot answer.`,
+  },
 ]
