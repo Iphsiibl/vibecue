@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 343" width="960" height="343" role="img">
+  <title>从收藏书籍到只显示已收藏的书</title>
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#e8e6e2"/></pattern>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif }
+      .line { fill: none; stroke: #202127; stroke-linecap: round; stroke-linejoin: round; stroke-width: 3.2 }
+      .arrow { fill: none; stroke: #202127; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.8 }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="958" height="341" rx="24" fill="#fffdfb" stroke="#eee9e4" stroke-width="2"/>
+  <rect x="2" y="2" width="956" height="339" rx="24" fill="url(#dots)"/>
+  <text x="219" y="58" text-anchor="middle" font-size="24" font-weight="700" fill="#202127">第 1 轮 · 收藏书籍</text>
+  <text x="736" y="58" text-anchor="middle" font-size="24" font-weight="700" fill="#202127">第 2 轮 · 增加筛选</text>
+  <g transform="translate(47 91)">
+    <rect x="4" y="5" width="340" height="190" rx="14" fill="#202127"/>
+    <rect width="340" height="190" rx="14" stroke="#202127" stroke-width="3" fill="white"/>
+    <path class="arrow" d="M1 57h338"/>
+    <text x="21" y="37" text-anchor="start" font-size="22" font-weight="700" fill="#202127">书架</text>
+
+    <rect x="23" y="69" width="32" height="42" rx="4" fill="#ffebe1" stroke="#202127" stroke-width="2.5"/>
+    <path d="M30 70v39" stroke="#202127" stroke-width="2"/>
+    <text x="75" y="98" text-anchor="start" font-size="19" font-weight="600" fill="#202127">同名书</text>
+    <text x="208" y="97" text-anchor="middle" font-size="17" font-weight="500" fill="#565c68">ID 01</text>
+    <path transform="translate(300 90)" fill="#ff591f" d="M-10-13h20v26L0 5-10 13Z" stroke="#ff591f" stroke-linejoin="round" stroke-width="2.6"/>
+    <rect x="23" y="129" width="32" height="42" rx="4" fill="#edeaff" stroke="#202127" stroke-width="2.5"/>
+    <path d="M30 130v39" stroke="#202127" stroke-width="2"/>
+    <text x="75" y="158" text-anchor="start" font-size="19" font-weight="600" fill="#202127">同名书</text>
+    <text x="208" y="157" text-anchor="middle" font-size="17" font-weight="500" fill="#565c68">ID 02</text>
+    <path transform="translate(300 150)" fill="white" d="M-10-13h20v26L0 5-10 13Z" stroke="#202127" stroke-linejoin="round" stroke-width="2.6"/>
+    <path d="M21 119h298" stroke="#ebe8e5" stroke-width="2"/>
+  </g>
+  <g transform="translate(570 91)">
+    <rect x="4" y="5" width="340" height="190" rx="14" fill="#202127"/>
+    <rect width="340" height="190" rx="14" stroke="#202127" stroke-width="3" fill="white"/>
+    <path class="arrow" d="M1 57h338"/>
+    <text x="21" y="37" text-anchor="start" font-size="22" font-weight="700" fill="#202127">书架</text>
+    <rect x="148" y="10" width="176" height="37" rx="18.5" fill="#ffebe1"/>
+    <text x="217" y="35" text-anchor="middle" font-size="17" font-weight="650" fill="#202127">只看收藏</text>
+    <rect x="272" y="17" width="42" height="23" rx="11.5" fill="#ff591f"/>
+    <circle cx="302" cy="28.5" r="8.4" fill="white"/>
+    <rect x="23" y="69" width="32" height="42" rx="4" fill="#ffebe1" stroke="#202127" stroke-width="2.5"/>
+    <path d="M30 70v39" stroke="#202127" stroke-width="2"/>
+    <text x="75" y="98" text-anchor="start" font-size="19" font-weight="600" fill="#202127">同名书</text>
+    <text x="208" y="97" text-anchor="middle" font-size="17" font-weight="500" fill="#565c68">ID 01</text>
+    <path transform="translate(300 90)" fill="#ff591f" d="M-10-13h20v26L0 5-10 13Z" stroke="#ff591f" stroke-linejoin="round" stroke-width="2.6"/>
+
+
+  </g>
+  <g class="arrow"><path d="M408 192H547" stroke-dasharray="6 7"/><path d="M540 185l10 7-10 7"/></g>
+  <circle cx="480" cy="191" r="26" fill="#ff591f" stroke="#202127" stroke-width="3"/>
+  <path d="M469 191h22m-11-11v22" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/>
+  <text x="480" y="244" text-anchor="middle" font-size="20" font-weight="650" fill="#202127">追加需求</text>
+  <path transform="translate(913 83) scale(0.92)" d="M0-14Q1-1 13 0Q1 1 0 14Q-1 1-13 0Q-1-1 0-14Z" fill="#ff591f" stroke="#202127" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="218" y="320" text-anchor="middle" font-size="18" font-weight="500" fill="#565c68">两本同名书，只收藏第一本</text>
+  <text x="740" y="320" text-anchor="middle" font-size="18" font-weight="500" fill="#565c68">打开筛选，只显示已收藏的那本</text>
+</svg>
