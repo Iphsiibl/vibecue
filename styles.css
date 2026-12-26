@@ -214,8 +214,8 @@ kbd {
 }
 @media (max-width: 350px) {
   .tools a:first-child span { display: none }
-  :lang(en) .tabs { gap: 10px }
-  :lang(en) .tabs button { font-size: 13px }
+  .tabs { gap: 10px }
+  .tabs button { font-size: 13px; white-space: nowrap; gap: 4px }
   :lang(en) h1 { font-size: 5.95vw }
   .filter { gap: 6px }
   .filter button { font-size: 12px; padding-inline: 8px }

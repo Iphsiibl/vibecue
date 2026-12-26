@@ -227,7 +227,8 @@ export function showTools(id) {
 
   const task = $('#kit-task'), extra = $('#kit-extra'), preset = $('#kit-preset')
   const preview = $('#kit-preview')
-  function update(sync = false) {
+  function update(sync = false, reveal = false) {
+    const previous = output
     if (styles) {
       const current = data.preset
       $('#kit-status').textContent = t('浏览器默认 · ', 'Default · ') + (presets[current]?.[0] || t('无', 'Off'))
@@ -254,6 +255,18 @@ export function showTools(id) {
       button.setAttribute('aria-pressed', tool.defaults ? draft.selected.includes(key) : key === draft.choice)
     }
     preview.textContent = output
+    // Show the changed sentence in long prompts without moving the form.
+    if (reveal && previous && output !== previous && preview.scrollHeight > preview.clientHeight) {
+      const before = previous.split('\n')
+      const after = output.split('\n')
+      const line = after.findIndex((part,i) => part !== before[i])
+      const index = line < 0 ? after.length - 1 : line
+      const start = index ? after.slice(0,index).join('\n').length + 1 : 0
+      const range = document.createRange()
+      range.setStart(preview.firstChild,start)
+      range.setEnd(preview.firstChild,start + after[index].length)
+      preview.scrollTop += range.getBoundingClientRect().top - preview.getBoundingClientRect().top - 32
+    }
     drafts.set(id, draft)
     try { sessionStorage.setItem(key + id, JSON.stringify(draft)) } catch { /* In-memory copy is still usable. */ }
   }
@@ -270,8 +283,7 @@ export function showTools(id) {
     const {control} = event.target.dataset
     if (control) {
       draft[control] = event.target.value
-      update()
-      preview.scrollTop = 0
+      update(false,true)
       return
     }
     if (event.target !== preset) return
@@ -310,7 +322,7 @@ export function showTools(id) {
       draft = undo
       undo = null
     } else return
-    update(true)
-    preview.scrollTop = 0
+    update(true,!!option)
+    if (!option) preview.scrollTop = 0
   }
 }

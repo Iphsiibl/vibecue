@@ -36,7 +36,13 @@ export function setupJump() {
       // Both shortcuts open the same form. Select the intended action after the router renders it.
       const action = target === 'restore' ? 'revert' : 'commit'
       window.addEventListener('hashchange', () => {
-        if (location.hash === '#checkpoint') $(`#toolkit [data-option="${action}"]`)?.click()
+        if (location.hash !== '#checkpoint') return
+        const mode = $('#toolkit [data-control="mode"]')
+        if (mode) {
+          mode.value = 'plan'
+          mode.dispatchEvent(new Event('change',{bubbles:true}))
+        }
+        $(`#toolkit [data-option="${action}"]`)?.click()
       }, { once: true })
       location.hash = 'checkpoint'
     } else location.hash = target
