@@ -1,5 +1,6 @@
 import { english, t } from './i18n.js'
-import { $, copy, escapeText as esc, projectFor, save } from './common.js'
+import { $, copy, data, escapeText as esc, projectFor, save } from './common.js'
+import { presetPicker } from './preset-picker.js'
 import { icon } from './icons.js'
 import { newRound } from './library.js'
 import { designBrief, designDefaults, directions, focusAreas, modes, pages, readDesign } from './design-brief.js'
@@ -44,8 +45,9 @@ function addToWorkflow(form, brief) {
   const project = projectFor(template)
   const task = form.mode === 'refine' ? t('仅精修反馈涉及的区域。','Refine only the areas in the feedback. ') + brief.context : brief.context
   const next = newRound(template, task, brief.notes)
+  if (form.preset !== 'default') next.preset = form.preset
   const existing = project.rounds.findIndex(r =>
-    r.template === template && r.task === task && r.notes === brief.notes)
+    r.template === template && r.task === task && r.notes === brief.notes && (r.preset ?? 'default') === form.preset)
   if (existing !== -1) project.active = existing
   else if (project.rounds.length === 1 && JSON.stringify(project.rounds[0]) === JSON.stringify(newRound(template))) {
     project.rounds[0] = next
@@ -56,7 +58,8 @@ function addToWorkflow(form, brief) {
 
 export function showDesigner() {
   const root = $('#designer')
-  if (root.childElementCount) return
+  if (root.childElementCount && root.dataset.fallback === data.preset) return
+  root.dataset.fallback = data.preset
   let form = loadDraft()
   let brief
   const press = (name, test) => root.querySelectorAll('[data-' + name + ']').forEach(button => {
@@ -98,6 +101,7 @@ export function showDesigner() {
         <textarea rows="3" id="design-task"></textarea>
         <div class="design-label"><label for="design-keep">${t('必须保留的内容','What must stay the same')}</label><small>${t('选填','Optional')}</small></div>
         <textarea rows="2" id="design-keep" placeholder="${t('例如保留品牌色、现有组件和结算流程。','For example, keep brand colors, shared components, and checkout behavior.')}" ></textarea>
+        ${presetPicker('design-preset', form.preset)}
         <div class="design-quick">
           <button class="outline" data-preview>${t('查看预览','Preview')}${icon('down',15)}</button>
           <button class="primary" data-quick-copy>${icon('copy',17)}${t('复制提示词','Copy prompt')}</button>
@@ -120,14 +124,16 @@ export function showDesigner() {
   const task = $('#design-task')
   const keep = $('#design-keep')
   const type = $('#design-page')
+  const preset = $('#design-preset')
   const preview = $('.design-body')
   function syncForm() {
     type.value = form.page
+    preset.value = form.preset
     task.value = form.task
     keep.value = form.constraints
   }
   function update(rule) {
-    brief = designBrief(form)
+    brief = designBrief(form, data.preset)
     task.placeholder = examples[form.mode]
     const auto = form.mode === 'create' ? t('由 Agent 选择','Let the agent choose') : t('保留原风格','Keep current style')
     $('.design-auto').innerHTML = icon(form.style === 'auto' ? 'check' : 'magic', 15) + auto
@@ -195,6 +201,7 @@ export function showDesigner() {
     update(directions[style]?.[1] ?? focusAreas[focus]?.[1])
   }
   type.onchange = () => { form.page = type.value; update(pages[form.page][1]) }
+  preset.onchange = () => { form.preset = preset.value; update(); preview.scrollTop = preview.scrollHeight }
   task.oninput = () => { form.task = task.value; update() }
   keep.oninput = () => { form.constraints = keep.value; update() }
 }

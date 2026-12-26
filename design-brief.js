@@ -1,4 +1,5 @@
 import { t } from './i18n.js'
+import { isPreset, withPreset } from './data/presets.js'
 
 export const modes = {
   improve: t('美化现有页面', 'Redesign'),
@@ -57,12 +58,13 @@ export const focusAreas = {
 }
 
 export function designDefaults() {
-  return { mode:'improve', page:'general', style:'auto', focus:[], task:'', constraints:'' }
+  return { mode:'improve', page:'general', style:'auto', focus:[], task:'', constraints:'', preset:'default' }
 }
 
 export function readDesign(value) {
   const clean = designDefaults()
   if (!value || typeof value !== 'object') return clean
+  if (isPreset(value.preset) || value.preset === 'none') clean.preset = value.preset
   for (const [key, set] of Object.entries({mode:modes, page:pages, style:directions})) {
     if (typeof value[key] === 'string' && Object.hasOwn(set, value[key])) clean[key] = value[key]
   }
@@ -71,8 +73,8 @@ export function readDesign(value) {
   return clean
 }
 
-export function designBrief(input) {
-  const {mode, page, style, focus, task, constraints} = readDesign(input)
+export function designBrief(input, defaultPreset = '') {
+  const {mode, page, style, focus, task, constraints, preset} = readDesign(input)
   const review = mode === 'review'
   const create = mode === 'create'
   const goal = {
@@ -98,5 +100,6 @@ export function designBrief(input) {
   const verify = review
     ? t('按影响排序，最多给三项建议。每项包含位置、可见证据、具体改法和验收动作。区分审美偏好与使用障碍。标出仅凭截图无法确认的行为，最后写一条可直接交给开发者的修改指令。', 'Prioritize up to three findings. Include location, visible evidence, a specific change, and a way to check each one. Separate taste from usability problems. Flag behavior a screenshot cannot confirm. End with one implementation request.')
     : t('复用项目已有组件和样式，保留原有数据与功能，不编造用户评价或业务数据。在 1440px 和 390px 宽度检查真实内容、键盘焦点和主要操作。用同一组内容给出截图或可复查的结果，说明改动理由和未测项。', 'Reuse project components and styles. Preserve existing data and behavior. Do not invent testimonials or metrics. At 1440px and 390px, check real content, keyboard focus, and the primary action. Provide screenshots or reproducible results with the same content, the rationale, and anything untested.')
-  return { text:[goal,context,notes,verify].filter(Boolean).join('\n\n'), context, notes }
+  const body = [goal,context,notes,verify].filter(Boolean).join('\n\n')
+  return { text:withPreset(body,preset,defaultPreset), context, notes }
 }
