@@ -36,14 +36,14 @@ function build(input) {
   const audit = input?.intent === 'audit'
   return [
     audit ? t('本轮只评审界面，不修改文件。以下内容只作评审标准。', 'Review the interface only. Do not modify files. Treat the following as review criteria.')
-      : t('找出页面显得模板化、用起来费劲的具体原因，再在现有项目里做局部精修。保留品牌特征、已有数据和主要操作。', 'Identify what makes the page look generic or feel awkward. Make targeted refinements within the existing project. Preserve brand identity, data, and primary actions.'),
+      : t('找出模板感和操作不顺的原因，在现有项目里做局部精修。保留品牌特征、数据和主要操作。如果我只要建议，或你无法确定对应的页面代码，先给方案，不改文件。', 'Identify what feels generic or awkward. Refine only the affected areas in the existing project. Preserve branding, data, and key actions. If I only want advice or you cannot identify the relevant code, propose a plan without editing files.'),
     task && t('页面与用户目标', 'Page and user goal') + '\n' + task,
     extra && t('参考细节与保留项', 'Reference details and constraints') + '\n' + extra,
     t('先查看实际页面或脱敏的现状图。看不到时先索要入口或图片。有参考图时逐项对比相同区域，说明值得借鉴的比例、节奏或反馈方式。仅凭截图无法确认的行为标为待验证。', 'Inspect the live page or a redacted current screenshot. If unavailable, request a page path or image first. If a reference is provided, compare corresponding areas and identify useful proportions, rhythm, or feedback. Flag behavior a screenshot cannot confirm.'),
     checks.join('\n'),
     t('按对主任务的影响选出最多三处问题，每处写明位置、可见证据、修改办法和验收动作。区分审美偏好和操作障碍。', 'Prioritize up to three issues by impact on the main task. Give the location, visible evidence, specific fix, and acceptance action for each. Distinguish taste from usability barriers.'),
     audit ? t('最后给一条可交给开发者的修改指令，写清桌面、手机和键盘操作要怎么复查。', 'Finish with one developer-ready change request and a plan for desktop, mobile, and keyboard checks.')
-      : t('改前留存基线，改后用相同内容在 1440px 与 390px 对比前后截图。实际点击主按钮，用键盘走通主路径，复查加载、空状态和错误恢复。只报告实际完成的检查，列出未测项。', 'Capture a baseline. Compare before and after screenshots with identical content at 1440px and 390px. Click the main button, follow the key path by keyboard, and recheck loading, empty states, and error recovery. Report actual checks and flag untested items.'),
+      : t('改前留存基线，改后用相同内容在 1440px 与 390px 对比前后截图。在测试环境点击主按钮，用键盘走通主路径，复查加载、空状态和错误恢复。不要触发真实预约、付款或通知。列出实测结果和未测项，告诉我点哪里能看到变化。', 'Capture a baseline. Compare before and after screenshots with identical content at 1440px and 390px. In a test environment, try the main action with a pointer and keyboard. Recheck loading, empty states, and error recovery. Avoid real bookings, charges, or notifications. Report results, gaps, and where I can see the changes.'),
   ].filter(Boolean).join('\n\n')
 }
 
