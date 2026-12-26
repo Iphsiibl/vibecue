@@ -36,7 +36,7 @@ function build(input) {
   const extra = typeof input?.extra === 'string' ? input.extra.trim() : ''
   const guided = input?.mode === 'guided' && choice !== 'diff'
   return [
-    t('先只读确认仓库、当前分支、提交号和未提交改动，区分我已有的工作与本次目标。用日常语言说明影响范围、备份位置和恢复路径。目标不清时先问我。', 'Start read-only. Identify the repository, current branch, commit ID, and pending edits. Separate my existing work from this request. Explain the impact, backup location, and recovery steps in plain language. Ask if the target is unclear.'),
+    t('先只读确认仓库、当前分支、提交号和未提交改动，区分我已有的工作与本次目标。用日常语言说明影响范围、备份位置和恢复路径。目标不清时，按时间和可见改动列出候选版本让我认，不要求我记住提交号。', 'Start read-only. Identify the repository, current branch, commit ID, and pending edits. Separate my existing work from this request. Explain impact, backup location, and recovery in plain language. If the target is unclear, help me identify it by date and visible changes without requiring a commit ID.'),
     task && t('本次目标\n', 'Goal\n') + task,
     extra && t('需要保留的工作\n', 'Work to preserve\n') + extra,
     rules[choice],

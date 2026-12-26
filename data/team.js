@@ -46,7 +46,7 @@ function build(input) {
   const plan = input?.execution === 'plan'
   return [
     plan ? t('你是主 Agent。本轮只输出分工计划和可分别复制的任务指令。不要启动子任务、修改文件或声称已经执行。', 'You are the lead. Return a plan and separate copyable assignments only. Do not launch workers, edit files, or claim execution.')
-      : t('你是主 Agent。按以下分工在授权范围内推进任务，负责整合与最终验收。', 'Act as the lead. Coordinate and deliver the authorized work, taking responsibility for integration and acceptance.'),
+      : t('你是主 Agent。按以下分工在授权范围内推进任务，负责整合与最终验收。若我明确只要方案，以下执行步骤仅写入计划，不启动子任务或修改项目。', 'Act as the lead. Coordinate the authorized work and own integration and acceptance. If I explicitly request a plan only, describe the execution steps without starting workers or changing the project.'),
     task ? t('共同目标', 'Shared goal') + '\n' + task : t('先问我本次要交付什么、怎样算成功。收到答案后再分工。', 'Ask what to deliver and what would count as success. Wait for my answer before assigning work.'),
     extra && t('已有分工与限制', 'Existing ownership and constraints') + '\n' + extra,
     sizeRules[capacity] + (capacity === 'solo' ? '' : t('缺少并行能力时由主 Agent 逐项完成，注明实际分工。', ' If parallel work is unavailable, use a solo sequence and be explicit about who did what.')),
@@ -68,9 +68,9 @@ export const team = {
   action: t('安排分工', 'Plan teamwork'),
   choices, defaults, controls, build,
   taskLabel: t('共同交付目标', 'Shared deliverable'),
-  taskHint: t('描述一次完整操作和用户应该看到的结果。', 'Describe one complete user journey and its expected result.'),
+  taskHint: t('例如，用户在手机上收藏文章，换到电脑登录后也能找到。', 'For example, someone saves an article on their phone and can find it after signing in on a computer.'),
   extraLabel: t('已有分工与限制', 'Ownership and constraints'),
-  extraHint: t('例如，哪些文件有人在改？接口是否已定？', 'Which files already have owners? Is there an agreed API?'),
+  extraHint: t('例如，同事正在改登录页面，请保留他正在做的内容。', 'For example, a teammate is editing sign-in. Leave their changes intact.'),
   example: {
     selected: [...defaults], capacity: 'pair', execution: 'deliver',
     task: t('让登录用户收藏和取消收藏文章。刷新后仍显示真实状态，请求失败时恢复按钮并允许重试。', 'Let signed-in users save and unsave articles. Persist state across reloads. Restore the button and offer retry on failure.'),

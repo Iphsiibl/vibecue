@@ -44,9 +44,9 @@ export const acceptance = {
   action: t('准备验收', 'Plan checks'),
   choices, defaults, build,
   taskLabel: t('要验收的功能', 'Feature to verify'),
-  taskHint: t('写下用户从哪里开始，最后应该看到什么。', 'Where does the user start and what should happen?'),
+  taskHint: t('例如，提交反馈后刷新页面，我应当只看到一条新记录。', 'For example, after I send feedback and reload, I should see exactly one new entry.'),
   extraLabel: t('环境与预期', 'Environment and expectations'),
-  extraHint: t('可以测试哪些环境？请勿填写真实账号、密码或令牌。', 'Which test environment is available? Omit credentials and tokens.'),
+  extraHint: t('例如，只能在本机预览，不能发真实邮件。请勿填写账号、密码或令牌。', 'For example, use the local preview only and never send real emails. Omit credentials and tokens.'),
   example: {
     selected: ['connected', 'mock', 'persistence', 'mobile'],
     task: t('手机上登录后收藏一篇文章。刷新后仍在收藏夹，且只出现一次。', 'Sign in on mobile and bookmark an article. It should appear exactly once after a reload.'),

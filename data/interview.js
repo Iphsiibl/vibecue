@@ -44,7 +44,7 @@ function build(input) {
     (input?.pace === 'pair'
       ? t('每轮最多问两个相关问题', 'Ask up to two related questions per round')
       : t('每轮只问一个问题', 'Ask one question at a time')) +
-      t('，只追问会改变首版范围或验收的问题。等我回答后再继续，沿用已确认的信息。确认受众、触发场景、核心操作、要保存的数据、保存位置与保留时间。', '. Only ask about gaps that could change scope or acceptance. Wait for each reply and reuse confirmed answers. Establish the audience, trigger, main action, and what data must persist, where, and for how long.'),
+      t('，只追问会改变首版范围或验收的问题。等我回答后再继续，沿用已确认的信息。我不确定时，给两个日常场景让我选。确认受众、触发场景、核心操作、要保存的数据、保存位置与保留时间。', '. Ask only about gaps that could change scope or acceptance. Wait for each reply and reuse confirmed answers. If I am unsure, offer two everyday examples to choose from. Establish the audience, trigger, main action, and what data must persist, where, and for how long.'),
     t('信息足够后，输出一页简短 PRD。写清目标、首版必需功能、一条从入口到结果的最短路径和暂缓清单。分开记录已确认事实、假设与待定项。用正常、空数据、异常三个例子验收，每例写出起点、动作和可观察结果。', 'Once the essentials are clear, produce a one-page product brief (PRD). Include the goal, essentials, one path from entry to outcome, and a deferred list. Separate confirmed facts, assumptions, and open decisions. Give three acceptance examples covering normal use, empty data, and failure, each with a starting state, action, and observable result.'),
   ].filter(Boolean).join('\n\n')
 }

@@ -31,12 +31,13 @@ function build(input) {
   const checks = Object.keys(choices).filter(id => selected.includes(id))
   return [
     t('请只读体检当前项目。先找与目标直接相关的入口，沿必要引用检查。不要修改文件、安装依赖或自动重构。', 'Review the current project in read-only mode. Start at the relevant entry point and follow only necessary references. Do not edit files, install dependencies, or refactor.'),
-    task && t('体检范围\n', 'Scope\n') + task,
+    task ? t('体检范围\n', 'Scope\n') + task
+      : t('先选当前项目中一个主要功能做抽查，告诉我选了什么。找不到项目时，先问我想检查哪个功能、从哪里打开。', 'Start with one core feature and name it. If you cannot access the project, first ask which feature to inspect and where to open it.'),
     extra && t('背景与限制\n', 'Context and limits\n') + extra,
     checks.length ? checks.map(id => '• ' + rules[id]).join('\n')
       : t('先用一条核心用户路径做抽查，说明抽查边界。', 'Spot-check one core user journey and state what the sample covers.'),
     t('按「优先处理、建议近期处理、后续优化、当前良好」分组。先报有证据且影响最大的问题，最多五条。每条附具体文件位置或可复查行为、证据、影响、最小建议和验证方法。良好项也要有依据，未检查和证据不足的范围单列。', 'Group results under Urgent, Address soon, Improve later, and Working well. Prioritize up to five findings by demonstrated impact. Give a file location or reproducible behavior, evidence, impact, the smallest remedy, and a way to verify it. Support positive findings too. List unexamined areas and unknowns separately.'),
-    t('到报告为止，等我选定一条发现并授权后再修改。', 'Stop after the report. Wait for me to choose a finding and authorize edits.'),
+    t('先用一句话告诉我最影响用户的是什么、会在哪一步遇到。到报告为止，等我选定一条发现并授权后再修改。', 'Open with one sentence about the biggest user impact and when it occurs. Stop after the report. Wait for me to choose a finding and authorize edits.'),
   ].filter(Boolean).join('\n\n')
 }
 

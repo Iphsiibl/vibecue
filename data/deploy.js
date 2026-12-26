@@ -60,7 +60,7 @@ function build(input) {
     stages[choice],
     platform !== 'auto' ? hosts[platform].join(' · ') : choice !== 'choose' && hosts.auto[1],
     symptom !== 'none' && symptoms[symptom].join(' · '),
-    t('验收时对照目标提交与线上版本，直接打开并刷新深层链接，核对脚本、样式、图片和一条真实业务路径。构建成功不能代替线上验证。逐项报告预期、实测与证据。尚未上线或无权验证时标为未测，给出复查步骤。', 'For acceptance, compare the target revision with the live version. Open and reload a deep link, check scripts, styles, images, and one real user journey. A successful build alone cannot verify the live site. Give expected and actual results with evidence. For unavailable or unauthorized checks, mark them untested and give verification steps.'),
+    t('验收时对照目标提交与线上版本，直接打开并刷新深层链接，核对脚本、样式、图片和一条真实业务路径。到提交订单等会产生实际影响的操作前停下。构建成功不能代替线上验证。逐项报告预期、实测与证据。尚未上线或无权验证时标为未测，说明我该打开哪里、怎样复查。', 'Compare the target revision with the live version. Open and reload a deep link, check scripts, styles, images, and one real user journey. Stop before actions with real effects such as placing an order. A successful build alone cannot verify the live site. Give expected and actual results with evidence. Flag unavailable or unauthorized checks as untested and tell me where to go and how to verify them.'),
   ].filter(Boolean).join('\n\n')
 }
 
@@ -73,7 +73,7 @@ export const deploy = {
   taskLabel: t('目标与现象', 'Goal and symptoms'),
   taskHint: t('例如，首页正常，直接打开订单详情却找不到页面。', 'For example, the homepage works but a direct order link fails.'),
   extraLabel: t('环境与线索', 'Environment and evidence'),
-  extraHint: t('可填构建命令、版本号和已脱敏的错误片段。', 'Add the build command, version, or a redacted error excerpt.'),
+  extraHint: t('例如，昨天还能打开，今天更新后手机和电脑都报 404。请去掉私人信息。', 'For example, the page worked yesterday but shows 404 on both phone and desktop after the update. Remove private details.'),
   example: {
     choice: 'diagnose', platform: 'github', symptom: 'refresh',
     task: t('从首页进入 /reader/books/42 正常，刷新同一地址就返回 404。', 'Navigating from home to /reader/books/42 works. Reloading the same URL returns 404.'),
