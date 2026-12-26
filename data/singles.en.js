@@ -335,4 +335,60 @@ Write concise Markdown release notes for users. Group entries into new features,
 
 Add a short, separate checklist for maintainers linking key changes to commits or files. Use performance numbers only when measured. Leave the date off unreleased versions.`,
   },
+  {
+    id: 'single-spacing',
+    title: 'Give text room to breathe',
+    desc: 'Fix dense paragraphs, awkward line lengths, and tight spacing while keeping actions in reach.',
+    category: '界面设计',
+    tags: ['Typography', 'White space', 'Paragraph spacing'],
+    example: 'Instructions in the prompt dialog run together. Make them easy to scan and keep Copy within reach on a laptop.',
+    tip: 'Point out the hardest passage to read. Include your longest real sample and the actions that must stay visible.',
+    prompt: `Open the densest view and inspect the rendered font, line length, line height, and paragraph gaps. Look at headings, hints, body text, and actions together. Identify which two levels are hard to distinguish. Limit changes to this area and reuse the existing type and spacing scales.
+
+Keep related text close and separate groups. Limit the reading width, break text into meaningful paragraphs, and check Chinese punctuation and English wrapping separately. Avoid global tracking changes or shrinking body text. Use one source for reading and editing so visual spacing never changes the copied text.
+
+Compare the same long passage on a wide screen, a short laptop screen, and a phone. Verify that both ends are reachable, the footer covers no text, and controls work with enlarged text. Report key style values before and after, actual results, and any checks you could not run.`,
+  },
+  {
+    id: 'single-color',
+    title: 'Give color a clear role',
+    desc: 'Keep the brand recognizable while improving contrast, action hierarchy, and status cues.',
+    category: '界面设计',
+    tags: ['Color palette', 'Contrast', 'Brand color'],
+    example: 'Orange is everywhere in my app. Make Generate stand out and keep links, warnings, and selected items distinct.',
+    tip: 'Name the brand color to keep and one action to emphasize. A screenshot of the busiest view helps.',
+    prompt: `Sample the colors actually rendered on this page. Group them by background, surfaces, body text, secondary content, primary action, and status. Identify competing accents and preserve a distinctive brand cue. Inspect a grayscale view to see whether tone and weight still communicate the hierarchy.
+
+Consolidate similar colors in existing style variables and reserve the strongest accent for the primary action. Reinforce selection, success, and errors with text, shapes, or outlines. Keep changes scoped so identical values used for different purposes can evolve independently.
+
+Measure contrast for body text, secondary labels, and focus rings against their rendered backgrounds. Check hover, selection, and errors. Repeat in dark mode if supported. List key color pairs before and after, measured results, and remaining issues.`,
+  },
+  {
+    id: 'single-hero',
+    title: 'Redesign the hero section',
+    desc: 'Show what the product does with a clear headline, a credible visual, and one obvious next step.',
+    category: '界面设计',
+    tags: ['Landing page', 'Hero layout', 'Call to action'],
+    example: 'Our tool helps photographers deliver client galleries. Show a real gallery and let visitors explore a sample.',
+    tip: 'Describe your audience, the outcome you can deliver, and where the button should lead. Include a real example if available.',
+    prompt: `Redesign the opening screen. In plain language, state who the product helps and what they can accomplish. Choose a compelling visual, such as actual output, a key interaction, or the product in use. Let the shape of the asset and its visual focus guide the placement of the headline. Explain the choice briefly, then implement it.
+
+Lead with a short outcome and use one supporting line to address the main hesitation. Emphasize one working action and give secondary links less weight. Use existing brand type and colors to connect the headline breaks, image focal point, and button. Never invent customers, metrics, or quotes.
+
+Inspect desktop and mobile screenshots for readable copy and a visible subject. Follow the primary action and report where it leads. Only claim conversion gains with measured experiment results.`,
+  },
+  {
+    id: 'single-assets',
+    title: 'Unify imagery and icons',
+    desc: 'Choose informative visuals and bring consistency to crops, composition, and icon strokes.',
+    category: '界面设计',
+    tags: ['Photos and illustration', 'Icons', 'Asset selection'],
+    example: 'Our guesthouse photos have different proportions and the amenity icons vary in weight. Show daylight and space while keeping each room accurate.',
+    tip: 'Share available photos, illustrations, or an asset directory. Identify one strong reference and subjects that must stay visible.',
+    prompt: `Review the photos, illustrations, and icons on this page. Explain what each communicates. Choose one strong brand reference and identify its composition, lighting, palette, or line quality. Remove redundant decoration and use the key placements to show actual product features or appearance.
+
+Prefer existing assets or material cleared for use. For missing images, provide a specific shot or illustration brief and aspect ratio. Mark empty slots clearly and never pass a mockup off as the real product. Implement consistent containers, focal crops, icon strokes, and optical sizes. Give informative images useful alt text and hide decorative images from screen readers.
+
+Reserve space to prevent layout shifts. Check the subject, sharpness, and failed loads at narrow and wide widths. List asset paths and outstanding needs.`,
+  },
 ]
