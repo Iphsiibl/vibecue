@@ -1,4 +1,4 @@
-import { $, badge, bookmark, copy, data, escapeText as esc, notify, projectFor, remember, save, utility } from './common.js'
+import { $, badge, bookmark, clearData, copy, escapeText as esc, notify, projectFor, remember, save, utility } from './common.js'
 import { compose, exportRounds, findItem, finishStep, newRound } from './library.js'
 import { icon } from './icons.js'
 
@@ -40,8 +40,7 @@ export function openGuide() {
       <div class="buttons"><button class="outline" id="cancel">取消</button><button class="primary" id="confirm">确认清除</button></div>`)
     $('#cancel').onclick = () => dialog.close()
     $('#confirm').onclick = () => {
-      Object.assign(data, {saved: [], recent: [], work: {}})
-      save()
+      if (!clearData()) return
       dialog.close()
       panel.close()
       notify('已清除本地记录')

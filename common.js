@@ -1,10 +1,8 @@
 import { icon } from './icons.js'
-import { findItem, newRound } from './library.js'
+import { createStore } from './storage.js'
 
 export const $ = selector => document.querySelector(selector)
 export const escapeText = text => String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const key = 'vibecue.local.v1'
-const empty = () => ({ saved: [], recent: [], view: 'grid', work: {} })
 let timer
 const toast = $('#toast')
 export function notify(message) {
@@ -17,43 +15,10 @@ export function notify(message) {
   timer = setTimeout(() => { toast.hidden = true }, 2200)
 }
 
-function load() {
-  try {
-    const value = JSON.parse(localStorage.getItem(key))
-    if (!value) return empty()
-    const data = empty()
-    data.view = value.view === 'list' ? 'list' : 'grid'
-    for (const list of ['saved', 'recent']) data[list] = value[list].filter(findItem)
-    for (const [id, project] of Object.entries(value.work)) {
-      if (!findItem(id) || !project.rounds?.[project.active]) continue
-      if (project.rounds.every(round => {
-        const item = findItem(round.template)
-        return item && [id, 'feature'].includes(round.template) &&
-          typeof round.task === 'string' && typeof round.notes === 'string' &&
-          Array.isArray(round.done) && Number.isInteger(round.index) && round.index >= 0 &&
-          round.index <= (item.steps?.length ?? 0) && round.edits && round.handoffs
-      })) data.work[id] = project
-    }
-    return data
-  } catch {
-    notify('无法读取本地记录，本次将从空白状态开始')
-    return empty()
-  }
-}
-export const data = load()
-export function save() {
-  try { localStorage.setItem(key, JSON.stringify(data)) }
-  catch { notify('无法写入本地存储，请先复制或导出内容') }
-}
-
-export function remember(id) {
-  data.recent = [id, ...data.recent.filter(other => other !== id)]
-  save()
-}
-
-export function projectFor(id) {
-  return data.work[id] ??= { active: 0, rounds: [newRound(id)] }
-}
+// Show storage warnings after any dialog re-render triggered by the same event.
+const store = createStore(() => localStorage, message => queueMicrotask(() => notify(message)))
+export const { data, clearData, remember, projectFor } = store
+export const save = () => store.save({ active: location.hash.slice(1) })
 
 export function bookmark(item) {
   const active = data.saved.includes(item.id)
@@ -92,6 +57,5 @@ export async function copy(text, message, onSuccess) {
     input.oncopy = () => onSuccess?.()
     return
   }
-  onSuccess?.()
-  notify(message)
+  if (onSuccess?.() !== false) notify(message)
 }

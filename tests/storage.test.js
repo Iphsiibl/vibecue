@@ -1,0 +1,98 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import { createStore } from '../storage.js'
+
+// Tabs share the backing store but keep independent in-memory drafts.
+function browser() {
+  const items = new Map()
+  const storage = {
+    getItem: key => items.get(key) ?? null,
+    setItem: (key, value) => items.set(key, value),
+  }
+  const warnings = []
+  const tab = () => createStore(() => storage, message => warnings.push(message))
+  return { tab, warnings, storage, items }
+}
+
+test('不同页面编辑不同模板时保留两边的正文、使用顺序和收藏变动', () => {
+  const { tab, warnings } = browser()
+  const a = tab()
+  a.data.saved = ['feature']
+  assert.ok(a.save())
+  const b = tab()
+  const first = a.projectFor('mvp').rounds[0]
+  const second = b.projectFor('debug').rounds[0]
+  first.task = '做一个书架'
+  a.data.saved.unshift('mvp')
+  assert.ok(a.remember('mvp'))
+  second.task = '修复排序'
+  b.data.saved = ['debug']
+  assert.ok(b.remember('debug'))
+  first.notes = '只存本地'
+  assert.ok(a.save())
+  second.edits[0] = '先复现'
+  assert.ok(b.save())
+  const { data } = tab()
+  assert.deepEqual(data.saved, ['debug', 'mvp'])
+  assert.deepEqual(data.recent, ['debug', 'mvp'])
+  assert.deepEqual(data.work.mvp.rounds[0], first)
+  assert.deepEqual(data.work.debug.rounds[0], second)
+  assert.deepEqual(warnings, [])
+})
+
+test('同一草稿冲突禁止覆盖，保留本页改动供导出，未编辑的页面打开时能读到新版', () => {
+  const { tab, warnings } = browser()
+  const a = tab(), b = tab(), c = tab()
+  const first = a.projectFor('mvp').rounds[0]
+  const second = b.projectFor('mvp').rounds[0]
+  first.task = '已保存'
+  assert.ok(a.save())
+  second.task = '需先导出'
+  assert.equal(b.save(), false)
+  assert.match(warnings.at(-1), /同一草稿.*导出/)
+  assert.equal(b.data.work.mvp.rounds[0].task, '需先导出')
+  assert.equal(c.projectFor('mvp').rounds[0].task, '已保存')
+})
+
+test('清空后旧标签页无法恢复已删除的记录，即使期间已有新任务', () => {
+  const { tab, warnings } = browser()
+  const a = tab()
+  a.projectFor('mvp').rounds[0].task = '旧任务'
+  a.data.saved = ['mvp']
+  a.remember('mvp')
+  const b = tab()
+  assert.ok(b.clearData())
+  b.projectFor('debug').rounds[0].task = '新任务'
+  assert.ok(b.remember('debug'))
+  a.data.work.mvp.rounds[0].task += '仍在编辑'
+  assert.equal(a.save(), false)
+  assert.match(warnings.at(-1), /清除.*导出/)
+  const { data } = tab()
+  assert.deepEqual(Object.keys(data.work), ['debug'])
+  assert.deepEqual(data.recent, ['debug'])
+  assert.deepEqual(data.saved, [])
+})
+
+test('浏览器直接清除站点数据后不回写旧快照', () => {
+  const { tab, items } = browser()
+  const a = tab()
+  a.remember('mvp')
+  items.clear()
+  assert.equal(a.save(), false)
+  assert.equal(items.size, 0)
+})
+
+test('写入失败保留可导出的草稿，不误报清空成功', () => {
+  const { tab, storage, warnings } = browser()
+  const a = tab()
+  const draft = a.projectFor('mvp').rounds[0]
+  draft.task = '已保存'
+  assert.ok(a.save())
+  storage.setItem = () => { throw new Error('写入受限') }
+  draft.task = '未保存'
+  assert.equal(a.save(), false)
+  assert.equal(a.clearData(), false)
+  assert.match(warnings.at(-1), /无法写入/)
+  assert.equal(a.data.work.mvp.rounds[0].task, '未保存')
+  assert.equal(tab().data.work.mvp.rounds[0].task, '已保存')
+})
