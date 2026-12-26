@@ -122,4 +122,117 @@ Return a brief issue update covering reproduction, cause, fix, verification evid
       },
     ],
   },
+  {
+    id: 'ui',
+    title: 'Design a responsive page',
+    desc: 'Turn a sketch or brief into a layout. Test real content, touch controls, and keyboard access.',
+    category: '界面设计',
+    tags: ['UI design', 'Responsive', 'Accessibility'],
+    example: 'Create a portfolio for a photographer. Browse by series on desktop, switch photos one-handed on mobile, and return to the same scroll position after closing a photo.',
+    steps: [
+      {
+        title: 'Set the direction',
+        tip: 'Attach a sketch or describe the audience, the first thing they should see, and styles you like or dislike.',
+        prompt: `Identify the first action visitors should take. For a reference image, extract reading order, proportions, and contrast. Distinguish visible details from inferred interactions. For a text brief alone, propose two layouts, explain in one sentence each what content they suit, and recommend one.
+Check existing type, color, and component guidelines. Outline the initial focal point, primary action, content order below the fold, and trade-offs on small screens. List available and missing assets. Hold off on coding.`,
+      },
+      {
+        title: 'Build the layout',
+        tip: 'Include the selected outline, the longest heading, a few realistic entries, and any project asset paths.',
+        prompt: `Build the page structure using the selected direction. Arrange headings, body copy, navigation, and primary actions with semantic markup. Define a small reusable set of type sizes, spacing, colors, and content widths. Follow the existing design system and use the supplied assets first.
+Test short and long content. Let the layout reflow when space runs out. Keep text readable on mobile without scaling down the whole page or clipping the copy.
+Inspect the actual page at roughly 390 and 1440 pixels wide. Record what appears before scrolling, where the main action sits, and which controls still need wiring. Mark anything you cannot preview as unchecked.`,
+      },
+      {
+        title: 'Wire up interactions',
+        tip: 'Describe what each tap should do and what state to retain after going back, canceling, or retrying.',
+        prompt: `Complete the interactions for the visitor's main task. Check existing routes and data sources, then connect real destinations. Remove misleading controls that lead nowhere or clearly mark them unavailable.
+Cover loading, empty results, failure, and recovery where relevant. Match keyboard navigation to reading order, keep focus visible, and restore it to the trigger when a dialog closes. Make touch controls work without hover and respect reduced motion preferences.
+Complete the core task once by keyboard and once on a narrow screen. Report observed outcomes and any places that still rely on mock data.`,
+      },
+      {
+        title: 'Check the details',
+        tip: 'If you have a reference, add a current screenshot at the same width. Point out what most affects reading or interaction.',
+        prompt: `Compare the rendered page to the design goals with the same content and viewport. Check reading order, container widths, and visual hierarchy above the fold first. Then inspect type alignment, contrast, and image cropping. Make local adjustments to the three most consequential differences at most.
+Recheck narrow and wide screens and both sides of each breakpoint. Try a long heading and enlarged text. Look for horizontal scrolling, obscured content, lost focus, or accidental taps.
+Provide screenshots or actual measurements and reproducible steps. Explain what each change fixed. Save matters of taste for later and flag any unrendered cases as unverified.`,
+      },
+    ],
+  },
+  {
+    id: 'refactor',
+    title: 'Refactor in small steps',
+    desc: 'Capture existing behavior with tests, then simplify complex code one verifiable change at a time.',
+    category: '代码质量',
+    tags: ['Technical debt', 'Refactoring', 'Behavior tests'],
+    example: 'The order page and export script calculate discounts separately. Share the logic while preserving rounding for old orders and the export format.',
+    steps: [
+      {
+        title: 'Pick a target',
+        tip: 'Point to code that is easy to break, hard to test, or often edited in several places. Include a recent example.',
+        prompt: `Start from a recent difficult change. Read only relevant functions, direct callers, and existing tests. Identify the structure that forces changes in multiple places or makes them hard to verify. Use a real call path to show the cost.
+For seemingly duplicated code, compare business meaning, failure handling, and reasons to change. Consider merging only code that follows the same rule.
+Pick one small goal that can be reversed independently. Define observable success, public interfaces, behavior to preserve, and explicit exclusions. Leave code and files in place for now.`,
+      },
+      {
+        title: 'Capture behavior',
+        tip: 'Share older inputs, sample API responses, or test entry points. Flag unusual results that must stay compatible.',
+        prompt: `Establish a baseline for the module without changing production logic. Exercise its public interface with a typical input, a boundary value, and a failure. Record return values, error semantics, and important side effects.
+Use existing tools to turn those observations into repeatable tests. Control time, randomness, and other external variables. Assert observable results without tying checks to internal function names or irrelevant snapshots. If test tooling is missing, give repeatable input and output pairs.
+Run the checks on the old implementation and record the baseline. List suspected existing defects separately and preserve their behavior during this refactor.`,
+      },
+      {
+        title: 'Refactor gradually',
+        tip: 'Confirm the baseline runs, then include the chosen target and input and output pairs to preserve.',
+        prompt: `Use the recorded baseline to complete only the selected goal. Extract one clearly defined responsibility within the existing module boundary, then migrate callers individually. Run relevant checks after each independently verifiable change.
+If results diverge, pause further changes and trace the difference to the latest step. Keep some duplication when common ground is weak. Avoid abstractions for hypothetical requirements. Remove old paths only after confirming no references remain. Preserve uncommitted user work.
+Summarize each change, its verification results, and what can be reverted independently.`,
+      },
+      {
+        title: 'Assess the trade-offs',
+        tip: 'Attach the diff and the original example of a costly change.',
+        prompt: `Compare public behavior before and after the refactor, especially error handling, defaults, and side effect order. Run baseline checks and affected callers' tests. Look for new dependency directions, cycles, or unrelated formatting changes.
+Walk through the original difficult change on paper. Identify where the same business rule would need editing now, which steps disappeared, and what readers now have to understand.
+Use observed results to recommend which changes to keep, narrow, or undo. Flag remaining risks and the next independent goal. Do not start another refactor automatically.`,
+      },
+    ],
+  },
+  {
+    id: 'release',
+    title: 'Deploy a static site',
+    desc: 'Check paths, deep links, and caching from build to launch. Prepare a rollback before publishing.',
+    category: '部署交付',
+    tags: ['Static hosting', 'GitHub Pages', 'Release checks'],
+    example: 'Publish our docs under the repository path on GitHub Pages. Images should load and copied article links should work in a fresh tab.',
+    steps: [
+      {
+        title: 'Check readiness',
+        tip: 'Name the host, domain or repository subpath, and whether the existing site is serving users.',
+        prompt: `Assess whether this project can ship as a static site. Inspect only build scripts, routing, deployment configuration, and service entry points. Identify which features require a runtime service and which can run entirely in the browser.
+Confirm the base path, build command, output directory, and current release process. Check whether the client bundle could expose private configuration. Report only variable names and paths, keeping values hidden.
+List blockers, the smallest necessary adjustments, and where to recover the prior release. Clarify any ambiguous host or target first. Leave configuration and the live site untouched at this step.`,
+      },
+      {
+        title: 'Verify the build',
+        tip: 'Include the build command and exact public path, including the subdirectory if applicable.',
+        prompt: `Make only essential configuration changes for the target base path. Use the project's lockfile and existing release process. Run a production build. Confirm that only public files are in the deployment directory and that it excludes local settings, test data, and credentials.
+Serve the finished build locally with a static server at the intended root or subpath. Check the home page, styles, scripts, images, and an internal link. Open the link directly and refresh it. Make sure development server fallbacks have not hidden missing files.
+Fix only build output or hosting path issues. Retest and report the candidate version, output location, and checks. Keep this step local.`,
+      },
+      {
+        title: 'Publish the release',
+        tip: 'Specify the repository, environment, and version authorized for deployment. For a preview, say “preview only.”',
+        prompt: `Verify that the authorized target, environment, and version match the locally tested build. Identify the last successful version and how to restore it. If the target is unclear, publication lacks authorization, or blockers remain, report only the gap and precise next step. Leave remote systems untouched in that case.
+Once ready, publish the specified version using the existing process. Exclude unrelated edits, avoid force pushes, and leave other environments alone. Track the job to completion. On failure, capture the first actionable error with essential context and avoid blind retries.
+Return the public URL, deployed version, deployment record, and rollback location. Report job status separately from live site verification.`,
+      },
+      {
+        title: 'Check the live site',
+        tip: 'Provide the actual deployment URL and pick a core action that leaves production data intact.',
+        prompt: `Check the actual release URL. Verify the version through page content or asset identifiers. In a fresh session, visit the home page, open an internal link, and refresh it. Check key resource status codes and types, the first console error, and one core action with no production side effects.
+If results differ from local checks, gather evidence to distinguish an incomplete deployment, stale cache, incorrect asset paths, and script failures.
+Summarize URLs tested, passes, unverified items, and blockers. For a severe failure, give precise steps and checks for restoring the previous version. Execute a rollback only with authorization.`,
+      },
+    ],
+  },
 ]
