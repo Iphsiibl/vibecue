@@ -153,7 +153,7 @@ Complete the core task once by keyboard and once on a narrow screen. Report obse
       {
         title: 'Check the details',
         tip: 'If you have a reference, add a current screenshot at the same width. Point out what most affects reading or interaction.',
-        prompt: `Compare the rendered page to the design goals with the same content and viewport. Check reading order, container widths, and visual hierarchy above the fold first. Then inspect type alignment, contrast, and image cropping. Make local adjustments to the three most consequential differences at most.
+        prompt: `Compare the rendered page to the design goals with the same content and viewport. Check reading order, container widths, and visual hierarchy above the fold first. Then inspect type alignment, contrast, and image cropping. Pick up to three differences that matter most and fix them locally.
 Recheck narrow and wide screens and both sides of each breakpoint. Try a long heading and enlarged text. Look for horizontal scrolling, obscured content, lost focus, or accidental taps.
 Provide screenshots or actual measurements and reproducible steps. Explain what each change fixed. Save matters of taste for later and flag any unrendered cases as unverified.`,
       },
@@ -232,6 +232,120 @@ Return the public URL, deployed version, deployment record, and rollback locatio
         prompt: `Check the actual release URL. Verify the version through page content or asset identifiers. In a fresh session, visit the home page, open an internal link, and refresh it. Check key resource status codes and types, the first console error, and one core action with no production side effects.
 If results differ from local checks, gather evidence to distinguish an incomplete deployment, stale cache, incorrect asset paths, and script failures.
 Summarize URLs tested, passes, unverified items, and blockers. For a severe failure, give precise steps and checks for restoring the previous version. Execute a rollback only with authorization.`,
+      },
+    ],
+  },
+  {
+    id: 'api',
+    title: 'Integrate an AI feature',
+    desc: 'Prototype with mock responses, connect a model, then check quality, usage, and failure handling.',
+    category: '功能迭代',
+    tags: ['API integration', 'Prompts', 'Evaluation'],
+    example: 'Add an AI summary to the notes app. Let users preview three key points before inserting them and always preserve the original note.',
+    steps: [
+      {
+        title: 'Define inputs and outputs',
+        tip: 'Share two or three sanitized inputs and examples of good results. Include a case where a wrong answer is worse than no answer.',
+        prompt: `Scope the AI feature to one user action. Define where inputs come from, which data may be sent, what the output should look like, and how the user accepts it. Identify what deterministic code can handle and reserve the model for tasks that need it.
+Derive observable quality criteria from the examples. Include a normal input, one with too little information, and one likely to mislead the model. Describe an acceptable response and an unacceptable mistake for each.
+Deliver a concise input and output contract with acceptance examples. Identify privacy or per-request usage limits that need confirmation. Do not call external services yet.`,
+      },
+      {
+        title: 'Mock the interaction',
+        tip: 'Decide how users start, cancel, and accept a result. This step needs no API key or paid requests.',
+        prompt: `Define a model call within the existing architecture using the agreed contract. Create a switchable local mock with normal, delayed, malformed, and failed responses. Keep mock data separate from production paths.
+Implement the relevant actions and states for starting, waiting, canceling, previewing, accepting, and retrying. Preserve original input, prevent duplicate submissions, and ensure late responses cannot overwrite newer results.
+Test state changes with two rapid inputs and a failure during a request. Explain how to run the mock, what you verified, and the smallest interface needed to plug in the real service.`,
+      },
+      {
+        title: 'Connect the model',
+        tip: 'Name the provider, backend entry point, request budget, and environment variables. Never paste credentials.',
+        prompt: `Implement the real call using the project's server-side capabilities. Check which parameters the installed dependencies support. Read credentials in a trusted environment and keep secrets out of client code, the repository, and logs. For a static site without a trusted backend, retain the mock and specify the minimal server API.
+Send only required fields. Separate user material from task instructions. Set input and output limits, timeouts, and cancellation handling. Parse and validate responses before display and treat returned content as data.
+Verify call parameters and error mapping with test doubles first. Keep live trials within authorized services, data, and budget. Report configuration names, test results, and anything still disconnected.`,
+      },
+      {
+        title: 'Evaluate and tune',
+        tip: 'Include the original examples, acceptable wait time, and budget for this round of testing.',
+        prompt: `Compare the implementation against the acceptance criteria with fixed examples. Record format compliance, missing or invented facts, latency, and usage reported by the service. Separate mock results from live measurements. Without authorization or budget, run only local checks and list pending live tests.
+Find the most costly failure. Start by removing irrelevant context or tightening output constraints. Change one variable at a time. If the budget allows, retest the same cases and check a held-out example for generalization.
+Show before-and-after results, recommend keeping or reverting the change, and nominate one failing case for the next evaluation. Avoid estimating overall success rates from a small sample.`,
+      },
+    ],
+  },
+  {
+    id: 'performance',
+    title: 'Fix a performance bottleneck',
+    desc: 'Measure one slow action under consistent conditions and decide if an optimization earns its keep.',
+    category: '调试修复',
+    tags: ['Profiling', 'Benchmarks', 'Optimization'],
+    example: 'Typing in search feels sluggish with 10,000 notes. Improve responsiveness while keeping the same results and sort order.',
+    steps: [
+      {
+        title: 'Set a baseline',
+        tip: 'Describe the slow action, data volume, and device. Add a target wait time if you have one.',
+        prompt: `Turn the slowdown into an action we can time repeatedly. Define start and stop signals, representative data volume, environment, and the result to preserve. Choose a primary metric users will notice and a second metric that must stay within bounds.
+Measure in isolation with existing tools. Separate first runs from repeat runs. Hold inputs and build mode constant across multiple samples. Report sample size, median, and range. Keep development and production measurements separate.
+Provide reproducible commands or steps, the raw baseline, and a way to check correctness. If you cannot measure, give a sampling plan. Leave business logic unchanged at this step.`,
+      },
+      {
+        title: 'Find the bottleneck',
+        tip: 'Share the repeatable steps and baseline. If you have a trace, include only the slow section.',
+        prompt: `Break down where time goes during this one slow action. Use a performance trace, query timings, or rendering profile as appropriate. Distinguish the longest task from the work delaying the visible result. Avoid counting overlapping work twice.
+Test the most likely bottleneck with a low-cost control experiment, such as fixing the data source or isolating a calculation. Keep outcomes comparable. Skipping required work invalidates the comparison.
+Name the files and functions supported by the evidence. Report the bottleneck's share of time or duration range, a local optimization, and its likely cost. If evidence is weak, identify the next sampling point and defer architectural changes.`,
+      },
+      {
+        title: 'Change one thing',
+        tip: 'Pick a measured bottleneck and specify limits on correctness, data freshness, or memory use.',
+        prompt: `Make one independently reversible optimization to the confirmed bottleneck. Save the results for representative inputs first. Reduce redundant computation, data transfer, or waiting while preserving the original behavior. If caching, define its scope, capacity, and invalidation rules. Verify results after source data changes.
+Replay a normal action and one edge case. Compare output content, ordering, error behavior, and required side effects. Remove temporary profiling code added during this work.
+Report the single variable changed, its location, correctness results, and the trade-off to watch. Keep other factors that affect measurement constant.`,
+      },
+      {
+        title: 'Repeat the benchmark',
+        tip: 'Provide the baseline, how the data was generated, and the one change made. Use the same device if possible.',
+        prompt: `Repeat the measurement with the original inputs, build settings, device, and sampling rules. For both metrics, show before-and-after medians, ranges, absolute changes, and sample sizes. Flag any measurements whose conditions prevent direct comparison.
+Try another dataset size to see whether the gain depends on scale. Confirm user-visible results match and quantify added maintenance, memory, or request costs where possible.
+Use the target and measured variation to recommend keeping the change, reverting it, or collecting more samples. Treat changes within noise as inconclusive. For a stable gain, leave the shortest retest procedure and a trigger for revisiting performance.`,
+      },
+    ],
+  },
+  {
+    id: 'creative',
+    title: 'Prototype an interaction',
+    desc: 'Turn a spark of inspiration into a hands-on web experience with touch, motion, and sharing.',
+    category: '新建项目',
+    tags: ['Creative coding', 'Motion', 'Prototype'],
+    example: 'Make an interactive night sky greeting card. Drag to connect stars, release to light up the constellation, and let visitors draw again.',
+    steps: [
+      {
+        title: 'Explore ideas',
+        tip: 'Describe the feeling you want to create. Start with a short story, a gesture, or a texture.',
+        prompt: `Propose three small, self-contained web experiences based on my idea. Give each a distinct interaction or feedback mechanism. Use three sentences per concept to describe what visitors see first, what they do, and what changes might entice them to try again.
+Recommend one based on target devices, available assets, and implementation cost. Sketch four moments in words, from idle to trigger, response, and finish. Explain how visitors discover the interaction, restart, and exit. Favor controls that make sense without instructions.
+Hold off on coding. Finish with the one thing the first prototype should test and the decorative details to leave for later.`,
+      },
+      {
+        title: 'Build a playable demo',
+        tip: 'Name the chosen idea and its most important response. Focus on how the action feels. Assets can come later.',
+        prompt: `Build the smallest runnable page for the chosen interaction. Pick the simplest suitable option among native HTML, SVG, and Canvas based on the visuals and behavior. Reuse existing capabilities where possible.
+Use basic shapes to complete the whole sequence from idle through activation, ongoing feedback, finish, and restart. Unify mouse and touch handling and support interrupted input. For continuous motion, update positions using elapsed time. Pause unnecessary work when the page is hidden.
+Complete the experience once and restart twice in a row. Check for accumulating event listeners or animations. Give launch instructions, interaction steps, and the two parameters that most affect how it feels.`,
+      },
+      {
+        title: 'Fine-tune the feel',
+        tip: 'Try the demo and point to a moment that feels slow, abrupt, or unclear. Include any assets you have permission to use.',
+        prompt: `Keep the working interaction rules intact. Improve the least noticeable response first. Separate the onset, main movement, and finish so input gets immediate feedback. Compare one timing, brightness, or motion path change at a time. Keep effects clear of interactive targets.
+Refine the visual language with consistent colors and shapes. Use only authorized assets. Provide equivalent feedback for reduced motion and ensure keyboard users can complete the core experience.
+Check the primary interaction and restart control on narrow and wide screens. Record final parameters, why you chose them, and any differences that still need human judgment.`,
+      },
+      {
+        title: 'Test and share',
+        tip: 'Include a first-time visitor’s observations. To reproduce the same result for others, specify what to preserve.',
+        prompt: `Check the full experience from first visit through completion, restart, and exit. Try a fresh session, phone rotation, backgrounding and resuming, and interrupted touch input. Check that visitors can continue, that restart clears prior state, and that resource use stays stable.
+Suggest the simplest way to share. If viewers need to recreate the result, store only the non-sensitive parameters needed to rebuild the scene. Verify it in a fresh session. Do not publish or send anything without authorization.
+Provide a repeatable walkthrough, devices tested, and untested conditions. Use observed feedback to select one follow-up change and state the intended benefit. Without real feedback, suggest one neutral user testing question.`,
       },
     ],
   },
