@@ -29,7 +29,8 @@ export function newRound(template, task = '', notes = '') {
 }
 
 export function finishStep(round) {
-  const {steps} = findItem(round.template)
+  const steps = findItem(round.template)?.steps
+  if (!steps?.[round.index]) return
   if (!round.done.includes(round.index)) round.done.push(round.index)
   const next = steps.findIndex((_, i) => i > round.index && !round.done.includes(i))
   round.index = next >= 0 ? next : steps.findIndex((_, i) => !round.done.includes(i))
@@ -46,7 +47,7 @@ export function compose(round, whole = false) {
     round.handoffs[i]?.trim() && '交接摘要：' + round.handoffs[i].trim(),
     round.edits[i]?.trim() || step.prompt,
   ].filter(Boolean).join('\n\n')
-  if (whole && item.steps) {
+  if (item.steps && (whole || round.index === item.steps.length)) {
     parts.push('请依次执行「' + item.title + '」的以下步骤。每一步沿用已确认的结论，不重复收集上下文。遇到会改变范围的决策、不可逆操作或验证失败时先停下，说明原因并等我确认。只报告实际执行的检查与未验证项。')
     item.steps.forEach((step, i) => parts.push(`${i + 1}. ${step.title}\n${stepText(step, i)}`))
   } else {
