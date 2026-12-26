@@ -43,7 +43,7 @@ Compare before and after using identical data and viewport sizes. Check long tex
   },
   {
     id: 'single-debug',
-    title: 'Find the root cause',
+    title: 'Pinpoint the root cause',
     desc: 'Trace the first useful error, reproduce it, and verify a small fix with a repeatable check.',
     category: '调试修复',
     tags: ['Bug', 'Error logs', 'Reproduction'],
@@ -75,7 +75,7 @@ Change only tests and run the relevant cases. If the implementation conflicts wi
     desc: 'Condense a long chat into a brief for your next session with key decisions and one next step.',
     category: '部署交付',
     tags: ['Context', 'Token savings', 'Handoff'],
-    example: 'I’m moving search suggestions to a fresh chat. Keep the debounce trade-offs, uncommitted changes, and failing tests.',
+    example: 'I’ll continue working on search suggestions in a new chat. Keep the debounce trade-offs, uncommitted changes, and failing tests.',
     tip: 'Use this in the old chat. Save the result as “Project name · Next step” or paste it directly into the new chat.',
     prompt: `Write a handoff I can paste into a fresh session to continue this task. Review the current changes and latest verification results without editing anything. If you cannot inspect the repository, say that the chat is your only source.
 
@@ -85,7 +85,7 @@ Return only the handoff. Aim for fewer than 200 words. Skip the trial-and-error 
   },
   {
     id: 'single-stack',
-    title: 'Choose a tech stack',
+    title: 'Choose your tech stack',
     desc: 'Compare two viable stacks, estimate upkeep, and defer dependencies you can live without.',
     category: '新建项目',
     tags: ['Tech stack', 'Architecture', 'Maintenance'],
@@ -145,7 +145,7 @@ Repeat the benchmark under identical conditions. Report the sample count, before
     desc: 'Rank reproducible issues by impact. Include the trigger, code location, and smallest viable fix.',
     category: '代码质量',
     tags: ['Code review', 'Git', 'Regression risk'],
-    example: 'Review the cart merge logic on this branch. Check whether signing in as a guest can double item quantities.',
+    example: 'Review the cart merge logic on this branch. Check whether a guest’s item quantities can double when they sign in.',
     tip: 'Specify a base branch or commit range. For uncommitted changes, ask for a review of the working tree.',
     prompt: `Review the requested changes without editing files. Confirm the comparison range first. If none is specified, inspect both staged and unstaged changes. If there is no diff to inspect, identify the missing baseline and avoid guessing.
 
@@ -222,5 +222,117 @@ Check the target width, both sides of each affected breakpoint, and desktop. Inc
 Use the existing test tools or controlled mock responses to complete two operations in both normal and reverse order. Avoid fixed delays where possible. Find the first point where the state violates the expected rule.
 
 If the issue reproduces reliably, fix it where that state is owned and add a deterministic regression test. Otherwise, leave the code alone. Identify the fewest safe, redacted observations to collect and the next action that will distinguish possible causes.`,
+  },
+  {
+    id: 'single-refactor',
+    title: 'Untangle a complex function',
+    desc: 'Separate calculations from side effects. Use the same inputs to verify that behavior stays intact.',
+    category: '代码质量',
+    tags: ['Refactoring', 'Technical debt', 'Maintainability'],
+    example: 'Extract discount calculations from form handling and order submission in checkout. Keep the public interface unchanged.',
+    tip: 'Name a function you often need to change but hesitate to touch. Specify which behavior must stay exactly the same.',
+    prompt: `Inspect the target function and its direct callers. Find where overlapping responsibilities make one behavior especially hard to test in isolation. Record inputs, return values, errors, and the order of external side effects. Capture current behavior with normal, boundary, and failure examples. Note possible existing bugs separately.
+
+Extract one well-defined piece of logic. Pass its dependencies explicitly and name it in business terms. Keep the public interface and observable behavior stable. Avoid unrelated cleanup, new frameworks, or fixes for other problems.
+
+Compare the same examples before and after, then run the relevant tests. Explain what can now change independently, which dependencies remain, and how to revert this change on its own.`,
+  },
+  {
+    id: 'single-release',
+    title: 'Check release readiness',
+    desc: 'Verify the candidate build, identify launch blockers, and prepare a concrete rollback plan.',
+    category: '部署交付',
+    tags: ['Release checks', 'Build', 'Rollback'],
+    example: 'We’re publishing a static site under a repository subpath. Check asset URLs, page refreshes, and how to restore the last version.',
+    tip: 'Specify the target environment, last known good version, and most important user journey. Share configuration keys only.',
+    prompt: `Check release readiness without triggering a production deployment. Identify the candidate and the last known good version. Inspect the actual build scripts and target platform configuration. Check only the asset paths, environment settings, data compatibility, and dependencies affected by this diff.
+
+Run local checks that you can confirm make no external writes. Where possible, exercise one core user journey against the built output. Group commands or evidence into passed checks, release blockers, and pending checks. Omit configuration values.
+
+Give a smoke test to run immediately after launch, concrete rollback triggers, steps to restore the previous version, and a way to confirm recovery. Explain where missing information limits the assessment.`,
+  },
+  {
+    id: 'single-prototype',
+    title: 'Build a clickable prototype',
+    desc: 'Test one product assumption with an interactive local demo and realistic sample data.',
+    category: '新建项目',
+    tags: ['Prototyping', 'User testing', 'Mock data'],
+    example: 'Can a first-time user plan a week of meals in under a minute? Let them pick dishes, swap them, and view the list.',
+    tip: 'Start with “I want to see whether users can…” and describe one small task they can complete on their own.',
+    prompt: `Build an interactive local prototype around the single user behavior most worth testing. First define the observable result that would support the hypothesis. Reuse existing components when available. In an empty directory, choose the simplest runnable setup.
+
+Use a few realistic fictional records to connect the starting screen, key choice, and result. Every clickable control on the main path should provide feedback. Let the user go back, change a choice, and reset the demo. Label simulated data and actions that will not send or save anything. Defer unrelated account and backend work.
+
+Run through the demo yourself and record the outcome. Include startup instructions, a trial task that gives away no steps, and two places to watch for hesitation.`,
+  },
+  {
+    id: 'single-api',
+    title: 'Replace mocks with an API',
+    desc: 'Map API fields to the UI in one place and handle missing values, errors, and retries.',
+    category: '功能迭代',
+    tags: ['API', 'Integration', 'Mock data'],
+    example: 'Switch the orders list to a paginated API. Amounts come back in cents and the shipping address can be null.',
+    tip: 'Include API documentation and one success and one error response with credentials removed. Note units and nullable fields.',
+    prompt: `Compare the page’s data model with the documented API contract. List field mappings, type and unit conversions, and defaults. Flag missing details that could change the business meaning before proceeding. Never invent endpoints, permissions, or response values.
+
+Connect the API through the existing request layer. Centralize conversions so presentation components keep a stable data shape. Distinguish loading, a valid empty result, a failed request, and a malformed response. Handle stale responses and prevent duplicate writes on retry.
+
+Use sanitized samples for success, empty results, and errors. Check what the page actually displays. Report what the mocks verified and what still needs testing against the live service.`,
+  },
+  {
+    id: 'single-states',
+    title: 'Fill gaps in UI feedback',
+    desc: 'Guide users through first use, loading, errors, and recovery with a clear next action.',
+    category: '界面设计',
+    tags: ['Interaction design', 'Empty states', 'Accessibility'],
+    example: 'Improve file uploads from selection to success. After a network interruption, keep the selected file and allow a retry.',
+    tip: 'Describe the full interaction. Mention what input to preserve after a failure and whether users can cancel.',
+    prompt: `Trace this interaction through its initial, loading, success, empty, failure, and recovery states. Keep only states that can actually occur. For each, list the trigger, visible feedback, available actions, and next state. Highlight gaps.
+
+Use existing components to fill those gaps. Prevent duplicate submissions while waiting. After a failure, preserve input that is safe to reuse and explain the next action in one specific sentence. Distinguish first use from filters with no matches. Make feedback available to assistive technology and move keyboard focus predictably.
+
+Test with a simulated slow response and a failure followed by a successful retry. Keep the server contract unchanged. Include the observed state transitions and steps to reproduce them.`,
+  },
+  {
+    id: 'single-ci',
+    title: 'Debug a failing CI build',
+    desc: 'Compare CI with your local setup and isolate a remote-only failure one variable at a time.',
+    category: '调试修复',
+    tags: ['CI', 'Build failures', 'Environment'],
+    example: 'The build works locally, but GitHub Actions on Linux cannot find a component. I attached the failing step’s logs.',
+    tip: 'Share sanitized logs around the first failing step, the command that passes locally, and the commit ID.',
+    prompt: `Find the first command that actually failed in CI. Separate its original error from cascading failures. Compare the local and CI commit, working directory, runtime, lockfile, and build flags. Check only whether environment variables exist. Keep their values out of the output.
+
+Use the logs to choose the most likely difference. Design a local reproduction that changes just that condition. Once the cause is confirmed, make the smallest fix that preserves all quality checks. Never skip tests or delete the lockfile to hide the failure.
+
+Rerun the original command. Report before and after results and which steps still need a CI run. If evidence is missing, name the exact step and smallest additional log excerpt needed.`,
+  },
+  {
+    id: 'single-context',
+    title: 'Narrow the code search',
+    desc: 'Find the few files that explain a problem. Use paths and symbols to keep the chat focused.',
+    category: '代码质量',
+    tags: ['Token savings', 'Context', 'Code search'],
+    example: 'This repo is huge. I need to know what clears the cart on a language change. First list the files worth reading.',
+    tip: 'Provide one searchable clue, like a UI label, error fragment, function name, or request path.',
+    prompt: `Prepare a minimal reading list for this question. Leave the code unchanged. Search for the most distinctive clue first. Prioritize symbol definitions, direct call sites, and nearby tests. Read short excerpts around matches and expand only to fill specific gaps. Skip build output, dependencies, and unrelated logs.
+
+List up to five locations in reading order, identified by file path and symbol. For each, explain what question it answers, what the evidence shows, and what is still missing. Stop early once you have enough evidence.
+
+End with a single recommended next action. If you cannot access the project, ask for the one small code excerpt that would help most and explain how to locate it. Avoid requesting the entire repository.`,
+  },
+  {
+    id: 'single-changelog',
+    title: 'Write clear release notes',
+    desc: 'Turn the actual diff into user-facing changes, upgrade steps, and known limitations.',
+    category: '部署交付',
+    tags: ['Changelog', 'Versioning', 'User docs'],
+    example: 'Summarize changes from v1.3.0 to the release candidate. Explain how the new export format affects existing users.',
+    tip: 'Give the start and end tags or commit IDs and the intended audience. Use “Unreleased” if the version is still open.',
+    prompt: `Review the commits and actual diff across the requested range. Combine revisions of the same feature and omit reverted changes and internal cleanup. If the starting point is unclear, first tell me which tag or commit ID you need.
+
+Write concise Markdown release notes for users. Group entries into new features, changes to existing behavior, fixes, and upgrade notes. Skip empty sections. Explain who is affected and what they can do now. For breaking changes, include any steps to take before upgrading and how to verify the result.
+
+Add a short, separate checklist for maintainers linking key changes to commits or files. Use performance numbers only when measured. Leave the date off unreleased versions.`,
   },
 ]
