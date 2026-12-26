@@ -35,17 +35,19 @@ export function openGuide() {
       <p>${t('点击「追加需求」，写出新增行为、要保留的旧行为和新的验收例子。原进度会保留，可在轮次菜单中切换，也能导出 Markdown。','Select Follow-up and describe what should change, what must stay the same, and how to test it. You can switch between rounds or export them as Markdown.')}</p>
       <h3>${t('06　把页面问题说给 Agent 听','06　Describe a design problem')}</h3>
       <p>${t('在「前端设计」选择喜欢的样例，勾选「字和内容太挤」等问题。复制提示词，连同脱敏截图或页面路径发给 Agent。想分步改版时，先选好语言，再点「带入分步工作流」。','In the design studio, pick a visual example and select issues such as crowded text. Send the prompt and a redacted screenshot or page path to your agent. For a guided redesign, choose your language first, then select Use in a workflow.')}</p>
-      <div class="privacy"><b>${t('数据留在本机','Stored on this device')}</b><p>${t('设计表单只保存在当前标签页。工作流草稿、收藏和进度留在当前浏览器。清除浏览器数据会丢失记录。请勿填写密钥或真实用户资料。分享链接只包含语言和模板编号。','The design form stays in this tab. Workflow drafts, bookmarks, and progress stay in this browser. Clearing site data removes them. Keep secrets and personal data out of prompts. Shared links only specify the language and template.')}</p></div>
       <h3>${t('07　用工具箱调整协作方式','07　Tailor your prompts with the toolkit')}</h3>
       <p>${t('反复修不好时试试急救箱。需求太泛时用增强器，只想改一处时用精准修改助手。在「Agent 行为预设」选择浏览器默认偏好，每次任务也可单独关闭。工具草稿只留在当前标签页。','Try the rescue kit for debugging loops, the enhancer for vague requests, and precision edits for narrow changes. Set a browser default in Agent presets or override it for one task. Tool drafts stay in this tab.')}</p>
-      <div class="guide-links"><a href="https://github.com/Iphsiibl/vibecue/blob/main/docs/playbook${english ? '.en' : ''}.md" target="_blank" rel="noopener noreferrer">${t('阅读实战案例','Read the walkthrough')} ${icon('upRight',16)}</a>
+      <h3>${t('08　跨会话继续项目','08　Resume a project in a new session')}</h3>
+      <p>${t('在首页打开「项目空间」，选择一轮任务带入项目记忆。写清已排除的方案和下一步，再保存快照或导出 JSON。换设备时重新载入文件即可。','Open Projects on the homepage. Import a previous round, record rejected approaches and the next step, then save a snapshot or export JSON. Load that file on another device to continue.')}</p>
+      <div class="privacy"><b>${t('数据留在本机','Stored on this device')}</b><p>${t('设计和工具草稿只留在当前标签页。工作流、收藏、预设和主动保存的项目快照留在当前浏览器。请勿填写密钥或真实用户资料。分享链接只包含语言和模板编号。','Design and tool drafts stay in this tab. Workflows, bookmarks, preferences and saved snapshots stay in this browser. Keep secrets and personal data out of prompts. Shared links only specify the language and template.')}</p></div>
+      <div class="guide-links"><a href="https://github.com/Iphsiibl/vibecue/blob/main/docs/tools${english ? '.en' : ''}.md" target="_blank" rel="noopener noreferrer">${t('阅读实战案例','Read the walkthrough')} ${icon('upRight',16)}</a>
         <button id="clear-data">${t('清除本地记录','Clear local data')}</button></div>
     </div>`)
   panel.onclick = null
   panel.oninput = null
   panel.onchange = null
   $('#clear-data').onclick = () => {
-    const dialog = utility(t('清除所有本地记录？', 'Clear all local data?'), `<p>${t('本浏览器的所有收藏、使用历史、任务草稿和工作流进度都将清除。此操作无法撤销。','This removes all bookmarks, history, drafts in both languages, and workflow progress in this browser. You cannot undo this.')}</p>
+    const dialog = utility(t('清除所有本地记录？', 'Clear all local data?'), `<p>${t('将清除本浏览器中的收藏、历史、工作流、预设、项目快照及当前标签页的草稿。此操作无法撤销。','This clears bookmarks, history, workflows, presets, and project snapshots in this browser, plus drafts in this tab. You cannot undo this.')}</p>
       <div class="buttons"><button class="outline" id="cancel">${t('取消','Cancel')}</button><button class="primary" id="confirm">${t('确认清除','Clear data')}</button></div>`)
     $('#cancel').onclick = () => dialog.close()
     $('#confirm').onclick = () => {

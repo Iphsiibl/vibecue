@@ -28,6 +28,8 @@ Need to change one thing safely? Start with [Precision edits](https://iphsiibl.g
 
 ### Collaboration
 
+Open [Projects](https://iphsiibl.github.io/vibecue/?lang=en#projects) on the homepage and import a past round into Project memory. Name the project and choose **Save snapshot** to keep all fields and the preset choice in this browser. Each save adds a new snapshot. You can undo a load. Clearing local data removes all snapshots. Export JSON to move the record between devices.
+
 | What is happening? | Open | Try this first |
 | --- | --- | --- |
 | A new chat has forgotten a key decision | [Project memory](https://iphsiibl.github.io/vibecue/?lang=en#memory) | Pick **One-page handoff**. Record the goal, rejected approaches, evidence, and next step. |
