@@ -51,7 +51,7 @@ export function openGuide() {
 
 function stepMenu(project, round, template) {
   const rounds = project.rounds.map((r,i) =>
-    `<option value="${i}" ${i === project.active ? 'selected' : ''}>${t(`第 ${i+1} 轮`, `Round ${i+1}`)} · ${esc(r.task.trim().slice(0,22) || findItem(r.template).title)}</option>`).join('')
+    `<option value="${i}" ${i === project.active ? 'selected' : ''}>${t(`第 ${i+1} 轮`, `Round ${i+1}`)} · ${r.template === 'feature' ? t('功能迭代','Feature') : t('原始任务','Original task')}</option>`).join('')
   const list = template.steps.map((s,i) => {
     const done = round.done.includes(i)
     return `<button data-step="${i}" ${i === round.index ? 'aria-current="step"' : ''}>
@@ -73,9 +73,14 @@ function lengthLabel(round) {
   return t(`复制时包含已填信息 · ${length} 字符`, `Includes your inputs · ${length} characters`)
 }
 
+function paragraphs(text) {
+  return text.trim().split(/\n+/).map(line => `<p>${esc(line)}</p>`).join('')
+}
+
 function editor(round, step, flow) {
   const index = round.index
   const changed = round[editKey]?.[index] != null
+  const prompt = round[editKey]?.[index] ?? step.prompt
   const extra = !!(round.notes || round.handoffs[index])
   const title = flow ? `${t(`第 ${index + 1} 步`, `Step ${index + 1}`)} · ${step.title}` : t('使用提示', 'When to use this prompt')
   return `<section class="editor">
@@ -84,7 +89,7 @@ function editor(round, step, flow) {
       <div class="field-head"><label for="task">${t('本轮任务','Task')} <small>${t('选填','Optional')}</small></label>
         <button data-action="example" ${round.task ? 'hidden' : ''}>${t('填入示例','Try example')}</button>
       </div>
-      <textarea id="task" rows="2" placeholder="${esc(findItem(round.template).example)}">${esc(round.task)}</textarea>
+      <textarea id="task" rows="1" placeholder="${t('描述你想做的事，以及怎样算完成…','Describe your goal and how to verify it…')}">${esc(round.task)}</textarea>
       <details ${extra ? 'open' : ''}>
         <summary>${icon('down',15)} ${flow ? t('补充约束与交接摘要','Constraints and handoff') : t('补充约束与验收条件','Constraints and acceptance criteria')}</summary>
         <label for="notes">${t('约束与验收','Constraints and acceptance criteria')}</label>
@@ -92,10 +97,12 @@ function editor(round, step, flow) {
         ${flow ? `<label for="handoff">${t('当前步骤的交接摘要','Handoff for this step')}</label>
         <textarea id="handoff" rows="2" placeholder="${t('换对话时，只贴关键决定、文件路径、实测结果和未完成项。','When switching chats, include key decisions, paths, test results, and unfinished work.')}">${esc(round.handoffs[index] || '')}</textarea>` : ''}
       </details>
-      <div class="field-head"><label for="body-text">${t('提示词正文','Prompt')} <small>${t('可编辑','Editable')}</small></label>
+      <div class="field-head prompt-head"><h4 id="prompt-title">${t('提示词正文','Prompt')}</h4>
         <button data-action="restore" ${changed ? '' : 'hidden'}>${t('恢复原文','Restore original')}</button>
+        <button data-action="edit" aria-expanded="false" aria-controls="body-text">${icon('edit',15)}${t('编辑','Edit')}</button>
       </div>
-      <textarea id="body-text" class="body-text" rows="7" spellcheck="false" placeholder="${t('留空将使用原文','Leave blank to use the original prompt')}">${esc(round[editKey]?.[index] ?? step.prompt)}</textarea>
+      <div id="reading" aria-labelledby="prompt-title">${paragraphs(prompt.trim() || step.prompt)}</div>
+      <textarea hidden aria-labelledby="prompt-title" id="body-text" class="body-text" rows="7" spellcheck="false" placeholder="${t('留空将使用原文','Leave blank to use the original prompt')}">${esc(prompt)}</textarea>
       <div class="meta">${t('仅保存在此浏览器','Saved in this browser')}<span id="length">${lengthLabel(round)}</span></div>
     </section>`
 }
@@ -213,6 +220,19 @@ export function openWorkspace(item) {
           $('#task').dispatchEvent(new Event('input', {bubbles:true}))
           $('#task').focus()
           break
+        case 'edit': {
+          const body = $('#body-text')
+          const reading = $('#reading')
+          const editing = body.hidden
+          body.hidden = !editing
+          reading.hidden = editing
+          button.setAttribute('aria-expanded', editing)
+          button.innerHTML = editing ? icon('check',16) + t('完成编辑','Done') : icon('edit',15) + t('编辑','Edit')
+          if (editing) body.focus({ preventScroll:true })
+          else reading.innerHTML = paragraphs(body.value.trim() || step.prompt)
+          $('.prompt-head').scrollIntoView({ block: 'nearest' })
+          break
+        }
         case 'restore':
           delete round[editKey]?.[round.index]
           refresh()
