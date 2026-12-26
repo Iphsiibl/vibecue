@@ -88,7 +88,7 @@ export function designBrief(input) {
     ? t('视觉方向 · ', 'Art direction · ') + directions[style].join(' — ')
     : create
       ? t('根据受众和产品选定一种有辨识度的视觉语言，说明字体、配色、图像与留白怎样彼此配合。', 'Choose a distinct visual language for the audience and product. Coordinate type, color, imagery, and whitespace.')
-      : t('沿用当前品牌与组件语言，通过布局、比例、对齐和留白建立层级，避免无关的装饰。', 'Keep the current brand and component language. Build hierarchy with layout, proportion, alignment, and whitespace. Avoid unrelated decoration.')
+      : t('沿用当前品牌与组件。让标题、正文和主要操作沿清晰的网格对齐，用字号与字重区分主次。相关信息靠近，组间留白，去掉不起分组作用的边框和阴影。', 'Keep the brand and existing components. Align headings, copy, and actions to a clear grid. Use type size and weight to establish hierarchy. Keep related details close, separate groups with whitespace, and remove borders and shadows that serve no grouping purpose.')
   const notes = [
     (page === 'general' ? '' : pages[page][0] + ' — ') + pages[page][1],
     styleRule,

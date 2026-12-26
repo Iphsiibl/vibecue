@@ -80,6 +80,10 @@ nav { gap: clamp(18px, 2.25vw, 34px); margin-left: clamp(24px, 3.3vw, 55px) }
 .design-body { overflow-y: auto; scrollbar-width: thin; padding: 22px 25px; font-size: 15px; line-height: 1.9; color: #393b43; white-space: pre-wrap; overflow-wrap: anywhere }
 .design-body:lang(zh-CN) { letter-spacing: .035em }
 .design-body p + p { margin-top: 1em }
+@media (prefers-reduced-motion: no-preference) {
+  .design-changed { animation: show-rule 1.6s ease-out }
+  @keyframes show-rule { from { color: #a23811; background: var(--soft) } }
+}
 .design-output footer { padding: 18px 25px; border-top: 1px solid var(--line) }
 .design-hint { font-size: 13px; color: var(--muted); margin-bottom: 13px }
 .design-copy { width: 100%; font-size: 15px; padding: 11px }

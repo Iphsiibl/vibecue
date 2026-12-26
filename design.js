@@ -107,7 +107,7 @@ export function showDesigner() {
         <header><h2 id="design-preview">${icon('terminal',20)}${t('提示词预览','Prompt preview')}</h2>
           <button class="design-reset">${t('重置','Reset')}</button>
         </header>
-        <div class="design-body" tabindex="0"></div>
+        <div class="design-body" tabindex="0" role="region" aria-labelledby="design-preview"></div>
         <footer>
           <p class="design-hint"></p>
           <button class="primary design-copy">${icon('copy',17)}${t('复制提示词','Copy prompt')}</button>
@@ -126,7 +126,7 @@ export function showDesigner() {
     task.value = form.task
     keep.value = form.constraints
   }
-  function update() {
+  function update(rule) {
     brief = designBrief(form)
     task.placeholder = examples[form.mode]
     const auto = form.mode === 'create' ? t('由 Agent 选择','Let the agent choose') : t('保留原风格','Keep current style')
@@ -139,6 +139,14 @@ export function showDesigner() {
       btn.querySelector('svg').outerHTML = icon(btn.getAttribute('aria-pressed') === 'true' ? 'check' : 'plus',14)
     }
     preview.innerHTML = brief.text.split(/\n+/).map(line=>`<p>${esc(line)}</p>`).join('')
+    // Show the selected instruction without moving the form or scrolling the mobile page.
+    if (rule && preview.scrollHeight > preview.clientHeight) {
+      const paragraph = [...preview.children].find(p => p.textContent.endsWith(rule))
+      if (paragraph) {
+        preview.scrollTop += paragraph.getBoundingClientRect().top - preview.getBoundingClientRect().top - 24
+        paragraph.classList.add('design-changed')
+      }
+    }
     $('.design-hint').textContent = form.mode === 'create'
       ? t('有品牌素材时，请和提示词一起发给 Agent。','Send brand assets to your agent alongside the prompt.')
       : t('请把当前页面的截图或路径一起发给 Agent。','Send a screenshot or page path with the prompt.')
@@ -183,10 +191,10 @@ export function showDesigner() {
       form.mode = 'refine'
       task.focus()
     } else return
-    update()
-    preview.scrollTop = 0
+    if (!focus && !directions[style]) preview.scrollTop = 0
+    update(directions[style]?.[1] ?? focusAreas[focus]?.[1])
   }
-  type.onchange = () => { form.page = type.value; update() }
+  type.onchange = () => { form.page = type.value; update(pages[form.page][1]) }
   task.oninput = () => { form.task = task.value; update() }
   keep.oninput = () => { form.constraints = keep.value; update() }
 }

@@ -315,6 +315,9 @@ def check_design(browser, base, width, height, english):
     click('[data-mode=create]')
     loc('#design-page').select_option('landing')
     click('[data-style=editorial]')
+    if width > 740:
+        rule = loc('.design-body p').filter(has_text='Editorial' if english else '杂志排版')
+        expect(rule).to_be_in_viewport()
     click('[data-focus=spacing]')
     click('[data-focus=hierarchy]')
     loc('#design-task').fill(task)
