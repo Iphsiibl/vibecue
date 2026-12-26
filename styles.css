@@ -165,7 +165,7 @@ kbd {
   .search input::placeholder { font-size: 14px }
   kbd { display:none }
   .display { gap: 7px }
-  .sort span, .sort svg:last-child { display:none }
+  .sort span, .sort svg:last-of-type { display:none }
   .sort { width: 26px; height: 32px }
   .tabs { gap: 18px }
   .tabs button { font-size: 15px; gap: 6px; height: 52px }
