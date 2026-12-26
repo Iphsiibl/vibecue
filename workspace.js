@@ -3,6 +3,8 @@ import { $, badge, bookmark, clearData, copy, escapeText as esc, notify, project
 import { compose, editKey, exportRounds, findItem, finishStep, newRound } from './library.js'
 import { icon } from './icons.js'
 import { clearDesign } from './design.js'
+import { presetPicker } from './preset-picker.js'
+import { presetText } from './data/presets.js'
 
 const panel = $('#panel')
 const closeButton = `<button class="quiet locale" data-language aria-label="${t('Switch to English','切换到简体中文')}">${t('EN','中')}</button><button class="quiet" data-action="close" aria-label="${t('关闭','Close')}">${icon('close', 22)}</button>`
@@ -73,12 +75,17 @@ function stepMenu(project, round, template) {
 }
 
 function lengthLabel(round) {
-  const length = compose(round).length
+  const length = compose(round, false, data.preset).length
   return t(`复制时包含已填信息 · ${length} 字符`, `Includes your inputs · ${length} characters`)
 }
 
 function paragraphs(text) {
   return text.trim().split(/\n+/).map(line => `<p>${esc(line)}</p>`).join('')
+}
+
+function roundPicker(round) {
+  return presetPicker('round-preset', round.preset) +
+    `<p id="round-instruction">${esc(presetText(round.preset, data.preset))}</p>`
 }
 
 function editor(round, step, flow) {
@@ -107,6 +114,7 @@ function editor(round, step, flow) {
       </div>
       <div id="reading" aria-labelledby="prompt-title">${paragraphs(prompt.trim() || step.prompt)}</div>
       <textarea hidden aria-labelledby="prompt-title" id="body-text" class="body-text" rows="7" spellcheck="false" placeholder="${t('留空将使用原文','Leave blank to use the original prompt')}">${esc(prompt)}</textarea>
+      ${roundPicker(round)}
       <div class="meta">${t('仅保存在此浏览器','Saved in this browser')}<span id="length">${lengthLabel(round)}</span></div>
     </section>`
 }
@@ -118,6 +126,7 @@ function completed(round, template) {
       <p>${esc(round.task || template.title)}</p>
       <p>${t('保留这轮进度，接着描述想新增的行为和验收方式。','Keep your progress and describe the next feature and how to verify it.')}</p>
       <button class="primary" data-action="iteration">${icon('plus')}${t('追加需求','Follow-up')}</button>
+      ${roundPicker(round)}
     </section>`
 }
 
@@ -139,6 +148,7 @@ function startRound(item, project, round, iteration, refresh) {
     event.preventDefault()
     if (!field.value.trim()) { field.focus(); return }
     const next = newRound(iteration ? 'feature' : item.id, field.value.trim(), $('#baseline')?.value.trim())
+    if (iteration && round.preset) next.preset = round.preset
     if (iteration) next.handoffs[0] = $('#previous').value.trim()
     project.active = project.rounds.push(next) - 1
     dialog.close()
@@ -149,7 +159,7 @@ function startRound(item, project, round, iteration, refresh) {
 function download(item, project) {
   const link = document.createElement('a')
   link.download = 'VibeCue-' + item.id + '.md'
-  link.href = URL.createObjectURL(new Blob([exportRounds(item,project.rounds)], { type: 'text/markdown;charset=utf-8' }))
+  link.href = URL.createObjectURL(new Blob([exportRounds(item,project.rounds,data.preset)], { type: 'text/markdown;charset=utf-8' }))
   link.click()
   setTimeout(() => URL.revokeObjectURL(link.href), 10000)
 }
@@ -191,6 +201,10 @@ export function openWorkspace(item) {
     }
     panel.oninput = event => {
       const {id, value} = event.target
+      if (id === 'round-preset') {
+        round.preset = value
+        $('#round-instruction').textContent = presetText(value, data.preset)
+      }
       if (id === 'task') {
         round.task = value
         $('[data-action=example]').hidden = !!value
@@ -215,8 +229,8 @@ export function openWorkspace(item) {
         return
       }
       switch (action) {
-        case 'copy': copy(compose(round), flow ? t('当前步骤已复制', 'Step copied') : t('提示词已复制', 'Prompt copied')); break
-        case 'all': copy(compose(round,true), t('已复制整套工作流', 'Workflow copied')); break
+        case 'copy': copy(compose(round,false,data.preset), flow ? t('当前步骤已复制', 'Step copied') : t('提示词已复制', 'Prompt copied')); break
+        case 'all': copy(compose(round,true,data.preset), t('已复制整套工作流', 'Workflow copied')); break
         case 'download': download(item,project); break
         case 'link': copy(siteLink('#' + template.id), t('模板链接已复制，不含个人内容', 'Template link copied without your inputs')); break
         case 'example':

@@ -1,5 +1,7 @@
 // Small inline symbols keep the site self-contained on any Pages subpath.
 const paths = {
+  tune: 'M3 6h4m4 0h10M3 12h10m4 0h4M3 18h5m4 0h9M11 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm6 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm-5 6a2 2 0 1 1-4 0 2 2 0 0 1 4 0Z',
+  toolbox: 'M3 7h18v13H3zM8 7V4h8v3M3 12h7m4 0h7M10 11h4v3h-4Z',
   globe: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2C6.5 7 6.5 17 12 22c5.5-5 5.5-15 0-20Z',
   book: 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
   library: 'M4 4v16M8 4v16m4-15 4-1 4 15-4 1z',
