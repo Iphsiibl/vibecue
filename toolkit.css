@@ -1,0 +1,157 @@
+/* The toolkit has one entry in the shared navigation. */
+@media (min-width: 741px) and (max-width: 1140px) {
+  nav { margin-left: 24px; gap: 18px }
+  .tools { gap: 16px }
+  .tools .github { padding: 0; border: 0 }
+  .tools .github span, .github svg:last-child { display: none }
+}
+@media (min-width: 741px) and (max-width: 970px) {
+  nav a svg, .tools a:first-child span { display: none }
+}
+@media (min-width: 741px) and (max-width: 810px) {
+  nav { margin-left: 16px; gap: 14px }
+  .tools { gap: 12px }
+  .tools .language svg { display: none }
+}
+@media (max-width: 374px) {
+  nav a { font-size: 12px }
+}
+
+#toolkit { max-width: 1100px; margin: auto; --kit-gap: clamp(24px, 4vw, 54px) }
+.kit-intro, .kit-head, .kit-default-state, .kit-link, .kit-columns, .kit-quick {
+  display: flex; align-items: center; justify-content: space-between;
+}
+.kit-intro { margin: clamp(42px,5vw,74px) 0 42px; gap: 16px }
+.kit-intro h1, .kit-heading h1 { font-size: clamp(32px,3.4vw,44px); letter-spacing: -.03em }
+.kit-intro p, .kit-heading p, .kit-link p { color: var(--muted); line-height: 1.85; text-wrap: pretty }
+.kit-intro p { margin-top: 14px; font-size: 16px }
+.kit-intro a, .kit-back, .kit-head h2, .kit-link span { display: inline-flex; gap: 8px; align-items: center }
+.kit-intro a, .kit-back { font-size: 14px; color: #626774; flex-shrink: 0 }
+.kit-intro a:hover, .kit-back:hover { color: var(--strong) }
+.kit-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px }
+.kit-link {
+  --wash: #fff3eb; --action: #c53f10;
+  padding: clamp(26px,2.8vw,40px) clamp(22px,2.4vw,36px); gap: 12px;
+  border: 1px solid #e4e5ea; border-radius: 22px; box-shadow: 0 3px 10px #27233804;
+  background: radial-gradient(ellipse 65% 103% at right 21%,var(--wash),transparent);
+  transition: transform .2s, box-shadow .2s, border-color .2s;
+}
+.kit-link[href="#enhance"] { --wash: #f4efff; --action: #7541c5 }
+.kit-link[href="#scope"] { --wash: #edf6ff; --action: #1e60c8 }
+.kit-link[href="#presets"] { --wash: #e9fbf4; --action: #037951 }
+.kit-link div { display: flex; flex-direction: column; align-self: stretch; max-width: 21em }
+.kit-link h2 { font-size: clamp(21px,1.9vw,26px); font-weight: 680; line-height: 1.4; letter-spacing: -.018em }
+.kit-link p { margin: 12px 0 25px }
+.kit-link img { width: 31%; height: auto; flex: none }
+.kit-link span { margin-top: auto; font-size: 14px; color: var(--action); font-weight: 600 }
+.kit-link span svg { transition: transform .18s }
+.kit-link:hover { border-color: #cfd1da; box-shadow: 0 10px 26px #2525380d }
+@media (prefers-reduced-motion: no-preference) {
+  .kit-link:hover { transform: translateY(-2px) }
+  .kit-link:hover span svg { transform: translateX(4px) }
+}
+.kit-info { margin: 35px auto 0; text-align: center; font-size: 13px; line-height: 1.85; color: var(--muted) }
+
+/* One task per screen, with a live preview that keeps the primary action visible. */
+.kit-back { margin-top: 28px }
+.kit-heading { margin: 16px 0 34px }
+.kit-heading h1 { font-size: clamp(29px,3vw,38px) }
+.kit-heading p { margin-top: 9px }
+.kit-columns { align-items: start; gap: var(--kit-gap) }
+.kit-form { min-width: 0; flex: 1.28 }
+.kit-head { gap: 12px; margin: 26px 0 13px }
+.kit-head:first-child { margin-top: 0 }
+.kit-head h2, .kit-head label { font-size: 17px; font-weight: 640; margin-right: auto }
+.kit-head small, .kit-head button, .kit-default-state, #kit-length { font-size: 13px; color: var(--muted) }
+.kit-head button:hover, #kit-disable, #kit-undo, #kit-example { color: var(--strong) }
+.kit-form textarea {
+  display: block; width: 100%; padding: 14px 17px; line-height: 1.85; border: 1px solid #dfe1e7;
+  border-radius: 12px; resize: vertical; outline: none; min-height: 76px; color: #343640;
+}
+.kit-form textarea::placeholder { color: #7e818a }
+.kit-form textarea:focus { border-color: #ff956d; box-shadow: 0 0 0 3px var(--soft) }
+.kit-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px }
+.kit-options button {
+  text-align: left; align-items: start; justify-content: start; gap: 11px;
+  padding: 16px; border: 1px solid #e0e2e7; border-radius: 13px;
+}
+.kit-options button:hover { border-color: #babfc8 }
+.kit-options button[aria-pressed=true] { border-color: #ff9d73; background: #fff8f4 }
+.kit-check {
+  width: 17px; height: 17px; flex: none; margin-top: 4px; display: grid; place-items: center;
+  border: 1px solid #c9cdd5; border-radius: 50%; color: transparent;
+}
+.multiple .kit-check { border-radius: 5px }
+.kit-check svg { stroke-width: 3 }
+[aria-pressed=true] > .kit-check { color: white; background: #f05218; border-color: transparent }
+.kit-options b { display: block; font-weight: 600; line-height: 1.6 }
+.kit-options small { display: block; font-size: 13px; margin-top: 4px; color: var(--muted); line-height: 1.65 }
+.kit-form .preset-picker { margin-top: 26px; font-size: 14px }
+.kit-output {
+  flex: 1; min-width: 0; position: sticky; top: 22px; display: flex; flex-direction: column;
+  border: 1px solid #e2e3e8; border-radius: 18px; overflow: hidden;
+  box-shadow: 0 4px 24px #181a2408; max-height: clamp(430px, 100dvh - 272px, 820px);
+}
+.kit-output .kit-head { padding: 19px 25px; border-bottom: 1px solid var(--line); margin: 0 }
+.kit-output h2 svg { color: var(--accent) }
+#kit-preview {
+  padding: 22px 26px; line-height: 1.86; color: #393b43; overflow-y: auto; white-space: pre-wrap;
+  scrollbar-width: thin; overflow-wrap: anywhere; outline-offset: -3px;
+}
+#kit-preview:lang(zh-CN) { line-height: 1.96; letter-spacing: .04em }
+.kit-output footer { padding: 18px 24px 22px; border-top: 1px solid var(--line) }
+.kit-default-state { gap: 10px }
+#kit-disable { flex-shrink: 0 }
+.kit-output .primary, .kit-output .outline { margin-top: 12px; width: 100%; font-size: 15px; min-height: 46px }
+.kit-quick { display: none }
+@media (min-width: 741px) and (max-width: 1000px) {
+  .kit-form { flex: 1.22 }
+  .kit-options button { padding: 13px; gap: 8px }
+  .kit-options b { font-size: 14px }
+  .kit-link { gap: 5px; padding: 23px }
+  .kit-link p { font-size: 14px }
+  .kit-link img { width: 28% }
+}
+@media (max-width: 740px) {
+  .kit-intro { align-items: start; flex-direction: column; gap: 12px; margin: 32px 0 24px }
+  .kit-intro p, .kit-heading p { margin-top: 9px; font-size: 14px }
+  .kit-intro a { font-size: 13px }
+  .kit-grid { grid-template-columns: 1fr; gap: 16px }
+  .kit-link { padding: 22px; border-radius: 17px }
+  .kit-link p { margin: 8px 0 15px; font-size: 14px }
+  .kit-link img { max-width: 122px; width: 30% }
+  .kit-link h2 { font-size: 20px }
+  .kit-info { margin-top: 25px; text-align: left }
+  .kit-back { margin-top: 20px; font-size: 13px }
+  .kit-heading { margin: 12px 0 25px }
+  .kit-columns { display: block }
+  .kit-head h2, .kit-head label { font-size: 16px }
+  .kit-options { gap: 10px }
+  .kit-options button { padding: 14px; gap: 8px }
+  .kit-options b { font-size: 14px }
+  .kit-form textarea { font-size: 16px }
+  .kit-form :is(button,select,textarea) { scroll-margin-bottom: 80px }
+  .kit-output { position: static; max-height: none; margin-top: 12px; scroll-margin-top: 14px }
+  .kit-output .kit-head, #kit-preview, .kit-output footer { padding: 17px 19px }
+  .kit-quick {
+    display: flex; position: sticky; bottom: 0; z-index: 1; gap: 10px; margin-top: 14px;
+    padding: 10px 0 calc(10px + env(safe-area-inset-bottom)); background: white;
+    box-shadow: 0 -16px 12px -8px #ffffffef;
+  }
+  .kit-quick button { flex: 1; min-height: 44px; padding-inline: 6px }
+}
+@media (max-width: 520px) {
+  .kit-options:not(.multiple) { grid-template-columns: 1fr }
+  .kit-options:not(.multiple) button { padding: 12px 15px; gap: 13px }
+  .kit-options small { margin-top: 2px }
+  .kit-options.multiple button { padding: 12px; gap: 7px }
+  .kit-options.multiple small { display: none }
+  .kit-options.multiple b { font-weight: 500 }
+}
+@media (max-width: 359px) {
+  .kit-link { gap: 7px; padding: 19px }
+  .kit-link h2 { font-size: 18px }
+  .kit-link p { font-size: 13px }
+  .kit-options.multiple { grid-template-columns: 1fr }
+  .kit-options.multiple small { display: block }
+}

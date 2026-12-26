@@ -4,14 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="VibeCue 提供可直接复制的中英文 Vibe Coding 工作流和提示词，覆盖新项目、功能迭代、界面设计、调试、代码质量和部署交付。">
+  <meta name="description" content="VibeCue 提供中英文 Vibe Coding 工作流、提示词和开发工具箱。用 AI 卡死急救箱排障，增强提示词，限定修改范围，设置 Agent 协作偏好。">
   <link rel="alternate" hreflang="zh-CN" href="https://iphsiibl.github.io/vibecue/">
   <link rel="alternate" hreflang="en" href="https://iphsiibl.github.io/vibecue/?lang=en">
   <link rel="alternate" hreflang="x-default" href="https://iphsiibl.github.io/vibecue/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="VibeCue">
   <meta property="og:title" content="VibeCue · Vibe Coding 提示词工厂 / AI Coding Prompts">
-  <meta property="og:description" content="12 套工作流和 32 条独立提示词，从网页设计到部署交付。Copy-ready frontend design and AI coding prompts in English and Chinese.">
+  <meta property="og:description" content="4 个开发工具、12 套工作流和 32 条独立提示词。Get unstuck, improve prompts and guide your coding agent in English or Chinese.">
   <meta property="og:image" content="https://iphsiibl.github.io/vibecue/assets/share.png?v=1.1">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="workspace.css">
   <link rel="stylesheet" href="design.css">
+  <link rel="stylesheet" href="toolkit.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
@@ -30,6 +31,7 @@
       <a class="brand" href="#library"><img src="assets/mark.svg" width="38" height="38" alt="">VibeCue</a>
       <nav aria-label="主导航" data-en-label="Main navigation">
         <a href="#library" data-page="library" data-en="Library"><i data-icon="library"></i>提示词库</a>
+        <a href="#tools" data-page="tools" data-en="Toolkit"><i data-icon="toolbox"></i>工具箱</a>
         <a href="#design" data-page="design" data-en="Web design"><i data-icon="magic"></i>前端设计</a>
         <a href="#saved" data-page="saved" data-en="Saved"><i data-icon="bookmark"></i>我的收藏</a>
         <a href="#recent" data-page="recent" data-en="Recent"><i data-icon="history"></i>最近使用</a>
@@ -55,6 +57,7 @@
       </div>
       <img class="factory" src="assets/factory.webp" fetchpriority="high" alt="一座把想法加工成代码的小工厂" width="1854" height="848">
     </section>
+    <section id="toolkit" hidden></section>
     <section id="designer" hidden></section>
     <section class="catalog" aria-label="提示词目录" data-en-label="Prompt library">
       <div class="toolbar">

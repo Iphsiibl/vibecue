@@ -1,10 +1,11 @@
 import { t, siteLink, english } from './i18n.js'
-import { $, badge, bookmark, clearData, copy, escapeText as esc, notify, projectFor, remember, save, utility } from './common.js'
+import { $, badge, bookmark, clearData, copy, data, escapeText as esc, notify, projectFor, remember, save, utility } from './common.js'
 import { compose, editKey, exportRounds, findItem, finishStep, newRound } from './library.js'
 import { icon } from './icons.js'
 import { clearDesign } from './design.js'
 import { presetPicker } from './preset-picker.js'
 import { presetText } from './data/presets.js'
+import { clearTools } from './toolkit.js'
 
 const panel = $('#panel')
 const closeButton = `<button class="quiet locale" data-language aria-label="${t('Switch to English','切换到简体中文')}">${t('EN','中')}</button><button class="quiet" data-action="close" aria-label="${t('关闭','Close')}">${icon('close', 22)}</button>`
@@ -35,6 +36,8 @@ export function openGuide() {
       <h3>${t('06　把页面问题说给 Agent 听','06　Describe a design problem')}</h3>
       <p>${t('在「前端设计」选择喜欢的样例，勾选「字和内容太挤」等问题。复制提示词，连同脱敏截图或页面路径发给 Agent。想分步改版时，先选好语言，再点「带入分步工作流」。','In the design studio, pick a visual example and select issues such as crowded text. Send the prompt and a redacted screenshot or page path to your agent. For a guided redesign, choose your language first, then select Use in a workflow.')}</p>
       <div class="privacy"><b>${t('数据留在本机','Stored on this device')}</b><p>${t('设计表单只保存在当前标签页。工作流草稿、收藏和进度留在当前浏览器。清除浏览器数据会丢失记录。请勿填写密钥或真实用户资料。分享链接只包含语言和模板编号。','The design form stays in this tab. Workflow drafts, bookmarks, and progress stay in this browser. Clearing site data removes them. Keep secrets and personal data out of prompts. Shared links only specify the language and template.')}</p></div>
+      <h3>${t('07　用工具箱调整协作方式','07　Tailor your prompts with the toolkit')}</h3>
+      <p>${t('反复修不好时试试急救箱。需求太泛时用增强器，只想改一处时用精准修改助手。在「Agent 行为预设」选择浏览器默认偏好，每次任务也可单独关闭。工具草稿只留在当前标签页。','Try the rescue kit for debugging loops, the enhancer for vague requests, and precision edits for narrow changes. Set a browser default in Agent presets or override it for one task. Tool drafts stay in this tab.')}</p>
       <div class="guide-links"><a href="https://github.com/Iphsiibl/vibecue/blob/main/docs/playbook${english ? '.en' : ''}.md" target="_blank" rel="noopener noreferrer">${t('阅读实战案例','Read the walkthrough')} ${icon('upRight',16)}</a>
         <button id="clear-data">${t('清除本地记录','Clear local data')}</button></div>
     </div>`)
@@ -48,6 +51,7 @@ export function openGuide() {
     $('#confirm').onclick = () => {
       if (!clearData()) return
       clearDesign()
+      clearTools()
       dialog.close()
       panel.close()
       notify(t('已清除本地记录', 'Local data cleared'))

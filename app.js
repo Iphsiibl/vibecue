@@ -4,6 +4,7 @@ import { findItem, categories, selectItems } from './library.js'
 import { $, badge, bookmark, copy, data, notify, remember, save } from './common.js'
 import { openWorkspace, openGuide } from './workspace.js'
 import { showDesigner } from './design.js'
+import { isToolPage, showTools } from './toolkit.js'
 
 setupLanguage()
 const all = selector => document.querySelectorAll(selector)
@@ -44,6 +45,7 @@ function card(item) {
 }
 
 function render(chooseKind = false) {
+  if (isToolPage(state.page)) return
   const design = state.page === 'design'
   const selected = selectItems(design ? {...state, page:'library'} : state, data)
   $('.design-entry').hidden = design || state.category !== '界面设计'
@@ -96,7 +98,7 @@ for (const el of all('[data-kind]')) el.onclick = () => { state.kind = el.datase
 
 document.addEventListener('keydown', event => {
   if (event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey &&
-    state.page !== 'design' && !$('dialog[open]') && document.activeElement !== search) {
+    !isToolPage(state.page) && state.page !== 'design' && !$('dialog[open]') && document.activeElement !== search) {
     event.preventDefault()
     search.focus()
   }
@@ -137,14 +139,22 @@ function route() {
     return
   }
   if (panel.open) panel.close()
-  const page = Object.hasOwn(pages, hash) ? hash : 'library'
+  const kit = isToolPage(hash)
+  const page = kit || Object.hasOwn(pages, hash) ? hash : 'library'
   if (page !== state.page) window.scrollTo(0, 0)
   state.page = page
-  const [title, desc, order] = pages[page]
+  for (const el of all('[data-page]')) {
+    if (el.dataset.page === (kit ? 'tools' : page)) el.setAttribute('aria-current', 'page')
+    else el.removeAttribute('aria-current')
+  }
   const design = page === 'design'
-  $('.hero').hidden = design
+  $('.hero').hidden = design || kit
+  $('.catalog').hidden = kit
+  $('#toolkit').hidden = !kit
   $('#filters').hidden = design
   $('#designer').hidden = !design
+  if (kit) return showTools(page)
+  const [title, desc, order] = pages[page]
   if (design) {
     showDesigner()
     state.kind = 'flows'
@@ -153,10 +163,6 @@ function route() {
   $('#intro-text').textContent = desc
   $('#sort').options[0].textContent = order
   $('#sort').options[2].hidden = page === 'recent'
-  for (const el of all('[data-page]')) {
-    if (el.dataset.page === page) el.setAttribute('aria-current', 'page')
-    else el.removeAttribute('aria-current')
-  }
   reset()
 }
 
