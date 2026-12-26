@@ -349,4 +349,42 @@ Provide a repeatable walkthrough, devices tested, and untested conditions. Use o
       },
     ],
   },
+  {
+    id: 'web-design',
+    title: 'Design a landing page',
+    desc: 'Build a distinctive product site and guide visitors from their first impression to a useful action.',
+    category: '界面设计',
+    tags: ['Frontend', 'Web design', 'Landing page'],
+    example: 'Build a warm, quiet site for a pottery studio. First-time visitors should see what they can make, how long a class takes, and which sessions they can book.',
+    steps: [
+      {
+        title: 'Set the focus',
+        tip: 'Describe what you offer, who should visit, and where they should click. A feeling is enough to describe the style.',
+        prompt: `Lead the visual design and implementation of this landing page. Review the brand materials, real copy, imagery, and destination links. Identify the biggest question a visitor needs answered before deciding. Write a specific headline that answers it, a supporting sentence, and a button label that names the outcome.
+Consider two compositions using the same content. Describe what draws attention first and how the eye reaches the action. Choose one based on the product and available assets. Translate the desired mood into type, space, color, and the balance of text and imagery. Pick a recurring detail inspired by the product.
+Start with a short design proposal. Only ask questions that affect the direction. Flag missing facts and never invent reviews or sales figures.`,
+      },
+      {
+        title: 'Build the hero',
+        tip: 'Share product images, a recording, or brand fonts. If assets are scarce, describe how the product actually works.',
+        prompt: `Implement a working first screen in the existing stack. Align navigation, headline, and primary action to a clear grid. Tune line length and weight using the real headline, keep meaningful phrases together, and make the main action legible against every background.
+Show the value of the product directly. Preserve the subject and texture in physical product shots. For software, show a real action and its result. If assets are missing, use original typography or a working miniature demo built from available content. Omit unrelated decoration.
+Preview the hero on a wide screen and phone. Adjust visual weight, crop, and button position. Share the preview location and list any assets that still need replacing.`,
+      },
+      {
+        title: 'Connect the page',
+        tip: 'Add real prices, audience details, and booking or purchase links. Share only material that can appear in public.',
+        prompt: `Complete the page in the order visitors are likely to ask questions. Answer one real question per section with a demo, process image, close-up, or compact comparison. Cut repeated claims and vary the layout to suit the content.
+Carry the hero alignment and signature detail through the page. Vary section width and the rhythm of images and text. Optimize images and reserve space while they load. Connect navigation and primary actions to real destinations, with clear hover, keyboard focus, pending, success, and failure states.
+Follow the main action to its destination or a safe test result. Flag missing endpoints. Do not fake a successful booking or submit a real order.`,
+      },
+      {
+        title: 'Test and refine',
+        tip: 'If possible, ask a first-time visitor what the page offers and watch where they click first.',
+        prompt: `Review the whole page with identical real content on desktop and mobile. Zoom out to judge emphasis and pacing. At normal size, inspect headline breaks, image sharpness, reading comfort, and how easy it is to spot the main action. Try a slow hero image, a longer headline, and enlarged text.
+Use touch or the keyboard to try the main action and recover from a failure. Based on what you observe, fix the two biggest obstacles to understanding and acting, then retest under the same conditions.
+Show before-and-after evidence and interaction results. Separate measured facts, aesthetic judgments, and questions for actual visitors. If rendering is unavailable, provide a reproducible review procedure.`,
+      },
+    ],
+  },
 ]
