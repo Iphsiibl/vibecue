@@ -50,6 +50,7 @@ export function memoryDoc(input, kind = 'handoff') {
   return ['# ' + [fields.project.trim(),heading].filter(Boolean).join(' · '), ...sections].join('\n\n')
 }
 export function memoryPrompt(input, kind) {
+  if (!Object.hasOwn(documents,kind)) kind = 'handoff'
   return [t('检查下面的项目交接记录。先核对仓库当前版本、相关文件和最近变更。指出过期、冲突或缺失的信息，不要把推测写成事实。','Check the handoff against the current revision, relevant files, and recent changes. Flag stale, conflicting, or missing information. Keep assumptions separate from facts.'),
     memoryDoc(input,kind),
     t('先简述目标、上次验证和下一步。只提出对 ','Restate the goal, last verification, and next action. Propose only the necessary changes to ') +
@@ -74,7 +75,7 @@ export const dials = {
   scope: [t('改动范围','Edit scope'), t('只读','Read only'),t('最小改动','Minimal'),t('相关模块','Related modules')],
   checks: [t('验证强度','Verification'), t('关键路径','Core path'),t('含边界','Edge cases'),t('完整回归','Full regression')],
 }
-export function tokenPrompt(choice, values, context, source) {
+export function tokenPrompt(choice, values = {}, context, source = '') {
   const mode = Object.hasOwn(modes,choice) ? choice : 'compress'
   const report = ['brief','compress','transfer','decisions','team'].includes(mode)
   const summary = Object.entries(dials).map(([key,options]) => {

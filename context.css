@@ -27,6 +27,14 @@
 .ctx-field textarea { margin-top: 9px; font-weight: 400 }
 .ctx-field textarea[rows="1"] { min-height: 52px; padding-block: 10px }
 .ctx-files { margin-top: 24px }
+.project-links, .project-row, .project-links a { display: flex; align-items: center; gap: 12px }
+.project-links { flex-wrap: wrap }
+.project-row { padding: 20px 0; border-bottom: 1px solid var(--line) }
+.project-row div { margin-right: auto; min-width: 0; overflow-wrap: anywhere }
+.project-row button { flex-shrink: 0 }
+.project-row p { color: var(--muted); font-size: 14px; margin-top: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.ctx-files.project-save { align-items: center; margin: 0 0 20px; gap: 16px }
+.project-save .ctx-link { margin-top: 0 }
 .ctx-note { font-size: 13px; color: var(--muted); margin-top: 10px; line-height: 1.85 }
 .ctx-form .kit-head button:not(#ctx-reset), .ctx-link { color: var(--strong) }
 .ctx-form .kit-head + .kit-head { margin-top: 19px }

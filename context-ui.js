@@ -2,6 +2,7 @@ import { t } from './i18n.js'
 import { $, copy, data, notify, reload } from './common.js'
 import { icon } from './icons.js'
 import { presetPicker } from './preset-picker.js'
+import { saveRecord, showProjects } from './projects.js'
 import { isPreset, withPreset } from './data/presets.js'
 import { cleanContext, contextFields, dials, documents, exampleContext, foldLog, memoryDoc, memoryPrompt, modes, tokenPrompt } from './data/context.js'
 
@@ -28,7 +29,19 @@ function load() {
   return fresh
 }
 let state = load()
+let beforeLoad
+export function projectSpace(root) {
+  showProjects(root, record => {
+    beforeLoad = structuredClone(state)
+    state.fields = cleanContext(record.fields)
+    state.preset = isPreset(record.preset) || record.preset === 'none' ? record.preset : 'default'
+    state.include = false
+    state.doc = 'handoff'
+    location.hash = 'memory'
+  })
+}
 export function clearContext() {
+  beforeLoad = null
   state = empty()
   try { sessionStorage.removeItem(key) } catch { /* Memory only. */ }
 }
@@ -42,7 +55,11 @@ function download(name,text,type) {
 }
 const field = id => `<label class="ctx-field">${contextFields[id][0]}<textarea rows="${id === 'project' ? 1 : 2}" data-context="${id}" placeholder="${contextFields[id][1]}"></textarea></label>`
 function memoryForm() {
-  return `<label class="ctx-select">${t('要生成的文件','Document')}
+  return `<div class="ctx-files project-save">
+      <button class="outline" id="ctx-snapshot">${icon('layers',16)}${t('存入项目空间','Save snapshot')}</button>
+      <a class="ctx-link" href="#projects">${t('打开项目空间','Open projects')} ${icon('arrow',15)}</a>
+    </div>
+    <label class="ctx-select">${t('要生成的文件','Document')}
     <select id="ctx-doc">${Object.entries(documents).map(([id,[label,file]])=>`<option value="${id}">${label} · ${file}</option>`).join('')}</select>
     </label>
     <div id="ctx-fields">${Object.keys(contextFields).map(field).join('')}</div>
@@ -69,6 +86,11 @@ function tokenForm() {
 export function showContext(root, memory) {
   reload()
   let undo, result, docText
+  if (memory && beforeLoad) {
+    undo = beforeLoad
+    beforeLoad = null
+    notify(t('已载入项目记录，可撤销','Project loaded. Undo is available.'))
+  }
   const title = memory ? t('项目长期记忆','Project memory') : t('Token 优化中心','Token optimizer')
   const description = memory
     ? t('用一页记录让新会话接手，或按需生成项目文档。下载前请移除敏感信息。','Help a new session pick up your work or prepare specific project files. Remove private data before saving.')
@@ -94,7 +116,7 @@ export function showContext(root, memory) {
         </footer>
       </section>
     </div>
-    <p class="kit-info">${t('记录在当前标签页内共享。关闭前请保存需要带走的内容。','Both tools share this tab’s record. Save what you need before closing it.')}</p>`
+    <p class="kit-info">${t('草稿在当前标签页内共享。主动存入项目空间的快照会保留在当前浏览器。','Drafts are shared in this tab. Snapshots you save in Projects stay in this browser.')}</p>`
   const preview = $('#kit-preview')
   function update(full = false) {
     if (memory) {
@@ -179,6 +201,7 @@ export function showContext(root, memory) {
       if (memory) { $('#ctx-view').value = 'prompt'; update() }
       return copy(result,t('已复制提示词','Prompt copied'))
     } else if (btn.id === 'ctx-download') return download(documents[state.doc][1].split('/').pop(),docText,'text/markdown')
+    else if (btn.id === 'ctx-snapshot') return saveRecord(state)
     else if (btn.id === 'ctx-save') return download('VibeCue-context.json',JSON.stringify({format:'vibecue-context-v1',fields:state.fields},null,2),'application/json')
     else if (btn.id === 'ctx-load') return $('#ctx-file').click()
     else if (btn.id === 'ctx-undo' && undo) { state = undo; undo = null }

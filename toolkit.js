@@ -14,7 +14,7 @@ import { audit } from './data/audit.js'
 import { acceptance } from './data/acceptance.js'
 import { checkpoint } from './data/checkpoint.js'
 import { deploy } from './data/deploy.js'
-import { clearContext, showContext } from './context-ui.js'
+import { clearContext, projectSpace, showContext } from './context-ui.js'
 import { clearCost, showCost } from './cost-ui.js'
 
 const tools = {
@@ -75,7 +75,7 @@ const symbols = {
 const title = t('开发工具箱', 'Coding toolkit')
 const key = 'vibecue.tools.v1.'
 const drafts = new Map()
-export const isToolPage = page => page === 'tools' || Object.hasOwn(tools, page)
+export const isToolPage = page => page === 'tools' || page === 'projects' || Object.hasOwn(tools, page)
 
 function draftFor(id, reset = false) {
   const tool = tools[id]
@@ -180,6 +180,7 @@ export function showTools(id) {
     }
     return
   }
+  if (id === 'projects') return projectSpace(root)
   if (id === 'memory' || id === 'tokens') return showContext(root,id === 'memory')
   if (id === 'cost') return showCost(root)
   reload()
