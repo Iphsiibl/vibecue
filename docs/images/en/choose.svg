@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300" role="img">
+  <title>Does each step depend on the last?</title>
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#e8e6e2"/></pattern>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif }
+      .line { fill: none; stroke: #202127; stroke-linecap: round; stroke-linejoin: round; stroke-width: 3.2 }
+      .arrow { fill: none; stroke: #202127; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.8 }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="958" height="298" rx="24" fill="#fffdfb" stroke="#eee9e4" stroke-width="2"/>
+  <rect x="2" y="2" width="956" height="296" rx="24" fill="url(#dots)"/>
+  <g class="line">
+    <path d="M480 80v26H248q-17 0-17 17v22m-8-9 8 9 8-9m241-30h232q17 0 17 17v22m-8-9 8 9 8-9"/>
+    <rect x="243" y="23" width="474" height="60" rx="30" fill="#202127"/>
+    <circle cx="480" cy="106" r="6" fill="#ff591f"/>
+    <path transform="translate(735 29) scale(0.9)" d="M0-14Q1-1 13 0Q1 1 0 14Q-1 1-13 0Q-1-1 0-14Z" fill="#ff591f" stroke="#202127" stroke-width="2.5" stroke-linejoin="round"/>
+    <rect x="38" y="160" width="405" height="114" rx="18" fill="#202127"/>
+    <rect x="34" y="155" width="405" height="114" rx="18" fill="white"/>
+    <rect x="526" y="160" width="400" height="114" rx="18" fill="#202127"/>
+    <rect x="522" y="155" width="400" height="114" rx="18" fill="white"/>
+    <path d="M85 206v18q0 9 10 9h18" stroke-width="4"/>
+    <rect x="69" y="180" width="33" height="33" rx="8" fill="#ff591f"/>
+    <rect x="106" y="215" width="33" height="33" rx="8" fill="#ffebe1"/>
+    <rect x="551" y="187" width="70" height="53" rx="8" fill="#ffebe1"/>
+    <path d="m565 202 12 11-12 11M586 224h20" stroke-width="4"/>
+  </g>
+  <text x="480" y="62" text-anchor="middle" font-size="23" font-weight="650" fill="white">Does each step depend on the last?</text>
+  <text x="285" y="137" text-anchor="middle" font-size="19" font-weight="650" fill="#565c68">Yes</text>
+  <text x="674" y="137" text-anchor="middle" font-size="19" font-weight="650" fill="#565c68">No</text>
+  <text x="166" y="207" text-anchor="start" font-size="26" font-weight="700" fill="#202127">Workflow</text>
+  <text x="166" y="239" text-anchor="start" font-size="19" font-weight="500" fill="#565c68">Reproduce, fix, retest</text>
+  <text x="650" y="207" text-anchor="start" font-size="24" font-weight="700" fill="#202127">Single prompt</text>
+  <text x="650" y="239" text-anchor="start" font-size="19" font-weight="500" fill="#565c68">Review a single diff</text>
+</svg>

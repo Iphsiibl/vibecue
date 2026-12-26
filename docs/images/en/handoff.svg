@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 278" width="960" height="278" role="img">
+  <title>Carry only the useful context into a new chat</title>
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#e8e6e2"/></pattern>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif }
+      .line { fill: none; stroke: #202127; stroke-linecap: round; stroke-linejoin: round; stroke-width: 3.2 }
+      .arrow { fill: none; stroke: #202127; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.8 }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="958" height="276" rx="24" fill="#fffdfb" stroke="#eee9e4" stroke-width="2"/>
+  <rect x="2" y="2" width="956" height="274" rx="24" fill="url(#dots)"/>
+  <g class="line">
+    <path d="M70 36h106q13 0 13 13v16q0 13-13 13H89L64 91l2-14Q54 74 54 64V49q0-13 16-13" fill="white"/>
+    <path d="M76 57h64m11 0h16" stroke-width="4"/>
+    <path d="M106 95h124q14 0 14 14v16q0 12-12 13l5 14-26-14H106q-14 0-14-14v-15q0-14 14-14Z" fill="#ffebe1"/>
+    <path d="M114 116h20m12 0h76" stroke-width="4"/>
+    <path d="M66 152h96q13 0 13 13v16q0 13-13 13H87l-22 13 2-13q-14-1-14-13v-16q0-13 13-13" fill="white"/>
+    <path d="M80 174h1m14 0h1m14 0h1" stroke-width="6"/>
+    <path d="M363 92h152l-56 63v32l-40 17v-49Z" fill="white"/>
+    <path d="M368 95h142l-24 29h-94Z" fill="#ff591f" stroke="none"/>
+    <rect x="353" y="81" width="172" height="20" rx="10" fill="#ff591f"/>
+    <path d="M399 40l10 22m28-32v29m40-18-10 20" stroke="#ff591f" stroke-width="5"/>
+    <path transform="translate(514 158) scale(0.85)" d="M0-14Q1-1 13 0Q1 1 0 14Q-1 1-13 0Q-1-1 0-14Z" fill="#ff591f" stroke="#202127" stroke-width="2.5" stroke-linejoin="round"/>
+    <rect x="644" y="37" width="273" height="170" rx="16" fill="#202127"/>
+    <rect x="639" y="32" width="273" height="170" rx="16" fill="white"/>
+    <path d="M662 73l7 7 13-16" stroke="#ff591f" stroke-width="5"/>
+    <path d="M662 118l7 7 13-16" stroke="#ff591f" stroke-width="5"/>
+    <path d="M662 163l7 7 13-16" stroke="#ff591f" stroke-width="5"/>
+  </g>
+  <g class="arrow"><path d="M267 118H327" stroke-dasharray="6 7"/><path d="M320 111l10 7-10 7"/></g>
+  <g class="arrow"><path d="M548 118H606" stroke-dasharray="6 7"/><path d="M599 111l10 7-10 7"/></g>
+  <text x="699" y="79" text-anchor="start" font-size="18" font-weight="550" fill="#202127">Goal and constraints</text>
+  <text x="699" y="124" text-anchor="start" font-size="18" font-weight="550" fill="#202127">Files and decisions</text>
+  <text x="699" y="169" text-anchor="start" font-size="18" font-weight="550" fill="#202127">Results and next step</text>
+  <text x="147" y="248" text-anchor="middle" font-size="23" font-weight="700" fill="#202127">Long chat</text>
+  <text x="439" y="248" text-anchor="middle" font-size="23" font-weight="700" fill="#202127">Trim repeated logs</text>
+  <text x="775" y="248" text-anchor="middle" font-size="23" font-weight="700" fill="#202127">Start the next chat</text>
+</svg>
