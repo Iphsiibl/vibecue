@@ -145,6 +145,12 @@ function route() {
   reset()
 }
 
+for (const link of all('[data-page], .brand')) {
+  link.addEventListener('click', () => {
+    if (link.hash === location.hash) reset()
+  })
+}
+
 for (const dialog of all('dialog')) {
   dialog.addEventListener('click', event => {
     if (event.target !== dialog) return

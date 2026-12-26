@@ -173,7 +173,7 @@ kbd {
   .tabs span { min-width: 19px; padding: 0 5px; font-size:11px; line-height:19px }
   .layouts { padding: 2px }
   .layouts button { width: 27px; height: 26px }
-  .filter { gap: 8px; margin: 17px 0; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right:-20px; padding-right: 20px }
+  .filter { gap: 8px; margin: 17px 0 }
   .filter button { white-space: nowrap; padding: 5px 13px }
   .results { gap: 14px }
   .list .card { grid-template-columns: auto 1fr auto; padding: 16px; gap: 12px }
@@ -192,6 +192,11 @@ kbd {
   .tabs button svg { display: none }
   .tabs { gap: 13px }
   nav a { font-size: 13px; gap: 4px }
+  .filter button { padding-inline: 10px }
+}
+@media (max-width: 350px) {
+  .filter { gap: 6px }
+  .filter button { font-size: 12px; padding-inline: 8px }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::after { transition: none !important; scroll-behavior: auto !important }
