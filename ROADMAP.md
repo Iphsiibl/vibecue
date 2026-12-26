@@ -145,7 +145,7 @@
 
 ## 导航与下一次开发
 
-[首页](https://iphsiibl.github.io/vibecue/)通过一行入口容纳 12 种场景和「继续任务」。提示词库保留工作流与独立模板，[工具箱](https://iphsiibl.github.io/vibecue/#tools)按问题分组，[项目空间](https://iphsiibl.github.io/vibecue/#projects)支持保存快照、恢复记忆和载入历史轮次，[我的收藏](https://iphsiibl.github.io/vibecue/#saved)保留常用模板。项目记忆草稿只在当前标签页保留，需长期使用时请主动保存快照或导出文件。
+[首页](https://iphsiibl.github.io/vibecue/)提供[新手起步](https://iphsiibl.github.io/vibecue/#start)、13 种问题入口和「继续任务」。可以直接搜索「网页不好看」或[新手视角](https://iphsiibl.github.io/vibecue/#single-first-visit)。提示词库保留工作流与独立模板，[工具箱](https://iphsiibl.github.io/vibecue/#tools)按问题分组，[项目空间](https://iphsiibl.github.io/vibecue/#projects)支持保存快照、恢复记忆和载入历史轮次，[我的收藏](https://iphsiibl.github.io/vibecue/#saved)保留常用模板。项目记忆草稿只在当前标签页保留，需长期使用时请主动保存快照或导出文件。
 
 ### 可直接交给下一次会话的提示词
 

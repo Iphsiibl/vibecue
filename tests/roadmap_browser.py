@@ -43,7 +43,12 @@ def check_roadmap(browser, base, width, height, english):
         return event.value.path().read_bytes()
 
     jump = loc('#jump-situation')
-    expect(jump.locator('option')).to_have_count(13)
+    expect(jump.locator('option')).to_have_count(14)
+    jump.select_option('single-first-visit')
+    expect(page).to_have_url(url + '#single-first-visit')
+    expect(loc('#panel-title')).to_have_text('First-time user walkthrough' if english else '新手视角全站体验与改进')
+    click('[data-action=close]')
+    expect(page).to_have_url(url + '#library')
     jump.select_option('restore')
     check_page('checkpoint')
     expect(loc('[data-option=revert]')).to_have_attribute('aria-pressed','true')

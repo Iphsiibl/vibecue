@@ -2,7 +2,7 @@ import { t } from './i18n.js'
 
 // Ordinary questions rarely include the exact name of a tool. Keep this index local.
 const entries = [
-  ['single-first-visit','新手视角全站体验与改进','First-time user walkthrough','新手视角|全站体验|体验一遍|新手体验|全站走查|网站易用性|用户体验|usability|first visit|walkthrough|first-time user|site review'],
+  ['single-first-visit','新手视角全站体验与改进','First-time user walkthrough','新手视角|全站体验|体验一遍|新手体验|全站走查|易用性|可用性测试|用户体验|第一次用网站|试用网站|体验网站|usability|first visit|walkthrough|first-time user|site review|review my site|try my site'],
   ['start','新手起步','Quick start','新手|小白|入门|不会编程|不懂代码|从哪开始|不知道怎么开始|新手教程|beginner|newbie|how to start|getting started|never coded'],
   ['interview','需求访谈助手','Product interview','想法|不知道做什么|小程序|做个应用|产品需求|需求分析|访谈|idea|requirements|interview|build an app'],
   ['mvp','做出第一版','Build a first version','从零开始|做个小程序|做一个应用|从头做|做个软件|第一个项目|first app|build an app|from scratch'],

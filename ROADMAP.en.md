@@ -145,7 +145,7 @@ Choose an open user problem from the table and follow its ID. Check the reposito
 
 ## Navigation and the next development session
 
-The [homepage](https://iphsiibl.github.io/vibecue/?lang=en) offers 12 shortcuts and a resume action. Workflows and standalone prompts share the library. The [toolkit](https://iphsiibl.github.io/vibecue/?lang=en#tools) groups tasks by use case. [Projects](https://iphsiibl.github.io/vibecue/?lang=en#projects) keeps snapshots and imports past rounds. [Saved](https://iphsiibl.github.io/vibecue/?lang=en#saved) keeps favorite templates. A draft stays in the current tab until you save it as a project snapshot or export it.
+The [homepage](https://iphsiibl.github.io/vibecue/?lang=en) offers [Quick start](https://iphsiibl.github.io/vibecue/?lang=en#start), 13 shortcuts by issue, and a resume action. Try searching for “make it pretty” or [first-time user](https://iphsiibl.github.io/vibecue/?lang=en#single-first-visit). Workflows and standalone prompts share the library. The [toolkit](https://iphsiibl.github.io/vibecue/?lang=en#tools) groups tasks by use case. [Projects](https://iphsiibl.github.io/vibecue/?lang=en#projects) keeps snapshots and imports past rounds. [Saved](https://iphsiibl.github.io/vibecue/?lang=en#saved) keeps favorite templates. A project memory draft stays in the current tab until you save a snapshot or export it.
 
 ### Prompt for the next session
 

@@ -6,6 +6,7 @@ import { findItem } from './library.js'
 const situations = [
   ['interview', t('有个新想法，不知道从哪开始', 'I have an idea but need a plan')],
   ['polish', t('网页看起来像套了模板', 'My page looks generic')],
+  ['single-first-visit', t('想让 AI 像新手一样试用并改进网站', 'I want AI to try my site as a newcomer and fix issues')],
   ['rescue', t('同一个 Bug 总是修不好', 'My agent keeps missing the same bug')],
   ['restore', t('AI 改坏了功能，想恢复', 'I need to recover a broken feature')],
   ['tokens', t('Token 消耗太快', 'I am using too many tokens')],
@@ -24,7 +25,7 @@ export function setupJump() {
     <a id="open-start" href="#start">${icon('rocket',16)}${t('新手起步','Quick start')}</a>
     <label>${icon('bulb', 16)}${label}${icon('down', 14)}
       <select id="jump-situation" aria-label="${label}">
-        <option value="" disabled selected>${t('选择场景，打开对应工具', 'Choose a situation to open a tool')}</option>
+        <option value="" disabled selected>${t('选择遇到的问题', 'Choose a situation')}</option>
         ${situations.map(([id, text]) => `<option value="${id}">${text}</option>`).join('')}
       </select>
     </label>
