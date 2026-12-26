@@ -1,3 +1,4 @@
+import { t } from './i18n.js'
 import { findItem, newRound } from './library.js'
 
 const key = 'vibecue.local.v1'
@@ -56,7 +57,7 @@ export function createStore(storage, warn) {
         snapshot = raw
       }
     } catch {
-      warn('无法读取本地记录，请先复制或导出内容')
+      warn(t('无法读取本地记录，请先复制或导出内容', 'Unable to read local data. Copy or export your work.'))
     }
   }
   reload()
@@ -71,12 +72,12 @@ export function createStore(storage, warn) {
       } else if (raw !== snapshot) {
         const remote = read(raw)
         if (raw === null || remote.generation !== data.generation) {
-          warn('其他页面已清除记录。本页未保存，请先导出或复制，再刷新')
+          warn(t('其他页面已清除记录。本页未保存，请先导出或复制，再刷新', 'Data was cleared in another tab. Copy or export unsaved work before reloading.'))
           return false
         }
         next = merge(read(snapshot), data, remote, active)
         if (!next) {
-          warn('其他页面已修改同一草稿。本页未保存，请先导出或复制，再刷新')
+          warn(t('其他页面已修改同一草稿。本页未保存，请先导出或复制，再刷新', 'Another tab edited this draft. Export your unsaved changes before reloading.'))
           return false
         }
       }
@@ -87,7 +88,7 @@ export function createStore(storage, warn) {
       snapshot = text
       return true
     } catch {
-      warn('无法写入本地存储，请先复制或导出内容')
+      warn(t('无法写入本地存储，请先复制或导出内容', 'Unable to save locally. Copy or export your work.'))
       return false
     }
   }

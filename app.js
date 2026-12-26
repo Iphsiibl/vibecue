@@ -1,14 +1,16 @@
+import { t, english, setupLanguage, categoryLabel } from './i18n.js'
 import { icon } from './icons.js'
 import { findItem, categories, selectItems } from './library.js'
 import { $, badge, bookmark, copy, data, notify, remember, save } from './common.js'
 import { openWorkspace, openGuide } from './workspace.js'
 
+setupLanguage()
 const all = selector => document.querySelectorAll(selector)
 const state = { page: 'library', kind: 'flows', category: '全部', query: '', sort: 'default' }
 const pages = {
-  library: [$('h1').innerHTML, $('#intro-text').textContent, '推荐排序'],
-  saved: ['我的收藏', '把常用的工作流和提示词放在这里，随时回来继续。', '最近收藏'],
-  recent: ['最近使用', '查看最近用过的提示词，或从上次停下的步骤继续。', '最近使用'],
+  library: [$('h1').innerHTML, $('#intro-text').textContent, t('推荐排序', 'Recommended')],
+  saved: [t('我的收藏', 'Saved'), t('把常用的工作流和提示词放在这里，随时回来继续。', 'Keep your favorite workflows and prompts close at hand.'), t('最近收藏', 'Recently saved')],
+  recent: [t('最近使用', 'Recent'), t('查看最近用过的提示词，或从上次停下的步骤继续。', 'Revisit a prompt or pick up where you left off.'), t('最近使用', 'Recent')],
 }
 const panel = $('#panel')
 const results = $('#results')
@@ -20,10 +22,10 @@ function card(item) {
   const round = project?.rounds[project.active]
   const count = round?.done.length
   const total = round ? findItem(round.template).steps?.length : item.steps?.length
-  const action = count ? (count === total ? '查看记录' : '继续工作流') : '查看工作流'
+  const action = count ? (count === total ? t('查看记录', 'View record') : t('继续工作流', 'Resume')) : t('查看工作流', 'View workflow')
   const metadata = item.steps
-    ? icon('flow', 16) + (count ? `已完成 ${count}/${total} 步` : `${total} 个步骤`)
-    : item.category
+    ? icon('flow', 16) + (count ? t(`已完成 ${count}/${total} 步`, `${count}/${total} done`) : t(`${total} 个步骤`, `${total} steps`))
+    : categoryLabel(item.category)
   return `<article class="card">
     ${badge(item)}
     ${bookmark(item)}
@@ -34,7 +36,7 @@ function card(item) {
     <div class="card-foot">
       <span>${metadata}</span>
       ${item.steps ? `<span class="enter">${action} ${icon('arrow',17)}</span>` :
-        `<button data-copy="${item.id}" title="仅复制原始提示词，编辑后请在详情内复制">${icon('copy', 16)}复制原文</button>`}
+        `<button data-copy="${item.id}" title="${t('仅复制原始提示词，编辑后请在详情内复制', 'Copy the original template. Open the card to copy your edits.')}">${icon('copy', 16)}${t('复制原文','Copy original')}</button>`}
     </div>
   </article>`
 }
@@ -56,15 +58,15 @@ function render(chooseKind = false) {
   $('#order').textContent = $('#sort').selectedOptions[0].textContent
   results.className = 'results ' + data.view
   const items = grouped[state.kind]
-  $('#count').textContent = '找到 ' + items.length + ' 条结果'
+  $('#count').textContent = english ? items.length + ' results' : '找到 ' + items.length + ' 条结果'
   results.innerHTML = items.map(card).join('')
   if (!items.length) {
     const filtered = state.category !== '全部' || state.query
-    const message = selected.length ? '另一类里有匹配结果' : filtered ? '没有匹配的内容' :
-      state.page === 'saved' ? '点击卡片右上角的书签，即可加入收藏' : '使用过的提示词会显示在这里'
-    const target = selected.length ? (state.kind === 'flows' ? '独立提示词' : '工作流') : ''
+    const message = selected.length ? t('另一类里有匹配结果', 'Matches found in the other tab') : filtered ? t('没有匹配的内容', 'No matches found') :
+      state.page === 'saved' ? t('点击卡片右上角的书签，即可加入收藏', 'Use the bookmark on a card to save it here.') : t('使用过的提示词会显示在这里', 'Your recently used prompts will appear here.')
+    const target = selected.length ? (state.kind === 'flows' ? t('独立提示词', 'prompts') : t('工作流', 'workflows')) : ''
     results.innerHTML = `<div class="empty">${icon(selected.length || filtered ? 'search' : state.page === 'saved' ? 'bookmark' : 'history',30)}
-      <h2>${message}</h2><button class="outline">${target ? '查看' + target : filtered ? '清空筛选' : '浏览提示词库'}</button></div>`
+      <h2>${message}</h2><button class="outline">${target ? t('查看', 'Show ') + target : filtered ? t('清空筛选', 'Clear filters') : t('浏览提示词库', 'Explore the library')}</button></div>`
     results.querySelector('button').onclick = () => {
       if (target) render(true)
       else if (filtered) reset()
@@ -80,7 +82,7 @@ function reset() {
   render(true)
 }
 
-$('#filters').innerHTML = categories.map(c => `<button data-category="${c}">${c}</button>`).join('')
+$('#filters').innerHTML = categories.map(c => `<button data-category="${c}">${categoryLabel(c)}</button>`).join('')
 search.oninput = () => { state.query = search.value; render(true) }
 $('#clear').onclick = () => { search.value = ''; search.oninput(); search.focus() }
 $('#sort').onchange = e => { state.sort = e.target.value; render() }
@@ -102,14 +104,14 @@ document.addEventListener('click', event => {
   if (id) {
     const active = data.saved.includes(id)
     data.saved = active ? data.saved.filter(x => x !== id) : [id, ...data.saved]
-    if (save() !== false) notify(active ? '已取消收藏' : '已加入我的收藏')
+    if (save() !== false) notify(active ? t('已取消收藏', 'Removed from saved items') : t('已加入我的收藏', 'Saved to your library'))
     if (panel.open) button.outerHTML = bookmark(findItem(id))
     render()
     const container = panel.open ? panel : results
     container.querySelector(`[data-bookmark="${id}"]`)?.focus({preventScroll: true})
   }
   if (copyId) {
-    copy(findItem(copyId).prompt, '已复制原始提示词', () => {
+    copy(findItem(copyId).prompt, t('已复制原始提示词', 'Original prompt copied'), () => {
       const ok = remember(copyId)
       if (state.page === 'recent' || state.sort === 'recent') render()
       return ok
