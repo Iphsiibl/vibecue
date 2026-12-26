@@ -1,5 +1,6 @@
 // Small inline symbols keep the site self-contained on any Pages subpath.
 const paths = {
+  globe: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2C6.5 7 6.5 17 12 22c5.5-5 5.5-15 0-20Z',
   book: 'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',
   library: 'M4 4v16M8 4v16m4-15 4-1 4 15-4 1z',
   bookmark: 'M7 3h10q2 0 2 2v16l-7-4.5L5 21V5q0-2 2-2Z',
