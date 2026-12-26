@@ -78,10 +78,10 @@ export function designBrief(input) {
   const goal = {
     improve: t('请直接优化现有前端。先运行并记录现状，结合我提供的截图或页面路径找出最影响主任务的三处问题，再在项目中实现改版。', 'Redesign the existing page in the project. Run it and record the baseline. Use the page or supplied screenshots to identify the three biggest obstacles to the main task, then implement the changes.'),
     create: t('请设计并实现一个可运行的网页。先比较两种构图，选择最能突出核心内容的一种，用真实文案和可用素材完成首屏与后续内容，接通主要操作。', 'Design and implement a working page. Compare two compositions and pick the one that best highlights the main content. Build the first screen and the rest of the page with real copy and available assets. Wire up the primary action.'),
-    review: t('只评审现有前端，不修改任何文件。根据可访问的实页或截图，先说第一眼看到了什么，再对照用户目标判断视觉和交互的偏差。', 'Review the current UI without changing files. Use the available page or screenshots. State what draws attention first, then compare that visual order and interaction path with the user goal.'),
+    review: t('只评审现有前端，不修改任何文件。以下要求仅作为评审依据。没有可查看的页面或截图时先向我索要。先说第一眼看到了什么，再对照用户目标判断视觉和交互的偏差。', 'Review the current UI without changing files. Use the following as review criteria only. If the page is unavailable, ask for screenshots first. State what draws attention first, then compare that visual order and interaction path with the user goal.'),
     refine: t('在上一版基础上做一轮局部精修。先对照反馈和当前页面，区分要保留的效果与仍有问题的区域。只实现最有价值的局部改动，保留已经认可的部分。', 'Refine the previous version. Compare the feedback to the current page, identify what works and what still needs attention, then implement a focused change. Preserve the approved parts.'),
   }[mode]
-  const context = task.trim() || (create
+  const context = task.trim() || (review ? '' : create
     ? t('优先从已有资料确认产品、受众与主要行动。如果无法判断，先向我确认这三点。', 'Infer the product, audience, and primary action from project materials. If unclear, ask me for those details first.')
     : t('优先查看当前页面和相关组件。如果无法访问页面，请先索要截图或入口，不猜测现状。', 'Inspect the current page and relevant components. If unavailable, request a screenshot or entry point before drawing conclusions.'))
   const styleRule = directions[style]
@@ -93,10 +93,10 @@ export function designBrief(input) {
     (page === 'general' ? '' : pages[page][0] + ' — ') + pages[page][1],
     styleRule,
     ...focus.map(id => '• ' + focusAreas[id][1]),
-    constraints.trim() && t('必须保留：', 'Preserve: ') + constraints.trim(),
+    constraints.trim() && t('必须保留（优先于风格建议）：', 'Preserve (takes priority over style suggestions): ') + constraints.trim(),
   ].filter(Boolean).join('\n')
   const verify = review
     ? t('按影响排序，最多给三项建议。每项包含位置、可见证据、具体改法和验收动作。区分审美偏好与使用障碍。标出仅凭截图无法确认的行为，最后写一条可直接交给开发者的修改指令。', 'Prioritize up to three findings. Include location, visible evidence, a specific change, and a way to check each one. Separate taste from usability problems. Flag behavior a screenshot cannot confirm. End with one implementation request.')
     : t('复用项目已有组件和样式，保留原有数据与功能，不编造用户评价或业务数据。在 1440px 和 390px 宽度检查真实内容、键盘焦点和主要操作。用同一组内容给出截图或可复查的结果，说明改动理由和未测项。', 'Reuse project components and styles. Preserve existing data and behavior. Do not invent testimonials or metrics. At 1440px and 390px, check real content, keyboard focus, and the primary action. Provide screenshots or reproducible results with the same content, the rationale, and anything untested.')
-  return { text:[goal,context,notes,verify].join('\n\n'), context, notes }
+  return { text:[goal,context,notes,verify].filter(Boolean).join('\n\n'), context, notes }
 }
