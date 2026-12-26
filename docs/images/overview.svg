@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 367" width="960" height="367" role="img">
+  <title>从需求到验证，再按反馈迭代</title>
+  <defs>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="#e8e6e2"/></pattern>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif }
+      .line { fill: none; stroke: #202127; stroke-linecap: round; stroke-linejoin: round; stroke-width: 3.2 }
+      .arrow { fill: none; stroke: #202127; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.8 }
+    </style>
+  </defs>
+  <rect x="1" y="1" width="958" height="365" rx="24" fill="#fffdfb" stroke="#eee9e4" stroke-width="2"/>
+  <rect x="2" y="2" width="956" height="363" rx="24" fill="url(#dots)"/>
+  <g class="line" transform="translate(130 123)">
+    <ellipse cy="60" rx="67" ry="9" fill="#ffebe1" stroke="none"/>
+    <g transform="rotate(-8 0 0)">
+      <rect x="-45" y="-47" width="84" height="106" rx="9" fill="#202127"/>
+      <rect x="-49" y="-52" width="84" height="106" rx="9" fill="white"/>
+      <path d="M-32-30H12M-32-12H5M-32 6H-7" />
+      <path d="m-29 30 7 6 12-15" stroke="#ff591f" stroke-width="6"/>
+    </g>
+    <g transform="translate(26 5) rotate(32)">
+      <path d="M-10-40q0-5 5-5H5q5 0 5 5v76L0 53-10 36Z" fill="white"/>
+      <path d="M-10-31H10v66H-10Z" fill="#ff591f"/>
+      <path d="M-4 46H4L0 53Z" fill="#202127"/>
+    </g>
+    <path transform="translate(55 -48) scale(0.7)" d="M0-14Q1-1 13 0Q1 1 0 14Q-1 1-13 0Q-1-1 0-14Z" fill="#ff591f" stroke="#202127" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+  <text x="130" y="232" text-anchor="middle" font-size="25" font-weight="700" fill="#202127">明确任务</text>
+  <text x="130" y="264" text-anchor="middle" font-size="20" font-weight="450" fill="#565c68">给出验收例子</text>
+  <g class="arrow"><path d="M211 125H282" stroke-dasharray="6 7"/><path d="M275 118l10 7-10 7"/></g>
+  <g class="line" transform="translate(363 123)">
+    <ellipse cy="60" rx="67" ry="9" fill="#ffebe1" stroke="none"/>
+    <path d="M-33-20v-26q0-6 6-6h6q6 0 6 6v26M-33-39h18" fill="#ff591f"/>
+    <path d="M-24-61q-12-3-4-13-1-12 15-10 9-13 19-3 17 0 13 12 3 8-11 10-9 9-22 1" fill="white"/>
+    <path d="M-55-12q0-9 9-9L5-38Q14-41 20-37L55-23Q63-20 63-12V29Q63 38 54 40L4 56Q-4 59-11 56L-50 40Q-55 37-55 32Z" fill="white"/>
+    <path d="M-54-17-10 1Q-3 4 4 1L59-17M3 3V56" />
+    <path d="M-44-4-8 10v33L-44 29Z" fill="#ff591f"/>
+    <path d="m-35 8 7 8-7 3m10 5 8 3" stroke="white" stroke-width="4"/>
+    <path d="M16 14 51 3v14L16 28Z" fill="#202127"/>
+    <path d="M20 19 47 10l23 14-27 10Z" fill="white"/>
+    <path d="M-7-22 14-15M-16-18 5-11M-25-14-4-7"/>
+    <path transform="translate(48 -49) scale(0.85)" d="M0-14Q1-1 13 0Q1 1 0 14Q-1 1-13 0Q-1-1 0-14Z" fill="#ff591f" stroke="#202127" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+  <text x="363" y="232" text-anchor="middle" font-size="25" font-weight="700" fill="#202127">选择提示词</text>
+  <text x="363" y="264" text-anchor="middle" font-size="20" font-weight="450" fill="#565c68">单条或工作流</text>
+  <g class="arrow"><path d="M444 125H515" stroke-dasharray="6 7"/><path d="M508 118l10 7-10 7"/></g>
+  <g class="line" transform="translate(596 123)">
+    <ellipse cy="60" rx="67" ry="9" fill="#ffebe1" stroke="none"/>
+    <rect x="-59" y="-45" width="118" height="83" rx="8" fill="#202127"/>
+    <rect x="-52" y="-38" width="104" height="68" rx="4" fill="white"/>
+    <path d="M-67 38H67Q66 51 52 51H-52Q-66 51-67 38" fill="white"/>
+    <path d="M-12 39H12" stroke-width="6"/>
+    <path d="m-19-17-14 13 14 13m35-26 14 13L16 9M6-22-8 14" stroke-width="5" stroke="#ff591f"/>
+    <path d="m33 11 33 15-14 4 10 13-9 6-10-15-7 10Z" fill="#ff591f"/>
+    <path transform="translate(-60 -53) scale(0.8)" d="M0-14Q1-1 13 0Q1 1 0 14Q-1 1-13 0Q-1-1 0-14Z" fill="#ff591f" stroke="#202127" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+  <text x="596" y="232" text-anchor="middle" font-size="25" font-weight="700" fill="#202127">交给 AI 开发</text>
+  <text x="596" y="264" text-anchor="middle" font-size="20" font-weight="450" fill="#565c68">每次推进一步</text>
+  <g class="arrow"><path d="M677 125H748" stroke-dasharray="6 7"/><path d="M741 118l10 7-10 7"/></g>
+  <g class="line" transform="translate(829 123)">
+    <ellipse cy="60" rx="67" ry="9" fill="#ffebe1" stroke="none"/>
+    <g transform="rotate(7)">
+      <rect x="-40" y="-47" width="88" height="107" rx="9" fill="#202127"/>
+      <rect x="-44" y="-51" width="88" height="107" rx="9" fill="white"/>
+      <rect x="-20" y="-59" width="40" height="18" rx="5" fill="#ff591f"/>
+      <path d="m-30-22 5 5 8-11m-13 27 5 5 8-11M-6-22H25M-6-2H18M-29 19H-7" />
+    </g>
+    <circle cx="35" cy="30" r="29" fill="#ff591f"/>
+    <path d="m22 29 9 9 16-18" stroke="white" stroke-width="6"/>
+    <path transform="translate(66 -32) scale(0.9)" d="M0-14Q1-1 13 0Q1 1 0 14Q-1 1-13 0Q-1-1 0-14Z" fill="#ff591f" stroke="#202127" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+  <text x="829" y="232" text-anchor="middle" font-size="25" font-weight="700" fill="#202127">验证结果</text>
+  <text x="829" y="264" text-anchor="middle" font-size="20" font-weight="450" fill="#565c68">检查新旧行为</text>
+
+  <path d="M829 288v12q0 23-23 23H154q-24 0-24-23v-11m-8 10 8-11 8 11" stroke="#ff591f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <rect x="319" y="301" width="322" height="44" rx="22" fill="#202127"/>
+  <text x="480" y="330" text-anchor="middle" font-size="19" font-weight="600" fill="white">保留进度，追加下一轮需求</text>
+</svg>
