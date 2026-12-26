@@ -5,8 +5,10 @@ import { $, badge, bookmark, copy, data, notify, remember, save } from './common
 import { openWorkspace, openGuide } from './workspace.js'
 import { showDesigner } from './design.js'
 import { isToolPage, showTools } from './toolkit.js'
+import { setupJump, refreshJump } from './jump.js'
 
 setupLanguage()
+setupJump()
 const all = selector => document.querySelectorAll(selector)
 const state = { page: 'library', kind: 'flows', category: '全部', query: '', sort: 'default' }
 const pages = {
@@ -46,6 +48,8 @@ function card(item) {
 
 function render(chooseKind = false) {
   if (isToolPage(state.page)) return
+  $('#jump').hidden = state.page !== 'library'
+  refreshJump()
   const design = state.page === 'design'
   const selected = selectItems(design ? {...state, page:'library'} : state, data)
   $('.design-entry').hidden = design || state.category !== '界面设计'

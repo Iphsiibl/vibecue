@@ -1,0 +1,27 @@
+#jump {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2.3vw, 30px);
+  margin-top: 10px;
+  color: #5e626c;
+  font-size: 14px;
+  white-space: nowrap;
+}
+#jump > * { display: inline-flex; align-items: center; gap: 6px; min-height: 36px }
+#jump label { position: relative; color: var(--ink); font-weight: 550 }
+#jump label svg:first-child { color: var(--accent) }
+#jump select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0 }
+#jump label:focus-within { outline: 3px solid #ffac89; outline-offset: 2px; border-radius: 5px }
+#jump > :hover { color: var(--strong) }
+@media (max-width: 740px) {
+  #jump { margin-top: 6px; font-size: 13px }
+  #jump > * { min-height: 42px }
+  #jump select { font-size: 16px }
+}
+@media (max-width: 420px) {
+  #jump { gap: 14px }
+  #jump a svg, #jump button svg { display: none }
+}
+@media (max-width: 360px) {
+  #jump label svg:first-child { display: none }
+}
