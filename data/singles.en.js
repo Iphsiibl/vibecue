@@ -35,7 +35,7 @@ Identify the smallest set of modules involved and what we can reuse. Ask only ab
     tags: ['UI', 'Visual hierarchy', 'Spacing'],
     example: 'Make the amount due and the Pay button easy to spot on the order details page. Keep our brand colors.',
     tip: 'Attach a screenshot or page path. Say what users should notice first and where they should click next.',
-    prompt: `Polish this page around its primary action. Inspect the rendered page or screenshot and identify the three biggest distractions in the reading order. Explain how each one draws attention away. If you cannot see the page, first list what needs visual inspection.
+    prompt: `Polish this page around its primary action. Inspect the rendered view or screenshot and explain up to three distractions in the reading order. If you cannot see the page, tell me which screen and state to capture and wait for visual evidence before editing.
 
 Edit the affected component styles using the existing fonts, palette, and spacing variables. Prioritize baseline alignment, spacing between groups, text contrast, and the distinction between primary and secondary actions. Preserve business logic and the meaning of the copy.
 
@@ -47,13 +47,13 @@ Compare before and after using identical data and viewport sizes. Check long tex
     desc: 'Trace the first useful error, reproduce it, and verify a small fix with a repeatable check.',
     category: '调试修复',
     tags: ['Bug', 'Error logs', 'Reproduction'],
-    example: 'After I save a new nickname, the field sometimes goes blank until I refresh. I attached a redacted stack trace and response.',
-    tip: 'Share the shortest reproduction steps, expected and actual results, and logs around the first error. Remove tokens and personal details.',
-    prompt: `Start with the first exception that explains the symptom. Give the shortest reproduction steps and expected result. Follow only relevant calls in the stack trace. Suggest at most two causes supported by evidence and one cheap check that could rule out each.
+    example: 'I save a new nickname and see a success message, but the name sometimes goes blank until I refresh.',
+    tip: 'Start with what you clicked and saw. If you have an error screenshot, hide names, account details, and secrets.',
+    prompt: `Replay my actions and compare expected and observed results. If there is no error message, trace the first visible mismatch to the relevant code. Where logs are available, inspect only the first relevant error and its direct callers. Test up to two plausible causes with one inexpensive check each.
 
-Reproduce the failure before making the smallest change that addresses a confirmed cause. Avoid masking it by swallowing errors, increasing retries, or disabling validation. If you cannot reproduce it, stop at the next check most likely to distinguish the causes. Specify the smallest redacted excerpt you still need.
+Make the smallest fix for a confirmed cause. Avoid masking it by swallowing errors, increasing retries, or disabling validation. If you cannot reproduce it, hold off on edits. Tell me which screen to open, what to do, and which observation would help most.
 
-Rerun the original input and one related case that normally works. Summarize the trigger, fault location, fix, and observed results. Separate completed checks from pending ones.`,
+Rerun the original input and check one related feature that worked before. Summarize the cause, observations, and untested cases. End with a check I can repeat, including what to click and what would confirm the fix.`,
   },
   {
     id: 'single-tests',
@@ -61,13 +61,13 @@ Rerun the original input and one related case that normally works. Summarize the
     desc: 'Cover risky boundaries, failure paths, and past bugs without duplicating existing tests.',
     category: '代码质量',
     tags: ['Test generation', 'Boundary values', 'Regression'],
-    example: 'Add coupon calculation tests for the minimum spend threshold, rounding, and refunds.',
-    tip: 'Name a function or user action and supply its business rules. Name each test after the condition, action, and observable outcome.',
-    prompt: `Read the public contract for this behavior and the closest related tests. Identify which rules already have coverage. Use the fewest input combinations that cover the riskiest branches. Consider exact thresholds, adjacent values, retries after failure, and known defects where relevant.
+    example: 'Orders of $100 or more get $10 off. An order of $99.99 gets no discount. Test both sides of that threshold.',
+    tip: 'Give one example of what should happen under a specific condition. A button label is enough to locate the feature.',
+    prompt: `Trace the user action to relevant code, documented rules, and existing tests. If a key rule is unclear, give me one concrete input and two plausible outcomes to choose from. Cover high-risk cases with a few examples, including thresholds, adjacent values, retries, and past bugs where relevant.
 
 Add cases in the existing test framework. Name each one after the condition and expected result. Assert observable behavior and control time, randomness, and network access. Derive expected values independently from the business rules. Never use the code under test to calculate its own expected result.
 
-Change only tests and run the relevant cases. If the implementation conflicts with a rule, preserve a reproducible example and report the discrepancy. Keep the expected result intact.`,
+Edit only tests and run the relevant cases. Report conflicts with the rules without changing expectations. If no test setup exists, give manual inputs and expected results without adding new tools. Show one example of the mistake these checks catch.`,
   },
   {
     id: 'single-handoff',
@@ -75,13 +75,13 @@ Change only tests and run the relevant cases. If the implementation conflicts wi
     desc: 'Condense a long chat into a brief for your next session with key decisions and one next step.',
     category: '部署交付',
     tags: ['Context', 'Token savings', 'Handoff'],
-    example: 'I’ll continue working on search suggestions in a new chat. Keep the debounce trade-offs, uncommitted changes, and failing tests.',
+    example: 'I want to continue search suggestions in a fresh chat. Keep why we wait for a pause in typing, changes outside the last commit, and failing examples.',
     tip: 'Use this in the old chat. Save the result as “Project name · Next step” or paste it directly into the new chat.',
     prompt: `Write a handoff I can paste into a fresh session to continue this task. Review the current changes and latest verification results without editing anything. If you cannot inspect the repository, say that the chat is your only source.
 
 Cover the goal and completion criteria, confirmed constraints and reasons for decisions, key files and symbols, uncommitted changes, checks run and results, then unresolved questions. End with the smallest useful next action and how to tell it worked. Distinguish user requirements, your assumptions, and superseded plans.
 
-Return only the handoff. Aim for fewer than 200 words. Skip the trial-and-error history and full code blocks. Link to logs by path. Omit secrets, personal information, and unrelated changes.`,
+Return only the handoff in under 200 words if possible. Preserve one failed approach and its evidence when relevant so the next session can avoid repeating it. Omit long histories, code blocks, unrelated edits, secrets, and personal details. Reference logs by path.`,
   },
   {
     id: 'single-stack',
@@ -90,12 +90,12 @@ Return only the handoff. Aim for fewer than 200 words. Skip the trial-and-error 
     category: '新建项目',
     tags: ['Tech stack', 'Architecture', 'Maintenance'],
     example: 'I’m building an internal event signup page on my own for about 200 signups a month. I need simple hosting and maintenance.',
-    tip: 'List familiar tools, budget, hosting options, and hard-to-reverse decisions. Leave unknowns open.',
-    prompt: `Recommend a stack within the project constraints. Start with the nonnegotiables. Compare at most two viable approaches, including one that reuses the current environment where possible. Assess each for initial deployment effort, data storage, routine maintenance, and the cost of switching. Flag unknown pricing or capacity.
+    tip: 'Say how many people will use it, whether they switch devices, and what you can spend monthly. No technical preferences required.',
+    prompt: `Recommend a technical approach. Infer constraints from the project and use case. Ask only questions that change the decision, such as whether users need their records on another phone. Compare up to two options, reusing existing tools where practical. Assess launch effort, data storage, upkeep, and switching costs. Flag unknown prices or limits.
 
-Pick one approach. Explain the immediate problem each new component solves. List components we can defer and the observable signal that would justify adding each one.
+Recommend one option in everyday language. Explain what I would need to maintain and what limits I would encounter. State the immediate problem each new component solves and when to revisit deferred components.
 
-Finish with an inexpensive experiment to test the shakiest assumption. Define a passing result and what to do if it fails. Leave dependencies untouched for now.`,
+Design a small experiment for the biggest uncertainty. Give an outcome I can observe and a fallback if it fails. This round is advice only. Do not edit files, install packages, or sign up for services.`,
   },
   {
     id: 'single-trace',
@@ -118,12 +118,12 @@ Recommend the best place to make the requested change. Identify code we can reus
     category: '界面设计',
     tags: ['Screenshot to code', 'Layout', 'Component reuse'],
     example: 'Build the podcast details page from the attached desktop mockup. Reuse our player and Subscribe button.',
-    tip: 'Include a reference you can use, the original viewport width, and the target route. Note what must match and where there is room to adapt.',
-    prompt: `Confirm you can see the reference image. If it is missing, ask for the image or enough layout detail to build from. Work from the overall content width and grid down to whitespace, type hierarchy, and reusable components. Mark any estimated measurements.
+    tip: 'Attach a reference you can use. Name the screen and the detail that matters most. Dimensions are optional.',
+    prompt: `Confirm the reference is visible and locate the page by name. If the image is missing, ask for it or a layout description. Estimate unknown proportions from the screenshot and label estimates. Identify content width, grid, spacing, type hierarchy, and reusable components.
 
 Build the page using the existing project structure and style variables. Keep text selectable, use semantic controls, and render repeated items from data. Flag missing assets. Never use the whole screenshot as a substitute for the page.
 
-Compare each region at the original viewport size. Fix the two most visible differences first, then check narrow screens. Explain any remaining discrepancies. If you cannot capture screenshots, list the areas that need manual comparison.`,
+Compare each region at a window size close to the reference. Fix up to two key differences, then check a narrow screen. Tell me how to open the page, which control to try, and what to expect. Share comparison screenshots or identify areas still needing manual review and why.`,
   },
   {
     id: 'single-performance',
@@ -132,12 +132,12 @@ Compare each region at the original viewport size. Fix the two most visible diff
     category: '调试修复',
     tags: ['Performance', 'Rendering', 'Benchmarks'],
     example: 'Typing in search lags with 2,000 rows. Find out whether filtering or rendering takes longer.',
-    tip: 'Specify the action, data volume, and device where you see the slowdown. Attach a short performance trace if available.',
+    tip: 'Say which action feels slow, what result you wait for, and on which device. Rough data counts are enough. No profiling required.',
     prompt: `Turn the slowdown into a repeatable benchmark. Keep the build mode, dataset size, device, and cache conditions fixed. Pick one metric that captures what the user feels. Define its start and end points, run the baseline several times, and record the variation.
 
 Use the available profiling tools to separate network delays, computation, and rendering. Find the largest cost we can control. Make one small change aimed at the measured bottleneck. Avoid speculative caching or new libraries.
 
-Repeat the benchmark under identical conditions. Report the sample count, before and after medians, variation, and any added costs. Check that behavior is unchanged. If you cannot measure it, provide only the sampling method and decision criteria. Make no speedup claims.`,
+Retest under identical conditions. Report sample size, before and after medians, variation, and added costs. Confirm behavior is unchanged. State where I should notice a difference. If measurement is unavailable, give me a start action, stop signal, and repeat count without claiming a speedup.`,
   },
   {
     id: 'single-review',
@@ -146,12 +146,12 @@ Repeat the benchmark under identical conditions. Report the sample count, before
     category: '代码质量',
     tags: ['Code review', 'Git', 'Regression risk'],
     example: 'Review the cart merge logic on this branch. Check whether a guest’s item quantities can double when they sign in.',
-    tip: 'Specify a base branch or commit range. For uncommitted changes, ask for a review of the working tree.',
-    prompt: `Review the requested changes without editing files. Confirm the comparison range first. If none is specified, inspect both staged and unstaged changes. If there is no diff to inspect, identify the missing baseline and avoid guessing.
+    tip: 'Ask for a review of your latest changes and name the feature you worry about. Include version names if available.',
+    prompt: `Review these changes without editing files. If the scope is unspecified, inspect staged and unstaged changes and relevant new files. Skip sensitive settings. If there are no local changes, use recent commit messages to suggest a comparison by feature and date. Ask me to confirm it before reviewing.
 
 Follow only the callers and tests needed to understand the changes. Focus on boundary inputs, state consistency, recovery from failures, and compatibility with existing usage. Report only issues introduced by this diff that have a concrete impact. Skip style preferences.
 
-Order findings by impact. For each one, give the file and line or symbol, trigger, expected and actual behavior, smallest fix, and how to verify it. If you find no clear defects, say so. List any untested risks separately.`,
+Rank issues by impact. Start each finding with who would encounter what. Include the location, steps to reproduce, expected and actual behavior, and the smallest fix. Distinguish direct observations from code-based inferences. Say if no clear problems turn up and list untested risks.`,
   },
   {
     id: 'single-readme',
@@ -174,12 +174,12 @@ Run each safe, side-effect-free command locally where possible. Skip anything th
     category: '新建项目',
     tags: ['Data modeling', 'Field names', 'Business rules'],
     example: 'Design a library app with multiple copies of each title. Keep the borrowing history after a reader returns a copy.',
-    tip: 'Give one typical record and one exception. Distinguish display names from stable, unique identifiers.',
+    tip: 'Give a fictional example of two things that can share a name and a record you must keep. Let the agent propose field names.',
     prompt: `Work backward from the user actions to the smallest useful data model. Keep only what current reads and writes require. Show how one realistic fictional record changes from creation through an update. Then describe the entity relationships, key fields, types, required values, and uniqueness constraints.
 
 Follow the project’s naming conventions. Distinguish stable identifiers, editable properties, historical snapshots we must keep, and values we can derive. Specify units for time, money, and other ambiguous fields.
 
-Test the rules against a duplicate submission and deletion of a related object. Identify any information that could be lost. Return only the model draft and business decisions that need confirmation. Do not create tables or run migrations.`,
+Test the rules against duplicate submission and deletion of a related item. Show what would still appear on screen and what might be lost. Return the draft and open business decisions only. Do not create tables or run migrations.`,
   },
   {
     id: 'single-migrate',
@@ -188,12 +188,12 @@ Test the rules against a duplicate submission and deletion of a related object. 
     category: '功能迭代',
     tags: ['Compatibility', 'Data migration', 'Rollback'],
     example: 'Replace each local note’s single category with multiple tags. Users upgrading must keep their existing categories.',
-    tip: 'Share a redacted sample of each format. Mention whether older clients will continue writing records.',
-    prompt: `Find where the app reads and writes data. Compare field types, defaults, and meanings in redacted samples of both versions. Walk through the new app reading an old record, retrying an interrupted upgrade, and handling writes from a client still on the old version.
+    tip: 'Describe what users see before and after the upgrade and what must survive. Use a fictional record. No real data export is needed.',
+    prompt: `Inspect the read and write paths and test fixtures to infer the old format and new requirements. Create a fictional old record. Separate confirmed field types and defaults from assumptions. Trace reading an old record, retrying an interrupted upgrade, and a write from an older app.
 
 Favor a compatibility plan we can roll out gradually. Show input and output examples, conflict rules, the result of running the conversion twice, and when to halt the upgrade. Explain what cannot be reconstructed and how to preserve the originals.
 
-Verify record counts and key fields only in isolated tests or in-memory samples. Leave real data untouched. Provide test results and recovery steps someone can follow. Flag anything unverified.`,
+Verify counts and key fields in isolated tests or in-memory examples only. Leave real data untouched. Tell me what to compare on screen before and after upgrading, show test results and recovery steps, and flag anything unverified.`,
   },
   {
     id: 'single-mobile',
@@ -202,12 +202,12 @@ Verify record counts and key fields only in isolated tests or in-memory samples.
     category: '界面设计',
     tags: ['Responsive design', 'Mobile', 'CSS'],
     example: 'The product table overflows on phones and hides the action buttons. Preserve the desktop column widths.',
-    tip: 'Give the narrowest target width, a long piece of real content, and the action people use most on mobile.',
-    prompt: `Start at the screen width where the layout breaks. Reproduce it with a long item. Inspect the overflowing element and its parents for fixed widths, intrinsic minimum sizes, positioning, or wrapping rules that cause the problem.
+    tip: 'Which action is blocked on your phone? A redacted screenshot, phone model, or long title helps. No screen measurements required.',
+    prompt: `Reproduce the mobile issue with a long item. If device dimensions are unknown, try 390px and 320px widths and identify these as simulations. Check the affected element and its parents for fixed widths, minimum sizes, positioning, or wrapping issues.
 
 Make a local adjustment using the existing breakpoints. Keep text readable and the main action within reach. If a wide table needs horizontal scrolling, confine it to the table region. Avoid hiding overflow globally or shrinking all text to remove the scrollbar.
 
-Check the target width, both sides of each affected breakpoint, and desktop. Include long text, overlays, and key actions with the on-screen keyboard open. Report the changed locations and observed results by width. List devices you could not simulate separately.`,
+Check narrow screens, both sides of affected breakpoints, and desktop. Include long text, dialogs, and actions with the keyboard open. Report test conditions and gaps. Give me steps to repeat on my phone and what a passing result looks like.`,
   },
   {
     id: 'single-race',
@@ -216,12 +216,12 @@ Check the target width, both sides of each affected breakpoint, and desktop. Inc
     category: '调试修复',
     tags: ['Race conditions', 'Async requests', 'State management'],
     example: 'Switching quickly between projects sometimes shows details from the previous project, especially on a slow connection.',
-    tip: 'List the actions in order, the incorrect state, and what restored it. Attach a redacted request timeline.',
-    prompt: `Build a short timeline of the intermittent issue. Include user actions, request starts and completions, state writes, and UI reads. Identify which operation should be allowed to update the current state. Separate observed events from inferred timing.
+    tip: 'List what you clicked in order, what looked wrong, and how it recovered. Exact timing is optional.',
+    prompt: `Replay my actions. Use relevant code and available records to trace clicks, requests, responses, updates, and what appeared on screen. State which action should determine the final result. Distinguish observed timing from inferences.
 
 Use the existing test tools or controlled mock responses to complete two operations in both normal and reverse order. Avoid fixed delays where possible. Find the first point where the state violates the expected rule.
 
-If the issue reproduces reliably, fix it where that state is owned and add a deterministic regression test. Otherwise, leave the code alone. Identify the fewest safe, redacted observations to collect and the next action that will distinguish possible causes.`,
+Once reproducible, fix only the logic that owns the update and add a regression test for both orders. Otherwise leave the code untouched. Give me a repeatable check such as “Open A, immediately open B, wait for loading to finish, and confirm B stays visible.” Flag anything unverified.`,
   },
   {
     id: 'single-refactor',
@@ -230,12 +230,12 @@ If the issue reproduces reliably, fix it where that state is owned and add a det
     category: '代码质量',
     tags: ['Refactoring', 'Technical debt', 'Maintainability'],
     example: 'Extract discount calculations from form handling and order submission in checkout. Keep the public interface unchanged.',
-    tip: 'Name a function you often need to change but hesitate to touch. Specify which behavior must stay exactly the same.',
-    prompt: `Inspect the target function and its direct callers. Find where overlapping responsibilities make one behavior especially hard to test in isolation. Record inputs, return values, errors, and the order of external side effects. Capture current behavior with normal, boundary, and failure examples. Note possible existing bugs separately.
+    tip: 'Name a feature that often breaks when changed and what must stay the same. A button label works in place of a function name.',
+    prompt: `Trace the feature I described to the relevant function and its callers. Find where overlapping responsibilities make a behavior hard to test. Capture inputs, outputs, errors, and side-effect order for normal, boundary, and failure cases. Note possible existing bugs separately.
 
 Extract one well-defined piece of logic. Pass its dependencies explicitly and name it in business terms. Keep the public interface and observable behavior stable. Avoid unrelated cleanup, new frameworks, or fixes for other problems.
 
-Compare the same examples before and after, then run the relevant tests. Explain what can now change independently, which dependencies remain, and how to revert this change on its own.`,
+Compare the same examples before and after and run related tests. Give me one manual check and the result that should remain unchanged. Explain what can now change independently, which dependencies remain, and how to revert this edit alone.`,
   },
   {
     id: 'single-release',
@@ -244,12 +244,12 @@ Compare the same examples before and after, then run the relevant tests. Explain
     category: '部署交付',
     tags: ['Release checks', 'Build', 'Rollback'],
     example: 'We’re publishing a static site under a repository subpath. Check asset URLs, page refreshes, and how to restore the last version.',
-    tip: 'Specify the target environment, last known good version, and most important user journey. Share configuration keys only.',
-    prompt: `Check release readiness without triggering a production deployment. Identify the candidate and the last known good version. Inspect the actual build scripts and target platform configuration. Check only the asset paths, environment settings, data compatibility, and dependencies affected by this diff.
+    tip: 'Say where people will open the site and what they must be able to do. Version numbers are optional. Keep credentials private.',
+    prompt: `Assess readiness without deploying to production. Identify the candidate and last working version from the project settings, build scripts, and release history. For a first launch, explain how to disable the new entry point if needed. Check only affected asset paths, configuration, compatibility, and dependencies.
 
 Run local checks that you can confirm make no external writes. Where possible, exercise one core user journey against the built output. Group commands or evidence into passed checks, release blockers, and pending checks. Omit configuration values.
 
-Give a smoke test to run immediately after launch, concrete rollback triggers, steps to restore the previous version, and a way to confirm recovery. Explain where missing information limits the assessment.`,
+Lead with a plain-language release recommendation and blockers. Tell me which address to open after launch, what to do, and what I should see. Give rollback triggers, recovery steps, and signs of a successful recovery. Flag anything you cannot confirm.`,
   },
   {
     id: 'single-prototype',
@@ -263,7 +263,7 @@ Give a smoke test to run immediately after launch, concrete rollback triggers, s
 
 Use a few realistic fictional records to connect the starting screen, key choice, and result. Every clickable control on the main path should provide feedback. Let the user go back, change a choice, and reset the demo. Label simulated data and actions that will not send or save anything. Defer unrelated account and backend work.
 
-Run through the demo yourself and record the outcome. Include startup instructions, a trial task that gives away no steps, and two places to watch for hesitation.`,
+Try the demo and record the result. Give me a preview link or explain where to start, what to enter, and what success looks like. Add a trial task that gives away no steps and two places to watch for hesitation. Flag any demo steps you could not run.`,
   },
   {
     id: 'single-api',
@@ -272,12 +272,12 @@ Run through the demo yourself and record the outcome. Include startup instructio
     category: '功能迭代',
     tags: ['API', 'Integration', 'Mock data'],
     example: 'Switch the orders list to a paginated API. Amounts come back in cents and the shipping address can be null.',
-    tip: 'Include API documentation and one success and one error response with credentials removed. Note units and nullable fields.',
-    prompt: `Compare the page’s data model with the documented API contract. List field mappings, type and unit conversions, and defaults. Flag missing details that could change the business meaning before proceeding. Never invent endpoints, permissions, or response values.
+    tip: 'Name the screen that needs live data and what it should show. If available, share API documentation with credentials and secrets removed.',
+    prompt: `Check existing requests, server code, and documentation for the real data source. Compare fields, units, types, and missing values with what the screen needs. If no reliable interface is available, explain which information is missing and who might have it. Never invent endpoints, permissions, or responses.
 
-Connect the API through the existing request layer. Centralize conversions so presentation components keep a stable data shape. Distinguish loading, a valid empty result, a failed request, and a malformed response. Handle stale responses and prevent duplicate writes on retry.
+Once the interface is known, connect it through the request layer. Centralize conversions and keep the UI data shape stable. Distinguish loading, empty results, failures, and malformed responses. Ignore stale responses and prevent duplicate writes on retry.
 
-Use sanitized samples for success, empty results, and errors. Check what the page actually displays. Report what the mocks verified and what still needs testing against the live service.`,
+Test success, empty results, and failures with sanitized samples. If an approved test environment is available, compare one real response with the displayed values. Give me a check I can repeat. Distinguish mock coverage from verified integration.`,
   },
   {
     id: 'single-states',
@@ -299,13 +299,13 @@ Test with a simulated slow response and a failure followed by a successful retry
     desc: 'Compare CI with your local setup and isolate a remote-only failure one variable at a time.',
     category: '调试修复',
     tags: ['CI', 'Build failures', 'Environment'],
-    example: 'The build works locally, but GitHub Actions on Linux cannot find a component. I attached the failing step’s logs.',
-    tip: 'Share sanitized logs around the first failing step, the command that passes locally, and the commit ID.',
-    prompt: `Find the first command that actually failed in CI. Separate its original error from cascading failures. Compare the local and CI commit, working directory, runtime, lockfile, and build flags. Check only whether environment variables exist. Keep their values out of the output.
+    example: 'The site runs on my computer, but the latest build in GitHub Actions has a red X and says it cannot find a component.',
+    tip: 'Start with a link or redacted screenshot of the failed run. Mention the last change if you know it.',
+    prompt: `Use the project configuration and accessible run history to locate the failing revision, step, and first command that failed. If you cannot access the run, tell me exactly where to click, which step to expand, and the few lines to share with secrets hidden.
 
-Use the logs to choose the most likely difference. Design a local reproduction that changes just that condition. Once the cause is confirmed, make the smallest fix that preserves all quality checks. Never skip tests or delete the lockfile to hide the failure.
+Compare the local and CI revisions, working directories, operating systems, runtimes, lockfiles, and build flags. Check only whether settings exist. Vary one evidence-backed difference locally, then make the smallest fix for a confirmed cause. Preserve existing checks and lockfiles.
 
-Rerun the original command. Report before and after results and which steps still need a CI run. If evidence is missing, name the exact step and smallest additional log excerpt needed.`,
+Rerun the original command and compare results. Distinguish local success from a confirmed CI pass. Tell me how to verify that the original failing step actually ran and passed for the right revision. Do not push or trigger a release without permission.`,
   },
   {
     id: 'single-context',
@@ -328,8 +328,8 @@ End with a single recommended next action. If you cannot access the project, ask
     category: '部署交付',
     tags: ['Changelog', 'Versioning', 'User docs'],
     example: 'Summarize changes from v1.3.0 to the release candidate. Explain how the new export format affects existing users.',
-    tip: 'Give the start and end tags or commit IDs and the intended audience. Use “Unreleased” if the version is still open.',
-    prompt: `Review the commits and actual diff across the requested range. Combine revisions of the same feature and omit reverted changes and internal cleanup. If the starting point is unclear, first tell me which tag or commit ID you need.
+    tip: 'Try “since the last release” and name the audience. Use “Unreleased” when there is no version number yet.',
+    prompt: `Inspect the requested commits and actual changes without editing files. For “since the last release,” check the release history and matching tag and state the range used. If unclear, offer dates and features I can recognize to pick a starting point. Combine related revisions and omit reverted changes and internal cleanup.
 
 Write concise Markdown release notes for users. Group entries into new features, changes to existing behavior, fixes, and upgrade notes. Skip empty sections. Explain who is affected and what they can do now. For breaking changes, include any steps to take before upgrading and how to verify the result.
 
