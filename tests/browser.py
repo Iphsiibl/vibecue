@@ -19,7 +19,7 @@ class LocalSite(SimpleHTTPRequestHandler):
         pass
 
 
-def check_page(browser, base, width=1366, height=820, english=False):
+def isolated_page(browser, base, width, height, english):
     page = browser.new_page(viewport={'width':width, 'height':height})
     page.set_default_timeout(6000)
     errors = []
@@ -30,6 +30,11 @@ def check_page(browser, base, width=1366, height=820, english=False):
       value: {writeText: async text => { window.copied = text }}, configurable: true
     })""")
     page.goto(base + ('?lang=en' if english else ''), wait_until='networkidle')
+    return page, errors
+
+
+def check_page(browser, base, width=1366, height=820, english=False):
+    page, errors = isolated_page(browser, base, width, height, english)
     loc = page.locator
     click = page.click
 
@@ -57,7 +62,7 @@ def check_page(browser, base, width=1366, height=820, english=False):
         expect(loc('#panel')).not_to_be_visible()
         page.wait_for_url('**/#library')
 
-    expect(loc('.card')).to_have_count(9)
+    expect(loc('.card')).to_have_count(12)
     fits()
     page.keyboard.press('/')
     expect(loc('#search')).to_be_focused()
@@ -116,7 +121,7 @@ def check_page(browser, base, width=1366, height=820, english=False):
     assert '增加月度视图' in md and '只评估本地方案' in md
     close()
     click('[data-kind=singles]')
-    expect(loc('.card')).to_have_count(24)
+    expect(loc('.card')).to_have_count(32)
     click('[href="#single-mvp"]')
     fits()
     loc('#task').fill('私有草稿')
@@ -182,7 +187,7 @@ def check_english(page, base, fits):
         for selector, value in [('#task', task), ('#notes', notes), ('#handoff', handoff)]:
             expect(loc(selector)).to_have_value(value)
 
-    expect(loc('.card')).to_have_count(9)
+    expect(loc('.card')).to_have_count(12)
     english_ui()
     click('[data-bookmark=mvp]')
     click('[href="#saved"]')
@@ -240,7 +245,7 @@ def check_english(page, base, fits):
     assert whole in md and '- [x]' in md and '- [ ]' in md
     click('[data-action=close]')
     click('[data-kind=singles]')
-    expect(loc('.card')).to_have_count(24)
+    expect(loc('.card')).to_have_count(32)
     english_ui()
     original = copied('[data-copy=single-mvp]')
     click('[href="#single-mvp"]')
@@ -258,6 +263,96 @@ def check_english(page, base, fits):
     english_ui()
 
 
+def check_design(browser, base, width, height, english):
+    page, errors = isolated_page(browser, base, width, height, english)
+    loc, click = page.locator, page.click
+    task = 'Bring <booking> into focus & keep artwork visible.'
+    keep = 'Preserve the calendar and links.'
+    language = 'en' if english else 'zh-CN'
+    url = base + ('?lang=en' if english else '')
+
+    def check_draft(en):
+        expect(page).to_have_url(base + ('?lang=en' if en else '') + '#design')
+        expect(loc('html')).to_have_attribute('lang', 'en' if en else 'zh-CN')
+        expect(loc('#design-page')).to_have_value('landing')
+        expect(loc('#design-task')).to_have_value(task)
+        expect(loc('#design-keep')).to_have_value(keep)
+        for control in ['mode=create', 'style=editorial', 'focus=spacing', 'focus=hierarchy']:
+            expect(loc(f'[data-{control}]')).to_have_attribute('aria-pressed', 'true')
+        expect(loc('.design-body booking')).to_have_count(0)
+        lines = loc('.design-body p').all_text_contents()
+        assert sum(line.startswith('•') for line in lines) == 2
+        text = '\n'.join(lines)
+        for value in [task, keep, 'Editorial' if en else '杂志排版', '1440px', '390px']:
+            assert value in text, value
+        assert bool(re.search(r'[\u3400-\u9fff]', text)) != en
+        page.evaluate('window.copied = null')
+        click('.design-copy')
+        page.wait_for_function("typeof window.copied === 'string'")
+        copied = page.evaluate('window.copied')
+        # The preview renders each paragraph separately, while the clipboard keeps blank lines.
+        assert re.split(r'\n+', copied) == lines
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
+        return copied
+
+    click('[data-page=design]')
+    expect(loc('.design-body')).to_be_visible()
+    expect(loc('.direction-grid [data-style]')).to_have_count(6)
+    expect(loc('.design-focus [data-focus]')).to_have_count(7)
+    expect(loc('.card a[href="#web-design"]')).to_be_visible()
+    expect(loc('.card a[href="#mvp"]')).to_have_count(0)
+    click('[data-mode=create]')
+    loc('#design-page').select_option('landing')
+    click('[data-style=editorial]')
+    click('[data-focus=spacing]')
+    click('[data-focus=hierarchy]')
+    loc('#design-task').fill(task)
+    loc('#design-keep').fill(keep)
+    original = check_draft(english)
+    click('header.site-head button.language')
+    assert check_draft(not english) != original
+    click('header.site-head button.language')
+    assert check_draft(english) == original
+
+    click('.design-reset')
+    expect(loc('#design-task')).to_have_value('')
+    expect(loc('#design-keep')).to_have_value('')
+    expect(loc('#design-page')).to_have_value('general')
+    expect(loc('[data-focus][aria-pressed=true]')).to_have_count(0)
+    expect(loc('[data-style=auto]')).to_have_attribute('aria-pressed', 'true')
+    expect(loc('.design-body')).not_to_contain_text(keep)
+    click('.design-undo')
+    assert check_draft(english) == original
+
+    click('.design-next')
+    expect(page).to_have_url(url + '#web-design')
+    expect(loc('#task')).to_have_value(task)
+    notes = loc('#notes').input_value()
+    assert keep in notes and notes in original
+    click('[data-action=next]')
+    click('[data-action=close]')
+    assert check_draft(english) == original
+    click('.design-next')
+    expect(loc('#rounds option')).to_have_count(1)
+    expect(loc('[data-step="1"]')).to_have_attribute('aria-current', 'step')
+    click('[data-action=close]')
+    expect(page).to_have_url(url + '#design')
+
+    click('[data-mode=review]')
+    expect(loc('.design-body')).to_contain_text('without changing files' if english else '不修改任何文件')
+    click('.design-next')
+    expect(loc('[data-mode=refine]')).to_have_attribute('aria-pressed', 'true')
+    expect(loc('#panel')).not_to_be_visible()
+    click('.design-next')
+    expect(page).to_have_url(url + '#ui-redesign')
+    assert task in loc('#task').input_value()
+    click('[data-action=close]')
+    expect(page).to_have_url(url + '#design')
+    assert not errors, errors
+    page.close()
+    print(f'PASS design {language} {width}x{height}: preview, copy, language, reset, workflows', flush=True)
+
+
 if __name__ == '__main__':
     if not BASE:
         server = ThreadingHTTPServer(('127.0.0.1',0), LocalSite)
@@ -269,4 +364,7 @@ if __name__ == '__main__':
         check_page(browser, BASE, 390, 844)
         check_page(browser, BASE, english=True)
         check_page(browser, BASE, 390, 844, english=True)
+        for english in [False, True]:
+            check_design(browser, BASE, 1366, 820, english)
+            check_design(browser, BASE, 390, 844, english)
         browser.close()
