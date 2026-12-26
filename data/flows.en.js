@@ -425,4 +425,42 @@ Deliver a concise comparison, changed files, and unverified cases. If visual pre
       },
     ],
   },
+  {
+    id: 'ui-system',
+    title: 'Unify a product’s UI',
+    desc: 'Turn mismatched pages into shared type, color, and component rules that future screens can reuse.',
+    category: '界面设计',
+    tags: ['Design system', 'Components', 'Frontend styles'],
+    example: 'The course list, details, and signup form feel like different sites. Use the detail page typography and colors while keeping the compact list and form error messages.',
+    steps: [
+      {
+        title: 'Compare screens',
+        tip: 'Share two or three screens or routes. Pick a favorite and explain why, or let the assistant choose a baseline.',
+        prompt: `Compare representative screens at the same viewport width. Inspect headings, body text, buttons, forms, and navigation. Trace differences to component and style definitions. Without code access, record visible differences and mark the causes as unverified.
+List up to five inconsistencies that most affect the visual impression or learned behavior. Distinguish intentional variation from accidental drift. A table and an article may need different line spacing, while the same action should remain recognizable.
+Pick a baseline area and explain how it reflects the product. Identify brand details to keep, components to unify first, and deliberate exceptions. Leave files unchanged for now.`,
+      },
+      {
+        title: 'Set visual rules',
+        tip: 'Share any brand colors or font requirements. A description like “calmer” or “more approachable” also helps.',
+        prompt: `Derive a small set of visual rules from the baseline and existing code. Choose type sizes, weights, and line heights for page titles, section headings, body text, and supporting copy. Demonstrate hierarchy, wrapping, and reading width with the longest actual title and a real paragraph.
+Name colors by purpose for text, surfaces, dividers, primary actions, and status feedback. Check readability against each background. Define the relationship between spacing within groups, between groups, and at page edges. Explain when to use compact or spacious layouts.
+Map these decisions onto existing theme or style variables first. Give concrete values, a before-and-after comparison for one component, and one exception. Keep only rules used by the current screens.`,
+      },
+      {
+        title: 'Update components',
+        tip: 'Start with a common control like a button, field, or search bar. Name any screens to leave untouched.',
+        prompt: `Implement the selected rules with the current styling system. Migrate the most reused control on one representative screen. Inspect it before updating a second screen with a different content density. Keep the framework and business interfaces intact.
+Make action priority consistent and cover relevant default, focus, disabled, busy, and error states. Preserve event handlers, form semantics, keyboard behavior, and theme switching. Retain compact variants where the task requires them.
+Review other uses of shared styles and contain changes to the intended pages. Remove duplicate rules only after confirming there are no remaining references. Summarize migrated and outstanding areas.`,
+      },
+      {
+        title: 'Verify and document',
+        tip: 'Choose a task that spans screens, such as finding a course, viewing its details, signing up, and returning.',
+        prompt: `Run one complete cross-page task. Compare the screens side by side at equal widths for heading hierarchy, alignment, action meaning, and status feedback. Repeat at phone width, with long text, and in another theme if one already exists. Check that deliberate density differences and interaction feedback remain intact.
+Fix styling leaks, clipping, or incorrect component usage introduced by this migration. Provide matching views or measurements and identify unverified states.
+Leave one real usage example in the existing component gallery or docs. Explain how a new screen should select styles and when exceptions apply. If no gallery exists, add a short note without introducing new documentation tooling.`,
+      },
+    ],
+  },
 ]
