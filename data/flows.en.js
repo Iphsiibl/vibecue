@@ -138,10 +138,10 @@ Check existing type, color, and component guidelines. Outline the initial focal 
       },
       {
         title: 'Build the layout',
-        tip: 'Include the selected outline, the longest heading, a few realistic entries, and any project asset paths.',
-        prompt: `Build the page structure using the selected direction. Arrange headings, body copy, navigation, and primary actions with semantic markup. Define a small reusable set of type sizes, spacing, colors, and content widths. Follow the existing design system and use the supplied assets first.
+        tip: 'Open the existing site, or use an empty folder for a new page. Include a long heading and a few realistic entries if available.',
+        prompt: `Build a previewable page in the chosen direction. Use the existing design system where available or start with the simplest runnable structure. Arrange headings, body copy, navigation, and primary actions. Define reusable type sizes, spacing, colors, and widths. Favor supplied assets.
 Test short and long content. Let the layout reflow when space runs out. Keep text readable on mobile without scaling down the whole page or clipping the copy.
-Inspect the actual page at roughly 390 and 1440 pixels wide. Record what appears before scrolling, where the main action sits, and which controls still need wiring. Mark anything you cannot preview as unchecked.`,
+Inspect the rendered page at about 390 and 1440 pixels wide. Give me the URL or file to open, what appears before scrolling, where the main action sits, and which controls still need wiring. Mark untested views as such.`,
       },
       {
         title: 'Wire up interactions',
@@ -152,7 +152,7 @@ Complete the core task once by keyboard and once on a narrow screen. Report obse
       },
       {
         title: 'Check the details',
-        tip: 'If you have a reference, add a current screenshot at the same width. Point out what most affects reading or interaction.',
+        tip: 'If you can open the page, narrow the window. Tell your assistant what becomes hard to read or tap. A screenshot helps.',
         prompt: `Compare the rendered page to the design goals with the same content and viewport. Check reading order, container widths, and visual hierarchy above the fold first. Then inspect type alignment, contrast, and image cropping. Pick up to three differences that matter most and fix them locally.
 Recheck narrow and wide screens and both sides of each breakpoint. Try a long heading and enlarged text. Look for horizontal scrolling, obscured content, lost focus, or accidental taps.
 Provide screenshots or actual measurements and reproducible steps. Explain what each change fixed. Save matters of taste for later and flag any unrendered cases as unverified.`,
@@ -169,28 +169,28 @@ Provide screenshots or actual measurements and reproducible steps. Explain what 
     steps: [
       {
         title: 'Pick a target',
-        tip: 'Point to code that is easy to break, hard to test, or often edited in several places. Include a recent example.',
+        tip: 'Open the project and describe a time when fixing one area caused trouble elsewhere. The screen and action are enough.',
         prompt: `Start from a recent difficult change. Read only relevant functions, direct callers, and existing tests. Identify the structure that forces changes in multiple places or makes them hard to verify. Use a real call path to show the cost.
 For seemingly duplicated code, compare business meaning, failure handling, and reasons to change. Consider merging only code that follows the same rule.
 Pick one small goal that can be reversed independently. Define observable success, public interfaces, behavior to preserve, and explicit exclusions. Leave code and files in place for now.`,
       },
       {
         title: 'Capture behavior',
-        tip: 'Share older inputs, sample API responses, or test entry points. Flag unusual results that must stay compatible.',
+        tip: 'Give an example you have used before, with the input and expected result. Flag unusual results that must stay the same.',
         prompt: `Establish a baseline for the module without changing production logic. Exercise its public interface with a typical input, a boundary value, and a failure. Record return values, error semantics, and important side effects.
 Use existing tools to turn those observations into repeatable tests. Control time, randomness, and other external variables. Assert observable results without tying checks to internal function names or irrelevant snapshots. If test tooling is missing, give repeatable input and output pairs.
 Run the checks on the old implementation and record the baseline. List suspected existing defects separately and preserve their behavior during this refactor.`,
       },
       {
         title: 'Refactor gradually',
-        tip: 'Confirm the baseline runs, then include the chosen target and input and output pairs to preserve.',
+        tip: 'Check that the previous step captured actual results on the old version. If the original behavior is unclear, have your assistant check it first.',
         prompt: `Use the recorded baseline to complete only the selected goal. Extract one clearly defined responsibility within the existing module boundary, then migrate callers individually. Run relevant checks after each independently verifiable change.
 If results diverge, pause further changes and trace the difference to the latest step. Keep some duplication when common ground is weak. Avoid abstractions for hypothetical requirements. Remove old paths only after confirming no references remain. Preserve uncommitted user work.
 Summarize each change, its verification results, and what can be reverted independently.`,
       },
       {
         title: 'Assess the trade-offs',
-        tip: 'Attach the diff and the original example of a costly change.',
+        tip: 'Try the original example again and compare the result. Let your assistant review the changed files.',
         prompt: `Compare public behavior before and after the refactor, especially error handling, defaults, and side effect order. Run baseline checks and affected callers' tests. Look for new dependency directions, cycles, or unrelated formatting changes.
 Walk through the original difficult change on paper. Identify where the same business rule would need editing now, which steps disappeared, and what readers now have to understand.
 Use observed results to recommend which changes to keep, narrow, or undo. Flag remaining risks and the next independent goal. Do not start another refactor automatically.`,
@@ -200,38 +200,38 @@ Use observed results to recommend which changes to keep, narrow, or undo. Flag r
   {
     id: 'release',
     title: 'Deploy a static site',
-    desc: 'Check paths, deep links, and caching from build to launch. Prepare a rollback before publishing.',
+    desc: 'Give people a working link to your site. Preview it locally, publish it, then check images and features at the live address.',
     category: '部署交付',
     tags: ['Static hosting', 'GitHub Pages', 'Release checks'],
     example: 'Publish our docs under the repository path on GitHub Pages. Images should load and copied article links should work in a fresh tab.',
     steps: [
       {
         title: 'Check readiness',
-        tip: 'Name the host, domain or repository subpath, and whether the existing site is serving users.',
-        prompt: `Assess whether this project can ship as a static site. Inspect only build scripts, routing, deployment configuration, and service entry points. Identify which features require a runtime service and which can run entirely in the browser.
-Confirm the base path, build command, output directory, and current release process. Check whether the client bundle could expose private configuration. Report only variable names and paths, keeping values hidden.
-List blockers, the smallest necessary adjustments, and where to recover the prior release. Clarify any ambiguous host or target first. Leave configuration and the live site untouched at this step.`,
+        tip: 'Open the site folder in your assistant. For a first launch, say who needs access, whether it can be public, and what you can spend. A custom domain can wait.',
+        prompt: `Assess whether static files can run this site. Check build scripts, routes, deployment settings, and services. Name features that need a server. If you cannot find the site files, tell me what to open first.
+If I have no host in mind, recommend one that fits the audience and budget. Explain who could see the site and source files. Identify the publish folder, any required commands, and the URL path. Check for exposed private settings. Report variable names and paths only.
+List blockers, the smallest necessary changes, and any account steps I must take. Distinguish a first launch from an update. Leave files and the live site untouched.`,
       },
       {
         title: 'Verify the build',
-        tip: 'Include the build command and exact public path, including the subdirectory if applicable.',
-        prompt: `Make only essential configuration changes for the target base path. Use the project's lockfile and existing release process. Run a production build. Confirm that only public files are in the deployment directory and that it excludes local settings, test data, and credentials.
+        tip: 'This is a local rehearsal. Name the page visitors should open and the button they should try. Let your assistant identify the files to publish.',
+        prompt: `Make only the changes needed for the target URL. Follow the existing lockfile and production build process if present. For plain HTML, CSS, and JavaScript, collect the files directly. Include only public content. Exclude local settings, test data, and credentials.
 Serve the finished build locally with a static server at the intended root or subpath. Check the home page, styles, scripts, images, and an internal link. Open the link directly and refresh it. Make sure development server fallbacks have not hidden missing files.
-Fix only build output or hosting path issues. Retest and report the candidate version, output location, and checks. Keep this step local.`,
+Fix only file or path issues and retest. Give me the local preview URL, an action to try, and the expected result. Identify the candidate version, file location, and failed checks. Keep this step local.`,
       },
       {
         title: 'Publish the release',
-        tip: 'Specify the repository, environment, and version authorized for deployment. For a preview, say “preview only.”',
-        prompt: `Verify that the authorized target, environment, and version match the locally tested build. Identify the last successful version and how to restore it. If the target is unclear, publication lacks authorization, or blockers remain, report only the gap and precise next step. Leave remote systems untouched in that case.
-Once ready, publish the specified version using the existing process. Exclude unrelated edits, avoid force pushes, and leave other environments alone. Track the job to completion. On failure, capture the first actionable error with essential context and avoid blind retries.
+        tip: 'After trying the preview, say where to publish and who should have access. For a preview, say “Preview only. Leave the live site unchanged.” Sign in yourself and keep passwords private.',
+        prompt: `Check the authorized destination, visibility, environment, and version against the local preview. For an update, identify how to restore the last release. For a first launch, explain how to take the site offline. Leave remote systems unchanged if blocked or missing permission. Direct me to any sign-in step without asking for passwords or tokens.
+Once ready, deploy the specified version through the chosen host. Exclude unrelated edits, avoid force pushes, and leave other environments alone. Track the job to completion. On failure, capture the first actionable error and essential context. Give the next step before retrying.
 Return the public URL, deployed version, deployment record, and rollback location. Report job status separately from live site verification.`,
       },
       {
         title: 'Check the live site',
-        tip: 'Provide the actual deployment URL and pick a core action that leaves production data intact.',
+        tip: 'Open the link in a private window. Visit an internal page and refresh it to check what a signed-out visitor can see.',
         prompt: `Check the actual release URL. Verify the version through page content or asset identifiers. In a fresh session, visit the home page, open an internal link, and refresh it. Check key resource status codes and types, the first console error, and one core action with no production side effects.
 If results differ from local checks, gather evidence to distinguish an incomplete deployment, stale cache, incorrect asset paths, and script failures.
-Summarize URLs tested, passes, unverified items, and blockers. For a severe failure, give precise steps and checks for restoring the previous version. Execute a rollback only with authorization.`,
+Report tested URLs, passes, gaps, and blockers. For a serious failure, give steps to restore the previous version or take a first release offline, with checks. Act only with the appropriate authorization.`,
       },
     ],
   },
@@ -245,7 +245,7 @@ Summarize URLs tested, passes, unverified items, and blockers. For a severe fail
     steps: [
       {
         title: 'Define inputs and outputs',
-        tip: 'Share two or three sanitized inputs and examples of good results. Include a case where a wrong answer is worse than no answer.',
+        tip: 'Give one example with personal details removed. Describe the result you want and a mistake the AI must avoid. Fictional test content is fine.',
         prompt: `Scope the AI feature to one user action. Define where inputs come from, which data may be sent, what the output should look like, and how the user accepts it. Identify what deterministic code can handle and reserve the model for tasks that need it.
 Derive observable quality criteria from the examples. Include a normal input, one with too little information, and one likely to mislead the model. Describe an acceptable response and an unacceptable mistake for each.
 Deliver a concise input and output contract with acceptance examples. Identify privacy or per-request usage limits that need confirmation. Do not call external services yet.`,
@@ -259,10 +259,10 @@ Test state changes with two rapid inputs and a failure during a request. Explain
       },
       {
         title: 'Connect the model',
-        tip: 'Name the provider, backend entry point, request budget, and environment variables. Never paste credentials.',
-        prompt: `Implement the real call using the project's server-side capabilities. Check which parameters the installed dependencies support. Read credentials in a trusted environment and keep secrets out of client code, the repository, and logs. For a static site without a trusted backend, retain the mock and specify the minimal server API.
+        tip: 'Share the provider and budget if known. Otherwise, keep the demo running and ask what is missing for real requests. Never paste keys into chat.',
+        prompt: `Use the existing server to connect the model and check supported parameters first. Read credentials only on a trusted server. Keep keys out of pages, source control, and logs. If a trusted endpoint, credentials, or provider is missing, keep the demo working. Explain what to configure, where to set it, and how to verify it before sending live requests.
 Send only required fields. Separate user material from task instructions. Set input and output limits, timeouts, and cancellation handling. Parse and validate responses before display and treat returned content as data.
-Verify call parameters and error mapping with test doubles first. Keep live trials within authorized services, data, and budget. Report configuration names, test results, and anything still disconnected.`,
+Test parameters and error handling with a simulated service first. Limit live trials to authorized services, data, and budget. Explain how I can verify a real model response with one test input. Flag any remaining gaps.`,
       },
       {
         title: 'Evaluate and tune',
@@ -283,28 +283,28 @@ Show before-and-after results, recommend keeping or reverting the change, and no
     steps: [
       {
         title: 'Set a baseline',
-        tip: 'Describe the slow action, data volume, and device. Add a target wait time if you have one.',
+        tip: 'Describe the device and slow action. For example, “On my phone, search results take two seconds to appear after typing.” A data count is optional.',
         prompt: `Turn the slowdown into an action we can time repeatedly. Define start and stop signals, representative data volume, environment, and the result to preserve. Choose a primary metric users will notice and a second metric that must stay within bounds.
 Measure in isolation with existing tools. Separate first runs from repeat runs. Hold inputs and build mode constant across multiple samples. Report sample size, median, and range. Keep development and production measurements separate.
-Provide reproducible commands or steps, the raw baseline, and a way to check correctness. If you cannot measure, give a sampling plan. Leave business logic unchanged at this step.`,
+Provide repeatable steps, original timings, and a correctness check. If you cannot measure, tell me when to start and stop timing, how often to repeat the action, and what to record. Leave business logic unchanged.`,
       },
       {
         title: 'Find the bottleneck',
-        tip: 'Share the repeatable steps and baseline. If you have a trace, include only the slow section.',
+        tip: 'Reuse the timings from the previous step. You only need to know which action feels slow. Let the assistant locate the delay.',
         prompt: `Break down where time goes during this one slow action. Use a performance trace, query timings, or rendering profile as appropriate. Distinguish the longest task from the work delaying the visible result. Avoid counting overlapping work twice.
 Test the most likely bottleneck with a low-cost control experiment, such as fixing the data source or isolating a calculation. Keep outcomes comparable. Skipping required work invalidates the comparison.
 Name the files and functions supported by the evidence. Report the bottleneck's share of time or duration range, a local optimization, and its likely cost. If evidence is weak, identify the next sampling point and defer architectural changes.`,
       },
       {
         title: 'Change one thing',
-        tip: 'Pick a measured bottleneck and specify limits on correctness, data freshness, or memory use.',
+        tip: 'Wait for evidence of the delay, then say what must stay true. For example, “Search should be faster and still find brand-new notes.”',
         prompt: `Make one independently reversible optimization to the confirmed bottleneck. Save the results for representative inputs first. Reduce redundant computation, data transfer, or waiting while preserving the original behavior. If caching, define its scope, capacity, and invalidation rules. Verify results after source data changes.
 Replay a normal action and one edge case. Compare output content, ordering, error behavior, and required side effects. Remove temporary profiling code added during this work.
 Report the single variable changed, its location, correctness results, and the trade-off to watch. Keep other factors that affect measurement constant.`,
       },
       {
         title: 'Repeat the benchmark',
-        tip: 'Provide the baseline, how the data was generated, and the one change made. Use the same device if possible.',
+        tip: 'Repeat the same action on the original device with the same amount of data if possible. Check both speed and results.',
         prompt: `Repeat the measurement with the original inputs, build settings, device, and sampling rules. For both metrics, show before-and-after medians, ranges, absolute changes, and sample sizes. Flag any measurements whose conditions prevent direct comparison.
 Try another dataset size to see whether the gain depends on scale. Confirm user-visible results match and quantify added maintenance, memory, or request costs where possible.
 Use the target and measured variation to recommend keeping the change, reverting it, or collecting more samples. Treat changes within noise as inconclusive. For a stable gain, leave the shortest retest procedure and a trigger for revisiting performance.`,
@@ -331,7 +331,7 @@ Hold off on coding. Finish with the one thing the first prototype should test an
         tip: 'Name the chosen idea and its most important response. Focus on how the action feels. Assets can come later.',
         prompt: `Build the smallest runnable page for the chosen interaction. Pick the simplest suitable option among native HTML, SVG, and Canvas based on the visuals and behavior. Reuse existing capabilities where possible.
 Use basic shapes to complete the whole sequence from idle through activation, ongoing feedback, finish, and restart. Unify mouse and touch handling and support interrupted input. For continuous motion, update positions using elapsed time. Pause unnecessary work when the page is hidden.
-Complete the experience once and restart twice in a row. Check for accumulating event listeners or animations. Give launch instructions, interaction steps, and the two parameters that most affect how it feels.`,
+Complete the experience once and restart twice. Check for accumulating event listeners or animations. Tell me which file or URL to open, what to do, what I should see, and how to restart. Identify the two settings that most affect how it feels.`,
       },
       {
         title: 'Fine-tune the feel',
@@ -342,7 +342,7 @@ Check the primary interaction and restart control on narrow and wide screens. Re
       },
       {
         title: 'Test and share',
-        tip: 'Include a first-time visitor’s observations. To reproduce the same result for others, specify what to preserve.',
+        tip: 'Describe what a first-time visitor did, if available. You can also try a fresh window yourself and say what should carry over when shared.',
         prompt: `Check the full experience from first visit through completion, restart, and exit. Try a fresh session, phone rotation, backgrounding and resuming, and interrupted touch input. Check that visitors can continue, that restart clears prior state, and that resource use stays stable.
 Suggest the simplest way to share. If viewers need to recreate the result, store only the non-sensitive parameters needed to rebuild the scene. Verify it in a fresh session. Do not publish or send anything without authorization.
 Provide a repeatable walkthrough, devices tested, and untested conditions. Use observed feedback to select one follow-up change and state the intended benefit. Without real feedback, suggest one neutral user testing question.`,
@@ -367,7 +367,7 @@ Start with a short design proposal. Only ask questions that affect the direction
       {
         title: 'Build the hero',
         tip: 'Share product images, a recording, or brand fonts. If assets are scarce, describe how the product actually works.',
-        prompt: `Implement a working first screen in the existing stack. Align navigation, headline, and primary action to a clear grid. Tune line length and weight using the real headline, keep meaningful phrases together, and make the main action legible against every background.
+        prompt: `Use the existing project’s technology when available. In an empty folder, create a simple home page that opens in a browser. Build the chosen first screen. Align navigation, headline, and action to a clear grid. Tune line length and weight, keep meaningful phrases together, and make the main action easy to spot.
 Show the value of the product directly. Preserve the subject and texture in physical product shots. For software, show a real action and its result. If assets are missing, use original typography or a working miniature demo built from available content. Omit unrelated decoration.
 Preview the hero on a wide screen and phone. Adjust visual weight, crop, and button position. Share the preview location and list any assets that still need replacing.`,
       },
@@ -398,7 +398,7 @@ Show before-and-after evidence and interaction results. Separate measured facts,
       {
         title: 'Read the screen',
         tip: '“It feels cramped” is enough. Share the page or a screenshot and point out what people should notice first.',
-        prompt: `Review the current screen before editing. Describe what draws attention first and second, then compare that order with the main user task. If you can run the page, record the starting view and key behaviors at the same window size. With only a screenshot, flag dimensions and behavior you cannot verify.
+        prompt: `Review the live page or a redacted screenshot without editing. Ask for one if neither is available. Describe what draws attention first and second, then compare that order with the main task. When possible, capture the current view and interactions. With screenshots alone, flag dimensions and behavior you cannot verify.
 Rank up to three visual problems. For each, identify the location, visible evidence, effect on the task, and a way to tell whether the change worked. For instance, a filter and the main action may look equally prominent because they use the same color.
 List the information, controls, state, and brand details that must survive the redesign. Keep personal taste separate from usability defects.`,
       },
@@ -407,11 +407,11 @@ List the information, controls, state, and brand details that must survive the r
         tip: 'Pick one detail you want to keep. If you have a reference, point to the specific element you like.',
         prompt: `Design two alternatives for the highest-impact area using identical copy and data. Keep the layout in one and change type, spacing, and emphasis. In the other, regroup elements or change the reading order to bring the main task forward.
 Compare visual appeal, information density, and effort for users. Recommend one direction and implement a preview of that area. Explain the visible decisions, including the size relationship between headings and body text, spacing within and between groups, and which action gets the accent color.
-Compare before and after at the original dimensions. Record the rules worth reusing and components that might be affected. Keep the preview local to this area.`,
+Keep changes local to this area. Provide an accessible preview and compare it with the original at the same size. If you have only a screenshot, label any standalone mockup clearly and tell me which project files you need to change the real page.`,
       },
       {
         title: 'Refine the full page',
-        tip: 'After the preview, describe what feels easier and what still looks awkward. You can continue without more feedback.',
+        tip: 'Open the original project in your coding assistant before applying changes. After looking at the preview, describe what feels easier and what still looks awkward.',
         prompt: `Apply the successful local changes to this page, using feedback to correct anything overdone. Align content edges and separate unrelated groups. Tune line length, line height, paragraph gaps, and heading levels. Keep labels close to their fields.
 Reserve the main accent for priority actions and keep status colors meaningful. Optically align icons with text. Review hover, pressed, focus, disabled, and error states. Remove borders and shadows that add no useful separation.
 Reuse existing styles and components. Preserve data handling, routing, keyboard order, and access to every action. Check nearby screens for unintended global styling changes.`,
@@ -449,7 +449,7 @@ Map these decisions onto existing theme or style variables first. Give concrete 
       },
       {
         title: 'Update components',
-        tip: 'Start with a common control like a button, field, or search bar. Name any screens to leave untouched.',
+        tip: 'This step needs the original files. If you only shared screenshots, open the site folder first. Pick a shared control and name any screens to leave untouched.',
         prompt: `Implement the selected rules with the current styling system. Migrate the most reused control on one representative screen. Inspect it before updating a second screen with a different content density. Keep the framework and business interfaces intact.
 Make action priority consistent and cover relevant default, focus, disabled, busy, and error states. Preserve event handlers, form semantics, keyboard behavior, and theme switching. Retain compact variants where the task requires them.
 Review other uses of shared styles and contain changes to the intended pages. Remove duplicate rules only after confirming there are no remaining references. Summarize migrated and outstanding areas.`,
