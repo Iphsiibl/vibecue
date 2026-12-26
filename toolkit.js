@@ -87,9 +87,13 @@ function draftFor(id, reset = false) {
       try { saved = JSON.parse(sessionStorage.getItem(key + id)) } catch { /* Use an empty form. */ }
     }
   }
+  // Track the source of each field. Only untouched examples follow the UI language.
+  const samples = ['task', 'extra'].filter(field =>
+    tool.example && Array.isArray(saved?.samples) && saved.samples.includes(field))
+  const text = field => samples.includes(field) ? tool.example[field]
+    : typeof saved?.[field] === 'string' ? saved[field] : ''
   return {
-    task: typeof saved?.task === 'string' ? saved.task : '',
-    extra: typeof saved?.extra === 'string' ? saved.extra : '',
+    task: text('task'), extra: text('extra'), samples,
     choice: ids.includes(saved?.choice) ? saved.choice : id === 'presets' && isPreset(data.preset) ? data.preset : ids[0],
     selected: Array.isArray(saved?.selected) ? ids.filter(option => saved.selected.includes(option)) : [...(tool.defaults || [])],
     preset: isPreset(saved?.preset) || saved?.preset === 'none' ? saved.preset : 'default',
@@ -157,6 +161,12 @@ function fields(tool) {
     <textarea id="kit-extra" rows="2" placeholder="${tool.extraHint}"></textarea>`
 }
 
+function fitField(field) {
+  if (CSS.supports('field-sizing: content')) return
+  field.style.height = 'auto'
+  field.style.height = (field.scrollHeight + 2) + 'px'
+}
+
 function controls(tool) {
   if (!tool.controls) return ''
   return `<div class="kit-selects">${tool.controls.map(({id,label,options})=>`
@@ -186,7 +196,6 @@ export function showTools(id) {
   reload()
   const tool = tools[id]
   const styles = id === 'presets'
-  const choicesFirst = !tool.defaults
   let draft = draftFor(id)
   let undo
   let output
@@ -197,10 +206,9 @@ export function showTools(id) {
     <header class="kit-heading"><h1>${tool.title}</h1><p>${tool.summary}</p></header>
     <div class="kit-columns">
       <div class="kit-form">
-        ${choicesFirst ? options(tool) : ''}
-        ${controls(tool)}
         ${styles ? '' : fields(tool)}
-        ${choicesFirst ? '' : options(tool)}
+        ${options(tool)}
+        ${controls(tool)}
         ${styles ? '' : presetPicker('kit-preset', draft.preset)}
         <div class="kit-quick">
           <button class="outline" id="kit-jump">${t('查看预览','Preview')}${icon('down',15)}</button>
@@ -241,14 +249,17 @@ export function showTools(id) {
       if (sync) {
         task.value = draft.task
         extra.value = draft.extra
+        fitField(task)
+        fitField(extra)
         preset.value = draft.preset
         for (const el of root.querySelectorAll('[data-control]')) el.value = draft[el.dataset.control]
       }
-      $('#kit-example').hidden = !!(draft.task || draft.extra)
+      const example = $('#kit-example')
+      example.hidden = !draft.samples.length && !!(draft.task || draft.extra)
+      example.textContent = draft.samples.length ? t('清除示例','Clear example') : t('填入示例','Try example')
       $('#kit-undo').hidden = !undo
       output = withPreset(tool.build(draft), draft.preset, data.preset)
-      $('#kit-length').textContent = output.length + t(' 字符',' characters') +
-        (draft.task || draft.extra ? t(' · 已包含填写内容',' · Includes your inputs') : '')
+      $('#kit-length').textContent = output.length + t(' 字符 · 复制后粘贴给 AI 编程助手',' characters · Paste into your coding assistant.')
     }
     for (const button of root.querySelectorAll('[data-option]')) {
       const key = button.dataset.option
@@ -273,8 +284,10 @@ export function showTools(id) {
   update(true)
   root.oninput = event => {
     if (event.target !== task && event.target !== extra) return
-    draft.task = task.value
-    draft.extra = extra.value
+    const field = event.target === task ? 'task' : 'extra'
+    draft[field] = event.target.value
+    draft.samples = draft.samples.filter(name => name !== field)
+    fitField(event.target)
     undo = null
     update()
     preview.scrollTop = 0
@@ -301,7 +314,7 @@ export function showTools(id) {
         draft.selected = current.includes(option) ? current.filter(x => x !== option) : [...current, option]
       } else draft.choice = option
     } else if (button.id === 'kit-copy' || button.id === 'kit-quick-copy') {
-      copy(output, t('已复制到剪贴板','Copied to clipboard'))
+      copy(output, t('已复制，请粘贴给 AI 编程助手','Copied. Paste into your coding assistant.'))
       return
     } else if (button.id === 'kit-jump') {
       $('.kit-output').scrollIntoView()
@@ -314,7 +327,10 @@ export function showTools(id) {
       else data.preset = old
     } else if (button.id === 'kit-example') {
       undo = draft
-      draft = { ...draft, ...tool.example }
+      if (draft.samples.length) {
+        draft = { ...draft, samples: [] }
+        for (const field of undo.samples) draft[field] = ''
+      } else draft = { ...draft, ...tool.example, samples: ['task', 'extra'] }
     } else if (button.id === 'kit-reset') {
       undo = draft
       draft = draftFor(id, true)

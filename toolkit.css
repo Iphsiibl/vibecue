@@ -64,12 +64,18 @@
 .kit-head h2, .kit-head label { font-size: 17px; font-weight: 640; margin-right: auto }
 .kit-head small, .kit-head button, .kit-default-state, #kit-length { font-size: 13px; color: var(--muted) }
 .kit-head button:hover, #kit-disable, #kit-undo, #kit-example { color: var(--strong) }
+#kit-example, .kit-head small { flex-shrink: 0 }
+#kit-example { min-height: 32px }
 .kit-form textarea {
   display: block; width: 100%; padding: 14px 17px; line-height: 1.85; border: 1px solid #dfe1e7;
   border-radius: 12px; resize: vertical; outline: none; min-height: 76px; color: #343640;
 }
 .kit-form textarea::placeholder { color: #7e818a }
 .kit-form textarea:focus { border-color: #ff956d; box-shadow: 0 0 0 3px var(--soft) }
+#kit-task, #kit-extra {
+  field-sizing: content; min-height: calc(2lh + 30px); max-height: calc(10lh + 30px);
+  overflow-wrap: anywhere;
+}
 .kit-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px }
 .kit-options button {
   text-align: left; align-items: start; justify-content: start; gap: 11px;
