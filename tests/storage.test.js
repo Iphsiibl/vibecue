@@ -88,6 +88,20 @@ test('清空后旧标签页无法恢复已删除的记录，即使期间已有�
   assert.deepEqual(data.saved, [])
 })
 
+test('显式保存的项目快照在其他页面收藏时保留，冲突时拒绝覆盖，清除后无残留', () => {
+  const { tab } = browser()
+  const a = tab(), b = tab(), c = tab()
+  a.data.records.push({ fields: { project: '书架' }, time: 1 })
+  assert.ok(a.save())
+  b.data.saved = ['mvp']
+  assert.ok(b.save())
+  c.data.records.push({ fields: { project: '别的项目' }, time: 2 })
+  assert.equal(c.save(),false)
+  assert.equal(tab().data.records[0].fields.project, '书架')
+  assert.ok(tab().clearData())
+  assert.deepEqual(tab().data.records, [])
+})
+
 test('浏览器直接清除站点数据后不回写旧快照', () => {
   const { tab, items } = browser()
   const a = tab()
