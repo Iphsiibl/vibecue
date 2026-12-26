@@ -141,8 +141,8 @@ export function costReport(plan) {
 
 export function costPrompt(plan, fallback) {
   const request = t(
-    '请只做成本评估，不购买服务或更改配置。核对下方三种情景的用量、免费额度和计费单位。检查模型、托管、数据库、存储、流量、域名、邮件与第三方费用是否有遗漏或重复。\n请区分一次性和每月费用，指出主要支出、预算预警点和超额处理办法，给出一种节省成本的替代方案及取舍。引用价格时注明来源和日期。未知项只给公式与待查信息，不编造报价。示例值不能当作真实价格。',
-    'Review costs only. Do not purchase services or change settings. Check usage, free allowances, and billing units in all three scenarios. Look for missing or duplicate costs for models, hosting, databases, storage, traffic, domains, email, and third-party services.\nSeparate one-time and monthly costs. Identify main expenses, budget alerts, and how to handle overages. Offer one cheaper alternative with trade-offs. Cite sources and dates for prices. For unknowns, give formulas and open questions only. Never invent prices or treat examples as real quotes.'
+    '只做成本评估，不购买服务或更改配置。若缺少用量依据，先问我每天大约多少人使用、每人做几次主要操作，再说明如何推算月用量。\n核对三种情景的用量、免费额度和计费单位。检查模型、托管、数据库、存储、流量、域名、邮件和第三方费用有无遗漏或重复。\n分开列一次性和每月费用、主要支出、预算预警点及超额处理办法，给一种省钱方案和取舍。注明价格来源和日期。示例价格均为虚构，未知项给公式和待查信息，不算作免费。',
+    'Review costs only. Do not purchase services or change settings. If usage assumptions are missing, ask how many people use the product daily and how often they perform the main action. Show how to estimate monthly usage.\nCheck usage, free allowances, and billing units in each scenario. Look for missing or duplicate costs for models, hosting, databases, storage, traffic, domains, email, and third-party services.\nSeparate one-time and monthly costs. Identify main expenses, budget alerts, and how to handle overages. Offer a cheaper alternative with trade-offs. Cite price sources and dates. Sample prices are fictional. For unknowns, give formulas and open questions. Never count missing prices as free.'
   )
   return withPreset(request + '\n\n' + costReport(plan), plan.preset, fallback)
 }
