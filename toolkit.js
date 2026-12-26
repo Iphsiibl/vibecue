@@ -6,6 +6,16 @@ import { isPreset, presets, presetText, withPreset } from './data/presets.js'
 import { rescue } from './data/rescue.js'
 import { enhance } from './data/enhance.js'
 import { scope } from './data/scope.js'
+import { interview } from './data/interview.js'
+import { decision } from './data/decision.js'
+import { team } from './data/team.js'
+import { polish } from './data/polish.js'
+import { audit } from './data/audit.js'
+import { acceptance } from './data/acceptance.js'
+import { checkpoint } from './data/checkpoint.js'
+import { deploy } from './data/deploy.js'
+import { clearContext, showContext } from './context-ui.js'
+import { clearCost, showCost } from './cost-ui.js'
 
 const tools = {
   rescue: {
@@ -36,6 +46,30 @@ const tools = {
     action: t('选择预设', 'Choose a preset'),
     choices: presets,
   },
+  interview, decision, team, polish, audit, acceptance, checkpoint, deploy,
+  memory: {
+    title: t('项目长期记忆','Project memory'),
+    summary: t('整理决定、验证和下一步，生成交接记录与项目文档。','Save decisions, checks and next steps as a handoff or project file.'),
+  },
+  tokens: {
+    title: t('Token 优化中心','Token optimizer'),
+    summary: t('控制上下文与回复篇幅，合并重复日志。','Control context and reply length, and fold repeated logs.'),
+  },
+  cost: {
+    title: t('开发成本规划','Cost planner'),
+    summary: t('估算一次性开销和三种用量下的月费，检查预算。','Estimate upfront and monthly costs against your budget.'),
+  },
+}
+
+const groups = [
+  [t('常用工具','Essentials'), ['rescue','enhance','scope','presets']],
+  [t('需求与设计','Planning & design'), ['interview','decision','polish','cost']],
+  [t('协作与记忆','Collaboration'), ['memory','tokens','team','checkpoint']],
+  [t('检查与交付','Quality & release'), ['audit','acceptance','deploy']],
+]
+const symbols = {
+  interview:'bulb', decision:'steps', polish:'magic', cost:'gauge', memory:'book', tokens:'terminal',
+  team:'flow', checkpoint:'save', audit:'search', acceptance:'check', deploy:'rocket',
 }
 
 const title = t('开发工具箱', 'Coding toolkit')
@@ -59,10 +93,14 @@ function draftFor(id, reset = false) {
     choice: ids.includes(saved?.choice) ? saved.choice : id === 'presets' && isPreset(data.preset) ? data.preset : ids[0],
     selected: Array.isArray(saved?.selected) ? ids.filter(option => saved.selected.includes(option)) : [...(tool.defaults || [])],
     preset: isPreset(saved?.preset) || saved?.preset === 'none' ? saved.preset : 'default',
+    ...Object.fromEntries((tool.controls || []).map(({id,options,initial}) =>
+      [id, typeof saved?.[id] === 'string' && Object.hasOwn(options,saved[id]) ? saved[id] : initial])),
   }
 }
 
 export function clearTools() {
+  clearContext()
+  clearCost()
   drafts.clear()
   for (const id of Object.keys(tools)) {
     try { sessionStorage.removeItem(key + id) } catch { /* Storage unavailable. */ }
@@ -75,13 +113,25 @@ export function clearTools() {
 function landing() {
   return `<header class="kit-intro"><div><h1>${title}</h1>
       <p>${t('从眼前的问题开始，生成一段可以直接交给编程助手的提示词。', 'Start with the problem at hand. Get a prompt you can give your coding agent.')}</p></div>
-      <a href="https://github.com/Iphsiibl/vibecue/blob/main/docs/toolkit${english ? '.en' : ''}.md" target="_blank" rel="noopener noreferrer">${icon('book',17)}${t('看使用示例', 'View examples')}${icon('upRight',14)}</a></header>
-    <div class="kit-grid">${Object.entries(tools).map(([id, tool]) => `
+      <a href="https://github.com/Iphsiibl/vibecue/blob/main/docs/tools${english ? '.en' : ''}.md" target="_blank" rel="noopener noreferrer">${icon('book',17)}${t('看使用示例', 'View examples')}${icon('upRight',14)}</a></header>
+    <div class="kit-filters" role="group" aria-label="${t('按任务筛选','Filter by task')}">
+      <button data-group="all" aria-pressed="true">${t('全部工具','All tools')}<small>${Object.keys(tools).length}</small></button>
+      ${groups.map(([name],i)=>`<button data-group="${i}" aria-pressed="false">${name}</button>`).join('')}
+    </div>
+    <div class="kit-grid" data-section="0">${groups[0][1].map(id => {
+      const tool = tools[id]
+      return `
       <a class="kit-link" href="#${id}">
         <div><h2>${tool.title}</h2><p>${tool.summary}</p>
           <span>${tool.action}${icon('arrow',17)}</span></div>
         <img src="assets/tools/${id}.svg" alt="" width="160" height="144">
-      </a>`).join('')}</div>
+      </a>`}).join('')}</div>
+    ${groups.slice(1).map(([name,ids],i)=>`<section class="kit-section" data-section="${i + 1}">
+      <h2>${name}</h2><div class="kit-grid">${ids.map(id=>`
+        <a href="#${id}" class="kit-row"><span class="badge ${['purple','blue','green'][i]}">${icon(symbols[id],21)}</span>
+          <div><h3>${tools[id].title}</h3><p>${tools[id].summary}</p></div>${icon('arrow',17)}
+        </a>`).join('')}</div>
+    </section>`).join('')}
     <p class="kit-info">${t('提示词在本地生成。任务只保留在当前标签页，请先移除日志中的敏感信息。', 'Prompts are built locally. Drafts stay in this tab. Remove sensitive details from logs before pasting.')}</p>`
 }
 
@@ -107,18 +157,35 @@ function fields(tool) {
     <textarea id="kit-extra" rows="2" placeholder="${tool.extraHint}"></textarea>`
 }
 
+function controls(tool) {
+  if (!tool.controls) return ''
+  return `<div class="kit-selects">${tool.controls.map(({id,label,options})=>`
+    <label class="ctx-select">${label}<select data-control="${id}">
+    ${Object.entries(options).map(([key,text])=>`<option value="${key}">${text}</option>`).join('')}
+    </select></label>`).join('')}</div>`
+}
+
 export function showTools(id) {
   const root = $('#toolkit')
   root.dataset.page = id
   root.onclick = root.oninput = root.onchange = null
   if (id === 'tools') {
     root.innerHTML = landing()
+    root.onclick = event => {
+      const target = event.target.closest('[data-group]')
+      if (!target) return
+      const group = target.dataset.group
+      for (const btn of root.querySelectorAll('[data-group]')) btn.setAttribute('aria-pressed',btn === target)
+      for (const body of root.querySelectorAll('[data-section]')) body.hidden = group !== 'all' && body.dataset.section !== group
+    }
     return
   }
+  if (id === 'memory' || id === 'tokens') return showContext(root,id === 'memory')
+  if (id === 'cost') return showCost(root)
   reload()
   const tool = tools[id]
   const styles = id === 'presets'
-  const diagnose = id === 'rescue'
+  const choicesFirst = !tool.defaults
   let draft = draftFor(id)
   let undo
   let output
@@ -129,9 +196,10 @@ export function showTools(id) {
     <header class="kit-heading"><h1>${tool.title}</h1><p>${tool.summary}</p></header>
     <div class="kit-columns">
       <div class="kit-form">
-        ${diagnose || styles ? options(tool) : ''}
+        ${choicesFirst ? options(tool) : ''}
+        ${controls(tool)}
         ${styles ? '' : fields(tool)}
-        ${diagnose || styles ? '' : options(tool)}
+        ${choicesFirst ? '' : options(tool)}
         ${styles ? '' : presetPicker('kit-preset', draft.preset)}
         <div class="kit-quick">
           <button class="outline" id="kit-jump">${t('查看预览','Preview')}${icon('down',15)}</button>
@@ -172,11 +240,13 @@ export function showTools(id) {
         task.value = draft.task
         extra.value = draft.extra
         preset.value = draft.preset
+        for (const el of root.querySelectorAll('[data-control]')) el.value = draft[el.dataset.control]
       }
       $('#kit-example').hidden = !!(draft.task || draft.extra)
       $('#kit-undo').hidden = !undo
       output = withPreset(tool.build(draft), draft.preset, data.preset)
-      $('#kit-length').textContent = t(output.length + ' 字符 · ' + '已包含填写内容', output.length + ' characters · Includes your inputs')
+      $('#kit-length').textContent = output.length + t(' 字符',' characters') +
+        (draft.task || draft.extra ? t(' · 已包含填写内容',' · Includes your inputs') : '')
     }
     for (const button of root.querySelectorAll('[data-option]')) {
       const key = button.dataset.option
@@ -196,6 +266,13 @@ export function showTools(id) {
     preview.scrollTop = 0
   }
   root.onchange = event => {
+    const {control} = event.target.dataset
+    if (control) {
+      draft[control] = event.target.value
+      update()
+      preview.scrollTop = 0
+      return
+    }
     if (event.target !== preset) return
     draft.preset = preset.value
     update()
