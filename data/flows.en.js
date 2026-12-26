@@ -387,4 +387,42 @@ Show before-and-after evidence and interaction results. Separate measured facts,
       },
     ],
   },
+  {
+    id: 'ui-redesign',
+    title: 'Redesign an existing page',
+    desc: 'Find visual friction in a screenshot or live page, refine the design, and protect existing behavior.',
+    category: '界面设计',
+    tags: ['Frontend polish', 'Screenshot review', 'UI redesign'],
+    example: 'Our order dashboard feels cramped and the filters overpower the orders. Help support staff spot pending orders while preserving sorting, bulk actions, and active filters.',
+    steps: [
+      {
+        title: 'Read the screen',
+        tip: '“It feels cramped” is enough. Share the page or a screenshot and point out what people should notice first.',
+        prompt: `Review the current screen before editing. Describe what draws attention first and second, then compare that order with the main user task. If you can run the page, record the starting view and key behaviors at the same window size. With only a screenshot, flag dimensions and behavior you cannot verify.
+Rank up to three visual problems. For each, identify the location, visible evidence, effect on the task, and a way to tell whether the change worked. For instance, a filter and the main action may look equally prominent because they use the same color.
+List the information, controls, state, and brand details that must survive the redesign. Keep personal taste separate from usability defects.`,
+      },
+      {
+        title: 'Try a local change',
+        tip: 'Pick one detail you want to keep. If you have a reference, point to the specific element you like.',
+        prompt: `Design two alternatives for the highest-impact area using identical copy and data. Keep the layout in one and change type, spacing, and emphasis. In the other, regroup elements or change the reading order to bring the main task forward.
+Compare visual appeal, information density, and effort for users. Recommend one direction and implement a preview of that area. Explain the visible decisions, including the size relationship between headings and body text, spacing within and between groups, and which action gets the accent color.
+Compare before and after at the original dimensions. Record the rules worth reusing and components that might be affected. Keep the preview local to this area.`,
+      },
+      {
+        title: 'Refine the full page',
+        tip: 'After the preview, describe what feels easier and what still looks awkward. You can continue without more feedback.',
+        prompt: `Apply the successful local changes to this page, using feedback to correct anything overdone. Align content edges and separate unrelated groups. Tune line length, line height, paragraph gaps, and heading levels. Keep labels close to their fields.
+Reserve the main accent for priority actions and keep status colors meaningful. Optically align icons with text. Review hover, pressed, focus, disabled, and error states. Remove borders and shadows that add no useful separation.
+Reuse existing styles and components. Preserve data handling, routing, keyboard order, and access to every action. Check nearby screens for unintended global styling changes.`,
+      },
+      {
+        title: 'Retest the redesign',
+        tip: 'Include the original screenshot and one common action. For data-heavy pages, share a sanitized long row.',
+        prompt: `Repeat the original task with the same window, content, and interactions. Revisit each priority issue and show what changed with matching views or measurements. Check that extra spacing has not pushed key controls out of sight or made routine information much harder to reach.
+Try both a narrow screen and a short desktop window. Test long copy, empty results, and error feedback. Recheck affected filters, back navigation, dialogs, keyboard controls, and retained state. Repair regressions from this redesign and retest.
+Deliver a concise comparison, changed files, and unverified cases. If visual preferences still differ, propose one specific change worth comparing next.`,
+      },
+    ],
+  },
 ]
