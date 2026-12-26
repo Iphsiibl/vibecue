@@ -48,9 +48,15 @@ export function openGuide() {
   }
 }
 
+function roundName(round, i) {
+  const task = Array.from(round.task.trim().replace(/\s+/g,' '))
+  const label = task.length ? task.slice(0,40).join('') + (task.length > 40 ? '…' : '') : findItem(round.template).title
+  return t(`第 ${i+1} 轮`, `Round ${i+1}`) + ' · ' + label
+}
+
 function stepMenu(project, round, template) {
   const rounds = project.rounds.map((r,i) =>
-    `<option value="${i}" ${i === project.active ? 'selected' : ''}>${t(`第 ${i+1} 轮`, `Round ${i+1}`)} · ${r.template === 'feature' ? t('功能迭代','Feature') : t('原始任务','Original task')}</option>`).join('')
+    `<option value="${i}" ${i === project.active ? 'selected' : ''}>${esc(roundName(r,i))}</option>`).join('')
   const list = template.steps.map((s,i) => {
     const done = round.done.includes(i)
     return `<button data-step="${i}" ${i === round.index ? 'aria-current="step"' : ''}>
@@ -90,19 +96,20 @@ function editor(round, step, flow) {
   return `<section class="editor">
       <h3>${title}</h3>
       <div class="tip">${icon('bulb',17)}<p>${step.tip}</p></div>
-      <div class="field-head"><label for="task">${t('本轮任务','Task')} <small>${t('选填','Optional')}</small></label>
+      <div class="field-head"><label for="task">${t('想让 AI 做什么？','What should the AI do?')} <small>${t('选填','Optional')}</small></label>
         <button data-action="example" ${round.task ? 'hidden' : ''}>${t('填入示例','Try example')}</button>
       </div>
       <textarea id="task" rows="1" placeholder="${t('描述你想做的事，以及怎样算完成…','Describe your goal and how to verify it…')}">${esc(round.task)}</textarea>
       <details ${extra ? 'open' : ''}>
-        <summary>${icon('down',15)} ${flow ? t('补充约束与交接摘要','Constraints and handoff') : t('补充约束与验收条件','Constraints and acceptance criteria')}</summary>
-        <label for="notes">${t('约束与验收','Constraints and acceptance criteria')}</label>
+        <summary>${icon('down',15)} ${flow ? t('哪些不能改？上一步确认了什么？','What must stay the same? What’s settled?') : t('哪些不能改？怎么检查结果？','What should stay the same? How can I check?')}</summary>
+        <label for="notes">${t('要保留的功能和检查方法','What to keep and how to check it')}</label>
         <textarea id="notes" rows="2" placeholder="${t('哪些行为必须保留？用什么例子验收？','What must keep working? Give one way to verify it.')}">${esc(round.notes)}</textarea>
-        ${flow ? `<label for="handoff">${t('当前步骤的交接摘要','Handoff for this step')}</label>
+        ${flow ? `<label for="handoff">${t('只在这一步补充的信息','Extra context for this step only')}</label>
         <textarea id="handoff" rows="2" placeholder="${t('换对话时，只贴关键决定、文件路径、实测结果和未完成项。','When switching chats, include key decisions, paths, test results, and unfinished work.')}">${esc(round.handoffs[index] || '')}</textarea>` : ''}
       </details>
       <div class="field-head prompt-head"><h4 id="prompt-title">${t('提示词正文','Prompt')}</h4>
         <button data-action="restore" ${changed ? '' : 'hidden'}>${t('恢复原文','Restore original')}</button>
+        <button data-action="preview">${t('预览全文','Preview')}</button>
         <button data-action="edit" aria-expanded="false" aria-controls="body-text">${icon('edit',15)}${t('编辑','Edit')}</button>
       </div>
       <div id="reading" aria-labelledby="prompt-title">${paragraphs(prompt.trim() || step.prompt)}</div>
@@ -160,8 +167,10 @@ function download(item, project) {
 export function openWorkspace(item) {
   const project = projectFor(item.id)
   const flow = !!item.steps
+  let undoStep
   function refresh() {
     const round = project.rounds[project.active]
+    if (round !== undoStep?.round) undoStep = null
     const template = findItem(round.template)
     const step = flow ? template.steps[round.index] : template
     const remaining = flow && template.steps.length - round.done.length
@@ -178,13 +187,30 @@ export function openWorkspace(item) {
         ${flow ? stepMenu(project, round, template) : ''}
         ${step ? editor(round, step, flow) : completed(round, template)}
       </div>
+      <div id="after-copy" role="status" hidden></div>
       <footer class="panel-foot">
         ${flow ? `<button class="text-btn" data-action="all">${icon('copy',16)}${t('复制整套','Copy all')}</button>` : `<button class="text-btn" data-action="reset">${t('重置内容','Reset')}</button>`}
         ${flow && step ? `<button class="outline" data-action="next">${remaining === 0 ? t('查看总结', 'Summary') : remaining === 1 && !round.done.includes(round.index) ? t('完成本轮', 'Finish round') : t('完成并继续', 'Mark done')} ${icon('arrow',16)}</button>` : ''}
         ${step ? `<button class="primary" data-action="copy">${icon('copy',17)}${flow ? t('复制当前步骤', 'Copy step') : t('复制提示词', 'Copy prompt')}</button>` :
           `<button class="outline" data-action="download">${icon('save',17)}${t('导出记录','Export')}</button>`}
       </footer>`)
+    if (undoStep) {
+      const heading = panel.querySelector('.editor h3, .finished h3')
+      heading.insertAdjacentHTML('afterend',`<button class="undo-step" data-action="undo-step">${t('撤销完成','Undo')}</button>`)
+    }
     panel.querySelector('[aria-current=step]')?.scrollIntoView({block:'nearest',inline:'nearest'})
+
+    const status = $('#after-copy')
+    function copyPrompt(whole) {
+      copy(compose(round,whole,data.preset), '', () => {
+        const pasted = t('已复制。粘贴到 Codex 或 Cursor 的对话里发送。','Copied. Paste into a chat in Codex or Cursor and send.')
+        const next = flow && !whole ? t('确认结果符合这一步，再点「',' Check the result before selecting ') +
+          panel.querySelector('[data-action=next]')?.textContent.trim() + t('」。','.') : ''
+        status.textContent = pasted + next
+        status.hidden = false
+        return false
+      })
+    }
 
     panel.onchange = event => {
       if (event.target.id === 'rounds') {
@@ -194,12 +220,14 @@ export function openWorkspace(item) {
     }
     panel.oninput = event => {
       const {id, value} = event.target
+      status.hidden = true
       if (id === 'round-preset') {
         round.preset = value
         $('#round-instruction').textContent = presetText(value, data.preset)
       }
       if (id === 'task') {
         round.task = value
+        if (flow) $('#rounds').selectedOptions[0].textContent = roundName(round,project.active)
         $('[data-action=example]').hidden = !!value
       }
       if (id === 'notes') round.notes = value
@@ -217,13 +245,23 @@ export function openWorkspace(item) {
       if (!button) return
       const { step: index, action } = button.dataset
       if (index !== undefined) {
+        undoStep = null
         round.index = Number(index)
         refresh()
         return
       }
       switch (action) {
-        case 'copy': copy(compose(round,false,data.preset), flow ? t('当前步骤已复制', 'Step copied') : t('提示词已复制', 'Prompt copied')); break
-        case 'all': copy(compose(round,true,data.preset), t('已复制整套工作流', 'Workflow copied')); break
+        case 'copy': copyPrompt(false); break
+        case 'all': copyPrompt(true); break
+        case 'preview': {
+          const dialog = utility(t('即将复制的完整内容','Full prompt to copy'),
+            `<div class="full-preview" tabindex="0">${esc(compose(round,false,data.preset))}</div>
+            <div class="buttons"><button id="back-to-edit" class="text-btn">${t('返回编辑','Back to edit')}</button>
+            <button id="copy-preview" class="primary">${icon('copy',16)}${t('复制全文','Copy prompt')}</button></div>`)
+          $('#back-to-edit').onclick = () => dialog.close()
+          $('#copy-preview').onclick = () => { dialog.close(); copyPrompt(false) }
+          break
+        }
         case 'download': download(item,project); break
         case 'link': copy(siteLink('#' + template.id), t('模板链接已复制，不含个人内容', 'Template link copied without your inputs')); break
         case 'example':
@@ -248,7 +286,17 @@ export function openWorkspace(item) {
           delete round[editKey]?.[round.index]
           refresh()
           break
-        case 'next': finishStep(round); refresh(); break
+        case 'next':
+          undoStep = {round, done: [...round.done], index: round.index}
+          finishStep(round)
+          refresh()
+          break
+        case 'undo-step':
+          round.done = undoStep.done
+          round.index = undoStep.index
+          undoStep = null
+          refresh()
+          break
         case 'iteration': case 'fresh':
           startRound(item,project,round,action === 'iteration',refresh)
           break
