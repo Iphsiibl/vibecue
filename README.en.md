@@ -28,7 +28,7 @@
 
 **Try a task** · [Build an MVP](https://iphsiibl.github.io/vibecue/?lang=en#mvp) · [Fix a bug](https://iphsiibl.github.io/vibecue/?lang=en#debug) · [Add a feature](https://iphsiibl.github.io/vibecue/?lang=en#feature) · [Hand off a chat](https://iphsiibl.github.io/vibecue/?lang=en#single-handoff)
 
-Choose from **12 workflows, 49 development steps, and 32 standalone prompts**. Select **Try example** and paste the current step into Codex, Claude Code, Cursor, or your preferred coding assistant. Prefer to work offline? [Download the bilingual Markdown collection](https://github.com/Iphsiibl/vibecue/releases/latest).
+Choose from **15 tools, 12 workflows, 49 development steps, and 32 standalone prompts**. Select **Try example** and paste the current step into Codex, Claude Code, Cursor, or your preferred coding assistant. Prefer to work offline? [Download the bilingual Markdown collection](https://github.com/Iphsiibl/vibecue/releases/latest).
 
 VibeCue runs in your browser without an account or API key. The [default site](https://iphsiibl.github.io/vibecue/) opens in Simplified Chinese. Use [the English link](https://iphsiibl.github.io/vibecue/?lang=en) with `?lang=en` or switch languages in the header or inside a prompt. Progress carries over, and your task, constraints, and handoff notes stay exactly as you typed them. VibeCue saves your edits to the English and Chinese prompt text separately.
 
@@ -44,6 +44,18 @@ VibeCue runs in your browser without an account or API key. The [default site](h
 [Open the toolkit](https://iphsiibl.github.io/vibecue/?lang=en#tools) · [Follow one feature from first request to debugging](docs/toolkit.en.md) · [Product roadmap](ROADMAP.en.md)
 
 Try an example or write your own task. The toolkit assembles instructions locally and keeps your drafts in this tab. Choose a preset for tools, web design, or prompt details. **Copy original** always copies the unchanged template.
+
+### Explore all 15 tools
+
+| What you need | Open a tool |
+| --- | --- |
+| Plan a product | [Product interview](https://iphsiibl.github.io/vibecue/?lang=en#interview) · [Tech decisions](https://iphsiibl.github.io/vibecue/?lang=en#decision) · [UI polish](https://iphsiibl.github.io/vibecue/?lang=en#polish) · [Cost planner](https://iphsiibl.github.io/vibecue/?lang=en#cost) |
+| Pick up a project | [Project memory](https://iphsiibl.github.io/vibecue/?lang=en#memory) · [Token optimizer](https://iphsiibl.github.io/vibecue/?lang=en#tokens) · [Agent teams](https://iphsiibl.github.io/vibecue/?lang=en#team) · [Git checkpoints](https://iphsiibl.github.io/vibecue/?lang=en#checkpoint) |
+| Verify and ship | [Project health](https://iphsiibl.github.io/vibecue/?lang=en#audit) · [Acceptance checks](https://iphsiibl.github.io/vibecue/?lang=en#acceptance) · [Deployment guide](https://iphsiibl.github.io/vibecue/?lang=en#deploy) |
+
+**Returning to a project?** Open [Projects](https://iphsiibl.github.io/vibecue/?lang=en#projects) to import a previous task or a snapshot you explicitly saved in this browser. Download JSON to resume on a different device, or export a focused Markdown file for your agent. See [all 15 tools in action](docs/tools.en.md), including log compression and a three-scenario cost estimate.
+
+The tools prepare instructions for your coding agent. They do not run Git commands, change your project, or deploy it. The cost planner uses your own rates, with fictional data in the example.
 
 ## Want a better-looking page, but unsure what to change?
 
@@ -184,6 +196,7 @@ python -m pip install playwright
 python -m playwright install chromium
 python tests/browser.py
 python tests/toolkit_browser.py
+python tests/roadmap_browser.py
 ```
 
 The tests use isolated sessions and a mock clipboard to check language switching, saved drafts, copied text, handoffs, persistence across reloads, exports, and clearing records. See the [playbook](docs/playbook.en.md) for more examples and the reasoning behind the prompts.
