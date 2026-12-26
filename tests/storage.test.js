@@ -14,6 +14,21 @@ function browser() {
   return { tab, warnings, storage, items }
 }
 
+test('浏览器默认预设与每轮选择分别保存，在其他标签写入收藏后仍保留，清除时一起移除', () => {
+  const {tab} = browser()
+  const a = tab(), b = tab()
+  a.data.preset = 'lean'
+  a.projectFor('mvp').rounds[0].preset = 'none'
+  assert.ok(a.save())
+  b.data.saved.push('debug')
+  assert.ok(b.save())
+  const restored = tab()
+  assert.equal(restored.data.preset, 'lean')
+  assert.equal(restored.data.work.mvp.rounds[0].preset, 'none')
+  assert.ok(restored.clearData())
+  assert.equal(tab().data.preset, '')
+})
+
 test('不同页面编辑不同模板时保留两边的正文、使用顺序和收藏变动', () => {
   const { tab, warnings } = browser()
   const a = tab()

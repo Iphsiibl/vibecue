@@ -1,8 +1,9 @@
 import { t } from './i18n.js'
 import { findItem, newRound } from './library.js'
+import { isPreset } from './data/presets.js'
 
 const key = 'vibecue.local.v1'
-const empty = () => ({ saved: [], recent: [], view: 'grid', work: {}, generation: 0 })
+const empty = () => ({ saved: [], recent: [], view: 'grid', work: {}, generation: 0, preset: '' })
 
 function read(raw) {
   const data = empty()
@@ -10,6 +11,7 @@ function read(raw) {
   const value = JSON.parse(raw)
   data.generation = value.generation ?? 0
   data.view = value.view === 'list' ? 'list' : 'grid'
+  if (isPreset(value.preset)) data.preset = value.preset
   for (const list of ['saved', 'recent']) data[list] = value[list].filter(findItem)
   for (const [id, project] of Object.entries(value.work)) {
     if (!findItem(id) || !project?.rounds?.[project.active]) continue
@@ -41,6 +43,7 @@ function merge(base, local, latest, active) {
   return {
     ...latest, work,
     view: local.view === base.view ? latest.view : local.view,
+    preset: local.preset === base.preset ? latest.preset : local.preset,
     saved: [...new Set([...added, ...kept])],
   }
 }
@@ -99,7 +102,7 @@ export function createStore(storage, warn) {
   }
 
   return {
-    data, projectFor, save,
+    data, projectFor, save, reload,
     remember: id => save({ active: id, recent: id }),
     clearData: () => save({ clear: true }),
   }

@@ -3,6 +3,7 @@ import { singles } from './data/singles.js'
 import { flows as enFlows } from './data/flows.en.js'
 import { singles as enSingles } from './data/singles.en.js'
 import { t, categoryLabel, locale } from './i18n.js'
+import { withPreset } from './data/presets.js'
 
 export const library = t([...flows, ...singles], [...enFlows, ...enSingles])
 export const findItem = id => library.find(item => item.id === id)
@@ -47,7 +48,7 @@ export function finishStep(round) {
 // Progress and user context belong to the task. Custom prompt wording belongs to a language.
 export const editKey = t('edits', 'editsEn')
 
-export function compose(round, whole = false) {
+export function compose(round, whole = false, defaultPreset = '') {
   const item = findItem(round.template)
   const parts = [
     round.task.trim() && t('本轮任务：', 'Task: ') + round.task.trim(),
@@ -66,14 +67,14 @@ export function compose(round, whole = false) {
   } else {
     parts.push(stepText(item.steps?.[round.index] || item, round.index))
   }
-  return parts.filter(Boolean).join('\n\n')
+  return withPreset(parts.filter(Boolean).join('\n\n'), round.preset, defaultPreset)
 }
 
-export function exportRounds(item, rounds) {
+export function exportRounds(item, rounds, defaultPreset = '') {
   return ['# ' + item.title, ...rounds.map((round, i) => {
     const template = findItem(round.template)
     const progress = template.steps?.map((s, j) => `- [${round.done.includes(j) ? 'x' : ' '}] ${s.title}`).join('\n')
-    return [`## ${t('第 ' + (i+1) + ' 轮', 'Round ' + (i+1))} · ${template.title}`, progress, compose(round, true)]
+    return [`## ${t('第 ' + (i+1) + ' 轮', 'Round ' + (i+1))} · ${template.title}`, progress, compose(round, true, defaultPreset)]
       .filter(Boolean).join('\n\n')
   })].join('\n\n')
 }

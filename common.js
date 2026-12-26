@@ -18,7 +18,7 @@ export function notify(message) {
 
 // Show storage warnings after any dialog re-render triggered by the same event.
 const store = createStore(() => localStorage, message => queueMicrotask(() => notify(message)))
-export const { data, clearData, remember, projectFor } = store
+export const { data, clearData, remember, projectFor, reload } = store
 export const save = () => store.save({ active: location.hash.slice(1) })
 
 export function bookmark(item) {
