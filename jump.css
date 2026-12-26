@@ -15,7 +15,15 @@
 #jump select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0 }
 #jump label:focus-within { outline: 3px solid #ffac89; outline-offset: 2px; border-radius: 5px }
 #jump > :hover { color: var(--strong) }
+#suggest {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; margin-bottom: 32px;
+  padding: 16px 24px; border-radius: 15px; background: #fff6f0; color: #825239; font-size: 14px;
+}
+#suggest a { display: flex; align-items: center; gap: 8px; color: #ad360a; font-weight: 600; min-height: 36px }
+#suggest a:hover { text-decoration: underline; text-underline-offset: 5px }
 @media (max-width: 740px) {
+  #suggest { padding: 16px 20px; gap: 4px; align-items: stretch; flex-direction: column; margin-bottom: 24px }
+  #suggest a { min-height: 42px; justify-content: space-between }
   #jump { margin-top: 6px; font-size: 13px }
   #jump > * { min-height: 42px }
   #jump select { font-size: 16px }

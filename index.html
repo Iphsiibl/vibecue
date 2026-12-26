@@ -55,7 +55,7 @@
         <p id="intro-text" data-en="Describe your idea, copy a prompt, then paste it into your coding assistant.">用一句话描述需求，复制提示词，发给你的 AI 编程助手。</p>
         <div class="search">
           <i data-icon="search" data-size="21"></i>
-          <input id="search" type="search" aria-label="搜索工作流、提示词或关键词" data-en-label="Search workflows, prompts, or keywords" autocomplete="off" placeholder="搜索工作流、提示词或关键词...">
+          <input id="search" type="search" aria-label="搜索工具、工作流和提示词" data-en-label="Search tools, workflows and prompts" autocomplete="off" placeholder="搜索工具或问题，如「网页不好看」">
           <kbd>/</kbd>
           <button class="quiet" id="clear" aria-label="清空搜索" data-en-label="Clear search" hidden><i data-icon="close"></i></button>
         </div>
@@ -63,6 +63,7 @@
       </div>
       <img class="factory" src="assets/factory.webp" fetchpriority="high" alt="一座把想法加工成代码的小工厂" width="1854" height="848">
     </section>
+    <div id="suggest" aria-live="polite" hidden></div>
     <section id="toolkit" hidden></section>
     <section id="designer" hidden></section>
     <section class="catalog" aria-label="提示词目录" data-en-label="Prompt library">

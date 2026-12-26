@@ -6,6 +6,7 @@ import { openWorkspace, openGuide, openFirst } from './workspace.js'
 import { showDesigner } from './design.js'
 import { isToolPage, showTools } from './toolkit.js'
 import { setupJump, refreshJump } from './jump.js'
+import { suggestions } from './finder.js'
 
 setupLanguage()
 setupJump()
@@ -20,6 +21,8 @@ const pages = {
 const panel = $('#panel')
 const results = $('#results')
 const search = $('#search')
+const suggest = $('#suggest')
+let kindBeforeSearch
 all('[data-icon]').forEach(el => { el.outerHTML = icon(el.dataset.icon, el.dataset.size) })
 
 function card(item) {
@@ -52,6 +55,11 @@ function render(chooseKind = false) {
   refreshJump()
   const design = state.page === 'design'
   const selected = selectItems(design ? {...state, page:'library'} : state, data)
+  const shortcuts = state.page === 'library' ? suggestions(state.query) : []
+  suggest.hidden = !shortcuts.length
+  suggest.innerHTML = shortcuts.length ? `<span>${t('试试看','Try this')}</span>` +
+    shortcuts.map(({id,title}) => `<a href="#${id}">${title}${icon('arrow',15)}</a>`).join('') : ''
+  $('.catalog').hidden = !!shortcuts.length && !selected.length && state.category === '全部'
   $('.design-entry').hidden = design || state.category !== '界面设计'
   const grouped = { flows: selected.filter(i => i.steps), singles: selected.filter(i => !i.steps) }
   if (chooseKind && !grouped[state.kind].length && selected.length) {
@@ -86,6 +94,8 @@ function render(chooseKind = false) {
 }
 
 function reset() {
+  if (kindBeforeSearch && state.page !== 'design') state.kind = kindBeforeSearch
+  kindBeforeSearch = null
   state.query = search.value = ''
   state.category = state.page === 'design' ? '界面设计' : '全部'
   state.sort = $('#sort').value = 'default'
@@ -93,12 +103,29 @@ function reset() {
 }
 
 $('#filters').innerHTML = categories.map(c => `<button data-category="${c}">${categoryLabel(c)}</button>`).join('')
-search.oninput = () => { state.query = search.value; render(true) }
+search.oninput = () => {
+  if (!state.query && search.value) kindBeforeSearch = state.kind
+  if (!search.value && kindBeforeSearch) {
+    state.kind = kindBeforeSearch
+    kindBeforeSearch = null
+  }
+  state.query = search.value
+  render(true)
+}
+search.onkeydown = event => {
+  if (event.isComposing || event.keyCode === 229) return
+  if (event.key === 'Enter' && !suggest.hidden) suggest.querySelector('a')?.click()
+  if (event.key === 'Escape' && search.value) $('#clear').click()
+}
 $('#clear').onclick = () => { search.value = ''; search.oninput(); search.focus() }
 $('#sort').onchange = e => { state.sort = e.target.value; render() }
 for (const el of all('[data-view]')) el.onclick = () => { data.view = el.dataset.view; save(); render() }
 for (const el of all('[data-category]')) el.onclick = () => { state.category = el.dataset.category; render(true) }
-for (const el of all('[data-kind]')) el.onclick = () => { state.kind = el.dataset.kind; render() }
+for (const el of all('[data-kind]')) el.onclick = () => {
+  state.kind = el.dataset.kind
+  if (state.query) kindBeforeSearch = state.kind
+  render()
+}
 
 document.addEventListener('keydown', event => {
   if (event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey &&
@@ -154,6 +181,10 @@ function route() {
   }
   const design = page === 'design'
   $('.hero').hidden = design || kit
+  suggest.hidden = true
+  search.placeholder = page === 'library'
+    ? t('搜索工具或问题，如「网页不好看」','Search tools or describe a problem…')
+    : t('搜索工作流或提示词','Search workflows or prompts…')
   $('.catalog').hidden = kit
   $('#toolkit').hidden = !kit
   $('#filters').hidden = design
