@@ -2,6 +2,7 @@ import { t, siteLink, english } from './i18n.js'
 import { $, badge, bookmark, clearData, copy, escapeText as esc, notify, projectFor, remember, save, utility } from './common.js'
 import { compose, editKey, exportRounds, findItem, finishStep, newRound } from './library.js'
 import { icon } from './icons.js'
+import { clearDesign } from './design.js'
 
 const panel = $('#panel')
 const closeButton = `<button class="quiet locale" data-language aria-label="${t('Switch to English','切换到简体中文')}">${t('EN','中')}</button><button class="quiet" data-action="close" aria-label="${t('关闭','Close')}">${icon('close', 22)}</button>`
@@ -42,6 +43,7 @@ export function openGuide() {
     $('#cancel').onclick = () => dialog.close()
     $('#confirm').onclick = () => {
       if (!clearData()) return
+      clearDesign()
       dialog.close()
       panel.close()
       notify(t('已清除本地记录', 'Local data cleared'))

@@ -3,12 +3,14 @@ import { icon } from './icons.js'
 import { findItem, categories, selectItems } from './library.js'
 import { $, badge, bookmark, copy, data, notify, remember, save } from './common.js'
 import { openWorkspace, openGuide } from './workspace.js'
+import { showDesigner } from './design.js'
 
 setupLanguage()
 const all = selector => document.querySelectorAll(selector)
 const state = { page: 'library', kind: 'flows', category: '全部', query: '', sort: 'default' }
 const pages = {
   library: [$('h1').innerHTML, $('#intro-text').textContent, t('推荐排序', 'Recommended')],
+  design: ['', '', t('推荐排序', 'Recommended')],
   saved: [t('我的收藏', 'Saved'), t('把常用的工作流和提示词放在这里，随时回来继续。', 'Keep your favorite workflows and prompts close at hand.'), t('最近收藏', 'Recently saved')],
   recent: [t('最近使用', 'Recent'), t('查看最近用过的提示词，或从上次停下的步骤继续。', 'Revisit a prompt or pick up where you left off.'), t('最近使用', 'Recent')],
 }
@@ -42,7 +44,9 @@ function card(item) {
 }
 
 function render(chooseKind = false) {
-  const selected = selectItems(state, data)
+  const design = state.page === 'design'
+  const selected = selectItems(design ? {...state, page:'library'} : state, data)
+  $('.design-entry').hidden = design || state.category !== '界面设计'
   const grouped = { flows: selected.filter(i => i.steps), singles: selected.filter(i => !i.steps) }
   if (chooseKind && !grouped[state.kind].length && selected.length) {
     state.kind = grouped.flows.length ? 'flows' : 'singles'
@@ -77,7 +81,7 @@ function render(chooseKind = false) {
 
 function reset() {
   state.query = search.value = ''
-  state.category = '全部'
+  state.category = state.page === 'design' ? '界面设计' : '全部'
   state.sort = $('#sort').value = 'default'
   render(true)
 }
@@ -92,7 +96,7 @@ for (const el of all('[data-kind]')) el.onclick = () => { state.kind = el.datase
 
 document.addEventListener('keydown', event => {
   if (event.key === '/' && !event.metaKey && !event.ctrlKey && !event.altKey &&
-    !$('dialog[open]') && document.activeElement !== search) {
+    state.page !== 'design' && !$('dialog[open]') && document.activeElement !== search) {
     event.preventDefault()
     search.focus()
   }
@@ -134,9 +138,18 @@ function route() {
   }
   if (panel.open) panel.close()
   const page = Object.hasOwn(pages, hash) ? hash : 'library'
+  if (page !== state.page) window.scrollTo(0, 0)
   state.page = page
   const [title, desc, order] = pages[page]
-  $('h1').innerHTML = title
+  const design = page === 'design'
+  $('.hero').hidden = design
+  $('#filters').hidden = design
+  $('#designer').hidden = !design
+  if (design) {
+    showDesigner()
+    state.kind = 'flows'
+  }
+  $('.hero h1').innerHTML = title
   $('#intro-text').textContent = desc
   $('#sort').options[0].textContent = order
   $('#sort').options[2].hidden = page === 'recent'
