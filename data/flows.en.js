@@ -3,32 +3,32 @@ export const flows = [
   {
     id: 'mvp',
     title: 'Build an MVP from scratch',
-    desc: 'Turn an idea into a working first release. Test the core task and decide what comes next.',
+    desc: 'Build a working first version (MVP). Define the scope and plan in steps one and two, build in step three, then try it yourself.',
     category: '新建项目',
     tags: ['Requirements', 'Prototype', 'MVP'],
     example: 'Build a local income tracker for freelancers. Enter an amount and a client, see monthly totals, and keep the records after a refresh.',
     steps: [
       {
         title: 'Define the scope',
-        tip: 'Describe who will use it, when, and the one thing they need to accomplish. The tech stack can wait.',
-        prompt: `Narrow this idea to a first release one person can try in a few minutes. Hold off on coding.
+        tip: 'Say who needs to do what. For example, “I want to log payments and see this month’s total.” You can start without an existing project.',
+        prompt: `Narrow this idea to a first version one person can try in minutes. If I haven’t shared an idea, ask what problem I want to solve and wait for my answer. Hold off on coding.
 Describe the user, trigger, and observable outcome in one sentence. Map the shortest path to that outcome. Separate essentials from work that can wait for the next release.
 Give three acceptance examples covering normal use, no data, and a user mistake. Specify the starting state, action, and expected result for each.
 Ask up to two questions only if the answers would change the core flow or how data is saved. Label other assumptions and finish with a short scope checklist.`,
       },
       {
         title: 'Choose an approach',
-        tip: 'Include the scope and acceptance examples. For an existing project, add the entry point or start command.',
-        prompt: `Plan the shortest path from input to result within the agreed scope. Read only the project guidance, dependency list, and relevant entry points. For an empty project, choose a low-maintenance approach suited to the target environment.
+        tip: 'Stay in the same chat. Say whether you want to use a phone, computer, or browser. Your assistant can choose the technology.',
+        prompt: `Plan the shortest path from input to result. For an existing project, inspect only the instructions, dependencies, and relevant entry points. For a new project, choose an approach that is easy to try on the target device and maintain. Tell me what I need to prepare.
 Trace how one input gets validated, stored, and displayed. Identify the decision most likely to cause rework and the cheapest way to test it.
 Propose two or three small changes in order. Name the files, visible outcome, and verification method for each. Reuse existing components and dependencies where possible and justify additions. Deliver the plan before editing any files.`,
       },
       {
         title: 'Build the core flow',
-        tip: 'Use this once the plan looks feasible. Include a realistic input with sensitive details removed.',
-        prompt: `Implement the main use case from the agreed plan. Inspect the working tree first and preserve uncommitted work. Test the riskiest assumption early. Trace one concrete input through the UI, business rules, and actual data destination.
+        tip: 'Coding starts here. Open an empty folder in your coding assistant for a new project, or open the original folder for an existing one.',
+        prompt: `Implement the agreed plan. Inspect the target folder and preserve existing work. In an empty folder, create the minimum files needed to run the project. If you lack file access, tell me which folder to open or provide complete files with instructions for saving and running them. Test the riskiest assumption first, then trace one input through the UI, business rules, and actual data destination.
 Edit only files needed for this path. If an external service needs a mock, isolate it at the call boundary. Mark what remains disconnected and keep mock results separate from live verification.
-Start the project and complete the core task. Report only the start command, sample input, observed output, and any gaps. If you cannot run it, explain why and give the shortest steps to verify it.`,
+Launch the project and complete the core task. Give me the address or file to open, where to click, a sample input, and the expected result. For commands, specify the working folder. Distinguish observed results from untested steps and explain how to proceed if blocked.`,
       },
       {
         title: 'Cover edge cases',
@@ -40,7 +40,7 @@ Rerun affected checks. Return a compact checklist of observed results, evidence 
       {
         title: 'Plan the next release',
         tip: 'Try it yourself. If you saw a first-time user get stuck, describe what happened.',
-        prompt: `Review the first release as a new user. Follow the instructions to launch it and complete one core task with isolated test data. Keep existing user data intact. Fill any gaps in the existing setup, trial, or data storage instructions.
+        prompt: `Review the first release as a new user. Follow the instructions to launch it and complete one core task with isolated test data. Keep existing user data intact. Document how to launch, try, save data, and reopen the project. Create a short README if there are no instructions.
 Summarize what works, what remains blocked, and what is unverified, with brief evidence. If feedback is available, choose one change that directly improves the core task. Write a follow-up request with current and desired behavior, what must stay intact, and one acceptance example.
 If no feedback exists, suggest one concrete observation to make during a trial. Never invent feedback. Leave implementation for the next round.`,
       },
@@ -56,28 +56,28 @@ If no feedback exists, suggest one concrete observation to make during a trial. 
     steps: [
       {
         title: 'Define the change',
-        tip: 'Describe what happens today, what should change, and one behavior you need to preserve.',
-        prompt: `Translate this request into specific changes to existing behavior. Check the relevant page or entry point and nearby tests for similar cases. Label anything you cannot verify as an assumption.
+        tip: 'Open the original project in your coding assistant. Name the screen, describe the current steps and desired change, and give one example that must still work.',
+        prompt: `Translate the request into specific changes to existing behavior. Inspect the page or entry point and related tests. Without project access, work from my description or screenshots and tell me what to open next. Do not create a replacement app. Label unverified assumptions.
 Make a three-row before-and-after comparison for the new use case, an existing use case, and one edge case. Use concrete inputs and outputs. If the new and old rules conflict, identify the decision I need to make.
 Leave the code untouched. Finish with what changes, what stays the same, and what is outside this task.`,
       },
       {
         title: 'Trace the impact',
-        tip: 'Include the behavior comparison and the path to a similar feature if you know one.',
-        prompt: `Trace one real action from its entry point through state updates, data reads and writes, and rendering. Search by symbol and expand only the definitions and callers that affect a decision.
+        tip: 'Describe how you normally reach the feature. Let the assistant locate the files and trace what might be affected.',
+        prompt: `Check that you can inspect the original project. If access is missing, tell me how to open it or share the files you need before naming change locations. Trace one action from the entry point through data reads, writes, and rendering. Read only code relevant to the decision.
 Name the key files and functions, similar code to reuse, the smallest change points, and existing entry points at risk. If an interface or storage format changes, explain how older data and callers will keep working.
 Order the plan by dependency. Provide one check per change and flag modules that can stay untouched. Do not edit code yet.`,
       },
       {
         title: 'Add the feature',
-        tip: 'Include the affected areas and examples. For data migrations, establish compatibility and recovery steps first.',
+        tip: 'Start coding once the scope is clear. If old records must still work, share one example with personal details removed.',
         prompt: `Implement the agreed behavior and plan. Review outstanding edits and record the baseline for the most relevant existing tests. Add a case for the new behavior using current test tools and confirm it fails for the expected reason before changing the implementation. If there is no harness, document repeatable manual steps and the baseline.
 Follow the surrounding code and make the smallest change that passes the new case. Preserve public interfaces and defaults for older data. Skip unrelated moves, formatting changes, and new frameworks.
-Rerun new and existing cases. Report only behavior changes, key files, and observed results. If a scope conflict emerges, preserve completed work and explain the conflict and options.`,
+Rerun new and existing cases. Give me a starting point, steps to try, and observed results. Before migrating existing data or expanding scope, explain the impact, compatibility plan, and recovery steps. Wait for my approval.`,
       },
       {
         title: 'Check for regressions',
-        tip: 'Attach the changed files or diff. List any new ideas separately at the end.',
+        tip: 'Try the new feature, then repeat the original action. Tell your assistant what surprised you and list new ideas separately.',
         prompt: `Review this change against the new, existing, and edge cases. Test old and new features together, then check state after undoing or retrying an action. Exercise at least one other caller of shared logic.
 For a regression introduced here, capture a reproducible example, apply a focused fix, and retest. Record pre-existing issues separately. Update affected usage instructions following project conventions.
 Deliver a short acceptance report with passed, failed, and skipped checks. Turn extra requests into a separate follow-up task that preserves the constraints just verified. Keep those requests outside this change.`,
@@ -94,31 +94,31 @@ Deliver a short acceptance report with passed, failed, and skipped checks. Turn 
     steps: [
       {
         title: 'Reproduce the bug',
-        tip: 'Share expected and actual results, the environment, and minimal steps. Remove tokens and personal data from logs.',
-        prompt: `Try to reproduce the failure before editing application logic. Capture the trigger, shortest steps, expected result, and actual result. Read only relevant error excerpts and entry points. Use isolated test data to avoid real charges, emails, or production writes.
+        tip: 'Start with what you clicked, what you expected, and what happened. A screenshot helps. Hide names, account details, and keys first.',
+        prompt: `Try to reproduce the problem before changing application logic. Capture the trigger, shortest steps, and expected and actual results. If the project is unavailable or details are missing, tell me what to open or which step to describe. Inspect only relevant errors and entry points. Use isolated test data to avoid real charges, emails, or production writes.
 Find a working control case that differs by just one condition if possible. For intermittent failures, count both attempts and failures.
-Give a command or steps I can replay and the results you observed. If the bug does not reproduce, specify the smallest missing detail or next observation point. Keep hypotheses separate from confirmed causes.`,
+Give me steps I can repeat and the results you observed. If the issue does not recur, tell me where to look and which message to capture next time. Leave the cause open.`,
       },
       {
         title: 'Isolate the cause',
-        tip: 'Include failing and passing inputs, or the first relevant stack trace and how often it occurs.',
+        tip: 'If it only happens sometimes, describe one success, one failure, and anything you did differently. You do not need to read the code.',
         prompt: `Trace the reproduction to the first point where the data diverges from expectations. Compare the failing and working paths there. Propose up to two explanations and an observation that would rule out each one.
 Run the cheapest experiment that best distinguishes them first. Keep temporary instrumentation in the test environment and remove any logging added for this investigation. Show only evidence that affects the conclusion.
 Identify the trigger, earliest fault, how it reaches the user, and the rule a fix must restore. If evidence is insufficient, state what to capture next. Leave the implementation unchanged.`,
       },
       {
         title: 'Apply a focused fix',
-        tip: 'Use this once evidence supports the cause. Include the failing steps and the rule the fix must restore.',
+        tip: 'Use this after the assistant has evidence for the cause. If the cause is still unclear, try the previous step’s suggested check first.',
         prompt: `Check that repeatable evidence supports the diagnosis. If the cause is uncertain, stop after an experiment that distinguishes the hypotheses. Avoid speculative fixes.
 Turn the minimal reproduction into a regression test and confirm the old implementation fails for this reason. Without suitable tooling, keep a repeatable script or manual record. Fix the earliest violation of the rule while preserving normal behavior and error handling. Avoid hiding the problem with fixed delays, swallowed exceptions, or disabled checks.
 Run the original failure and working control. Report before-and-after results, the change location, and why similar inputs should now work.`,
       },
       {
         title: 'Verify the fix',
-        tip: 'Share the diff and test results. For intermittent issues, keep the same network or timing conditions.',
+        tip: 'Repeat the original actions. For intermittent issues, try several times and note how many attempts still fail.',
         prompt: `Review the patch as a maintainer seeing it for the first time. Replay the original conditions, vary one nearby input or condition, then exercise another normal path through shared code. For intermittent issues, report failures and attempts before and after under comparable conditions. One successful run is inconclusive.
 Check for leftover logs, debug flags, and unrelated edits. Verify that the regression test catches the original fault. Resolve only omissions introduced in this change.
-Return a brief issue update covering reproduction, cause, fix, verification evidence, and residual risk. If failures remain, identify the smallest starting point for further investigation.`,
+Explain the cause and fix in everyday terms. Include steps I can repeat, expected results, observed evidence, and remaining risks. If the issue persists, identify the most useful next check.`,
       },
     ],
   },
