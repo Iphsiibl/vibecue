@@ -16,6 +16,9 @@ dialog header, .panel-foot, .buttons, .field-head, .meta, .guide-links, .step-ca
 dialog h2 { font-size: 20px; font-weight: 650; line-height: 1.4 }
 dialog h3 { font-size: 18px }
 .panel-top [data-action=close] { margin-left: 9px }
+.panel-top .locale { font-size: 13px; font-weight: 600 }
+:lang(en) .step-menu button { text-align: left; line-height: 1.34; padding-inline: 8px }
+:lang(en) .step-menu span { flex-shrink: 0 }
 .work-area { display: flex; min-height: 0; overflow: hidden }
 aside {
   background: #fafafc; border-right: 1px solid var(--line); padding: 24px 17px 20px;
@@ -96,6 +99,9 @@ details label, form label { margin: 14px 0 7px }
   bottom: 30px; left: 50%; transform: translateX(-50%); font-size: 14px; box-shadow: 0 5px 22px #0002;
 }
 @media (max-width: 740px) {
+  :lang(en) .panel-name p { display: none }
+  :lang(en) .side-actions button { font-size: 11px }
+  :lang(en) .panel-top { padding-inline: 12px }
   dialog, .single, .guide { border-radius: 16px; max-height: 95dvh }
   dialog[open] { max-height: 94dvh }
   .panel-top { padding: 14px 13px 14px 17px; gap: 1px }
