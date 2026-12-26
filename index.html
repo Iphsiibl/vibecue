@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="VibeCue 是一个可直接复制的中文 Vibe Coding 提示词工厂，覆盖新项目、功能迭代、界面设计、调试、代码质量和部署交付。">
+  <title>VibeCue · Vibe Coding 提示词工厂</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="workspace.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="site-head">
+    <div class="wrap bar">
+      <a class="brand" href="#library"><img src="assets/mark.svg" width="38" height="38" alt="">VibeCue</a>
+      <nav aria-label="主导航">
+        <a href="#library" data-page="library"><i data-icon="library"></i>提示词库</a>
+        <a href="#saved" data-page="saved"><i data-icon="bookmark"></i>我的收藏</a>
+        <a href="#recent" data-page="recent"><i data-icon="history"></i>最近使用</a>
+      </nav>
+      <div class="tools">
+        <a href="#guide" aria-label="使用指南"><i data-icon="book"></i><span>使用指南</span></a>
+        <a class="github" href="https://github.com/Iphsiibl/vibecue" target="_blank" rel="noopener noreferrer" aria-label="GitHub 仓库"><i data-icon="github" data-size="20"></i><span>GitHub</span><i data-icon="upRight" data-size="14"></i></a>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="intro">
+        <h1><span>Vibe Coding<svg aria-hidden="true" viewBox="0 0 300 16" preserveAspectRatio="none"><path d="M3 13Q124 -4 296 8Q160 5 11 16Z" fill="#ff5b22"/></svg></span> 提示词工厂</h1>
+        <p id="intro-text">从想法到上线，精选可直接复制的 AI 编程工作流与提示词。</p>
+        <div class="search">
+          <i data-icon="search" data-size="21"></i>
+          <input id="search" type="search" aria-label="搜索工作流、提示词或关键词" autocomplete="off" placeholder="搜索工作流、提示词或关键词...">
+          <kbd>/</kbd>
+          <button class="quiet" id="clear" aria-label="清空搜索" hidden><i data-icon="close"></i></button>
+        </div>
+      </div>
+      <img class="factory" src="assets/factory.webp" fetchpriority="high" alt="一座把想法加工成代码的小工厂" width="1854" height="848">
+    </section>
+    <section class="catalog" aria-label="提示词目录">
+      <div class="toolbar">
+        <div class="tabs">
+          <button data-kind="flows"><i data-icon="flow" data-size="21"></i>工作流 <span></span></button>
+          <button data-kind="singles"><i data-icon="terminal" data-size="21"></i>独立提示词 <span></span></button>
+        </div>
+        <div class="display">
+          <label class="sort">
+            <i data-icon="sort"></i><span id="order"></span><i data-icon="down" data-size="15"></i>
+            <select id="sort" aria-label="排序方式">
+              <option value="default">推荐排序</option>
+              <option value="title">按名称排序</option>
+              <option value="recent">最近使用</option>
+            </select>
+          </label>
+          <div class="layouts">
+            <button data-view="grid" aria-label="网格视图" title="网格视图"><i data-icon="grid" data-size="17"></i></button>
+            <button data-view="list" aria-label="列表视图" title="列表视图"><i data-icon="list" data-size="19"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="filter" id="filters" aria-label="按场景筛选"></div>
+      <p class="sr" role="status" id="count"></p>
+      <div id="results" class="results"></div>
+      <noscript>请开启 JavaScript 来浏览并复制提示词。</noscript>
+    </section>
+  </main>
+  <footer class="wrap site-foot">
+    <div><img src="assets/mark.svg" width="23" height="23" alt="">VibeCue</div>
+    <a href="https://github.com/Iphsiibl/vibecue/issues/new" target="_blank" rel="noopener noreferrer">反馈与建议 <i data-icon="upRight" data-size="15"></i></a>
+  </footer>
+  <dialog id="panel" aria-labelledby="panel-title"></dialog>
+  <dialog id="utility" aria-labelledby="utility-title"></dialog>
+  <div class="toast" role="status" id="toast" hidden></div>
+</body>
+</html>
