@@ -9,28 +9,29 @@
 Choose an open user problem from the table and follow its ID. Check the repository and recent releases for existing work. Keep IDs stable when priorities change. After shipping, record the version, entry point, actual test results, and remaining issues here.
 
 - **Starting point** · v1.1 includes a bilingual library, workflows, follow-ups, past rounds, Markdown export, and a design studio. Some templates already address these needs. Each dedicated tool still needs its own acceptance checks.
-- **This round** · Build the toolkit around 01, 02, 03, and 05. Help users solve an immediate problem and reuse their preferences across tasks.
-- **Suggested next round** · Share a short handoff record between 04 and 06. Make it easy to resume in a new chat before building a project workspace. Adjust the order using real feedback.
+- **Delivered** · v1.2 introduced the four essentials (01, 02, 03, 05). v1.3 brings all [15 tools](https://iphsiibl.github.io/vibecue/?lang=en#tools) together. Follow the [guide](docs/tools.en.md) to try each scenario.
+- **Verified** · 82 Node tests, bilingual catalog checks, and 16 browser runs covering both languages at 1366×820 and 390×844. Browser tests use an isolated clipboard. Local layout checks also include screens as narrow as 320px.
+- **Where to continue** · Gather real examples of failed tasks and improve the relevant ID. Verify whether a new chat can pick up the project with a shorter handoff. No reduction in model usage is assumed. Tool instructions are executed by the user's agent. Estimates depend on user-provided prices.
 - **Principles** · Default to Simplified Chinese and keep English in sync. Run core features locally without sign-in or API keys. Ask for little up front and reveal options as needed. Let users preview, revise, copy, and reuse prompts. Keep chats, logs, and secrets out of shared URLs. VibeCue assembles instructions. The user's agent implements and verifies the work.
 - **Priorities are provisional.** Estimates of frequency, frustration, and distinctiveness still need validation against usage data. These ideas have no committed delivery dates.
 
 | ID | Priority | User problem | Direction | Status |
 | --- | --- | --- | --- | --- |
-| [01](#idea-01) | P0 | My agent keeps failing to fix a bug | AI rescue kit | In progress |
-| [02](#idea-02) | P0 | My request is vague | Prompt enhancer | In progress |
-| [03](#idea-03) | P0 | One change breaks five things | Precision edits | In progress |
-| [04](#idea-04) | P0 | Repeated reading and explanations burn tokens | Token optimization | Explore |
-| [05](#idea-05) | P0 | I repeat my preferences every time | Agent presets | In progress |
-| [06](#idea-06) | P0 | New chats forget decisions and progress | Project memory | Explore |
-| [07](#idea-07) | P1 | My site looks generic and feels awkward | Distinctive design and usability | Design studio available |
-| [08](#idea-08) | P1 | I can't turn an idea into requirements | Requirements interview | MVP workflow available |
-| [09](#idea-09) | P1 | The app runs but is hard to maintain | Project health check | Refactoring workflow available |
-| [10](#idea-10) | P1 | My agent says it's done. How can I tell? | Product acceptance | Test templates available |
-| [11](#idea-11) | P1 | I might lose work because I don't know Git | Project checkpoints | Explore |
-| [12](#idea-12) | P1 | It works locally but breaks in production | Deployment and operations | Static deployment workflow available |
-| [13](#idea-13) | P2 | I can't judge technical advice | Decisions in plain language | Stack selection template available |
-| [14](#idea-14) | P2 | Agents duplicate or overwrite work | Multi-agent coordination | Explore |
-| [15](#idea-15) | P2 | How much will the live product cost? | Cost planning | Explore |
+| [01](#idea-01) | P0 | My agent keeps failing to fix a bug | AI rescue kit | [v1.2 · Open](https://iphsiibl.github.io/vibecue/?lang=en#rescue) |
+| [02](#idea-02) | P0 | My request is vague | Prompt enhancer | [v1.2 · Open](https://iphsiibl.github.io/vibecue/?lang=en#enhance) |
+| [03](#idea-03) | P0 | One change breaks five things | Precision edits | [v1.2 · Open](https://iphsiibl.github.io/vibecue/?lang=en#scope) |
+| [04](#idea-04) | P0 | Repeated reading and explanations burn tokens | Token optimization | [v1.3 · Open](https://iphsiibl.github.io/vibecue/?lang=en#tokens) |
+| [05](#idea-05) | P0 | I repeat my preferences every time | Agent presets | [v1.2 · Open](https://iphsiibl.github.io/vibecue/?lang=en#presets) |
+| [06](#idea-06) | P0 | New chats forget decisions and progress | Project memory | [v1.3 · Open](https://iphsiibl.github.io/vibecue/?lang=en#memory) |
+| [07](#idea-07) | P1 | My site looks generic and feels awkward | Distinctive design and usability | [v1.3 · Open](https://iphsiibl.github.io/vibecue/?lang=en#polish) |
+| [08](#idea-08) | P1 | I can't turn an idea into requirements | Requirements interview | [v1.3 · Open](https://iphsiibl.github.io/vibecue/?lang=en#interview) |
+| [09](#idea-09) | P1 | The app runs but is hard to maintain | Project health check | [v1.3 · Open](https://iphsiibl.github.io/vibecue/?lang=en#audit) |
+| [10](#idea-10) | P1 | My agent says it's done. How can I tell? | Product acceptance | [v1.3 · Open](https://iphsiibl.github.io/vibecue/?lang=en#acceptance) |
+| [11](#idea-11) | P1 | I might lose work because I don't know Git | Project checkpoints | [v1.3 · Open](https://iphsiibl.github.io/vibecue/?lang=en#checkpoint) |
+| [12](#idea-12) | P1 | It works locally but breaks in production | Deployment and operations | [v1.3 · Open](https://iphsiibl.github.io/vibecue/?lang=en#deploy) |
+| [13](#idea-13) | P2 | I can't judge technical advice | Decisions in plain language | [v1.3 · Open](https://iphsiibl.github.io/vibecue/?lang=en#decision) |
+| [14](#idea-14) | P2 | Agents duplicate or overwrite work | Multi-agent coordination | [v1.3 · Open](https://iphsiibl.github.io/vibecue/?lang=en#team) |
+| [15](#idea-15) | P2 | How much will the live product cost? | Cost planning | [v1.3 · Open](https://iphsiibl.github.io/vibecue/?lang=en#cost) |
 
 ## P0 · Solve recurring problems
 
@@ -144,9 +145,7 @@ Choose an open user problem from the table and follow its ID. Check the reposito
 
 ## Navigation and the next development session
 
-Keep the library spacious. Try a “What are you stuck on?” entry point for new ideas, design, stubborn bugs, unintended changes, token use, lost context, features, health checks, deployment, confusing answers, checkpoints, and acceptance. Show only a few common choices up front.
-
-Consider five areas as demand emerges. Home resumes work and recommends tasks. The library holds workflows and standalone prompts. The toolkit builds instructions around problems. A project workspace stores memory, preferences, conventions, and history. Saved keeps favorites handy.
+The [homepage](https://iphsiibl.github.io/vibecue/?lang=en) offers 12 shortcuts and a resume action. Workflows and standalone prompts share the library. The [toolkit](https://iphsiibl.github.io/vibecue/?lang=en#tools) groups tasks by use case. [Projects](https://iphsiibl.github.io/vibecue/?lang=en#projects) keeps snapshots and imports past rounds. [Saved](https://iphsiibl.github.io/vibecue/?lang=en#saved) keeps favorite templates. A draft stays in the current tab until you save it as a project snapshot or export it.
 
 ### Prompt for the next session
 
