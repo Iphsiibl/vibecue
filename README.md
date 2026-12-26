@@ -5,23 +5,28 @@
 </p>
 
 <h1 align="center">VibeCue</h1>
-<p align="center"><strong>Vibe Coding 提示词工厂</strong></p>
-<p align="center">9 套工作流 · 37 个开发步骤 · 24 条独立提示词</p>
+<p align="center"><strong>Vibe Coding 提示词工厂 · 让 AI 按步骤开发，每一步都能验收</strong></p>
+<p align="center">
+  <a href="https://github.com/Iphsiibl/vibecue/actions/workflows/check.yml"><img alt="双语内容与逻辑测试" src="https://github.com/Iphsiibl/vibecue/actions/workflows/check.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/Iphsiibl/vibecue/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/Iphsiibl/vibecue?color=ff561e"></a>
+</p>
 <p align="center">
   <a href="https://iphsiibl.github.io/vibecue/"><strong>打开提示词工厂 ↗</strong></a>
   &nbsp; · &nbsp;
-  <a href="docs/playbook.md">从第一条提示词到下一次迭代</a>
+  <a href="docs/prompts.md">在 GitHub 复制提示词</a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/Iphsiibl/vibecue/issues/new">提个新场景</a>
+  <a href="docs/playbook.md">实战指南</a>
+  &nbsp; · &nbsp;
+  <a href="https://github.com/Iphsiibl/vibecue/issues/new?template=prompt.yml">提个新场景</a>
 </p>
 
 [![明确任务和验收例子，选择提示词，交给 AI 逐步开发，验证新旧行为，再按反馈迭代](docs/images/overview.svg)](https://iphsiibl.github.io/vibecue/)
 
-想用 AI 做一个新项目、给旧项目加功能，或接手一段出错的代码？选好场景，把当前步骤复制到你正在使用的编程助手里。每一步都说明该给哪些信息、要得到什么结果，以及怎样检查结果。
+**先试一个真实任务**　[做出第一版](https://iphsiibl.github.io/vibecue/#mvp) · [修复 Bug](https://iphsiibl.github.io/vibecue/#debug) · [给旧项目加功能](https://iphsiibl.github.io/vibecue/#feature) · [换会话交接](https://iphsiibl.github.io/vibecue/#single-handoff)
 
-网页无需登录或配置 API Key。你可以把提示词粘贴到 Codex、Claude Code、Cursor 或其他编程助手里使用。
+VibeCue 把开发任务拆成 **9 套工作流、37 个步骤和 24 条独立提示词**。选一个场景，点「填入示例」试读，再把当前步骤复制到 Codex、Claude Code、Cursor 或其他编程助手里。网页无需登录或配置 API Key。
 
-[默认站点](https://iphsiibl.github.io/vibecue/) 使用简体中文。[英文站点](https://iphsiibl.github.io/vibecue/?lang=en) 在网址中加了 `?lang=en`。在顶栏或提示词详情里切换语言，工作流进度、任务、约束和交接摘要都会保留，手写内容保持原样。中英文提示词正文的修改分别保存，切回原语言即可继续编辑。
+默认语言是简体中文，也可直接进入 [English](https://iphsiibl.github.io/vibecue/?lang=en)。在顶栏或提示词详情里切换语言，进度和手写内容都会保留。中英文正文修改分别保存。偏好离线使用？[下载双语 Markdown 提示词包](https://github.com/Iphsiibl/vibecue/releases/latest)。
 
 ## 选工作流还是独立提示词？
 
@@ -103,6 +108,8 @@
 
 ## 本地运行与贡献
 
+欢迎[带一个真实的开发难题来提议新场景](https://github.com/Iphsiibl/vibecue/issues/new?template=prompt.yml)，也可以[报告问题](https://github.com/Iphsiibl/vibecue/issues/new?template=bug.yml)或阅读[贡献指南](CONTRIBUTING.md)。如果某一步帮你少返工了，可以给仓库点个 Star，或把那一步的模板链接分享给同事。
+
 网页使用原生 HTML、CSS 和 JavaScript 模块，无需构建或安装前端依赖。用 Python 3 在仓库根目录启动静态服务器。
 
 ```sh
@@ -127,6 +134,7 @@ python -m http.server 5173 --bind 127.0.0.1
 用 Node.js 22 或更新版本运行内容、组合逻辑和存储测试。
 
 ```sh
+node scripts/catalog.js --check
 node --test
 ```
 

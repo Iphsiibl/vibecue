@@ -5,19 +5,26 @@
 </p>
 
 <h1 align="center">VibeCue</h1>
-<p align="center"><strong>A prompt factory for vibe coding</strong></p>
-<p align="center">9 workflows · 37 development steps · 24 standalone prompts</p>
+<p align="center"><strong>A prompt factory for vibe coding, with a way to verify each step.</strong></p>
+<p align="center">
+  <a href="https://github.com/Iphsiibl/vibecue/actions/workflows/check.yml"><img alt="Bilingual content and behavior checks" src="https://github.com/Iphsiibl/vibecue/actions/workflows/check.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/Iphsiibl/vibecue/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Iphsiibl/vibecue?color=ff561e"></a>
+</p>
 <p align="center">
   <a href="https://iphsiibl.github.io/vibecue/?lang=en"><strong>Open VibeCue ↗</strong></a>
   &nbsp; · &nbsp;
-  <a href="docs/playbook.en.md">From your first prompt to the next feature</a>
+  <a href="docs/prompts.en.md">Copy prompts on GitHub</a>
   &nbsp; · &nbsp;
-  <a href="https://github.com/Iphsiibl/vibecue/issues/new">Suggest a use case</a>
+  <a href="docs/playbook.en.md">Walkthrough</a>
+  &nbsp; · &nbsp;
+  <a href="https://github.com/Iphsiibl/vibecue/issues/new?template=prompt.yml">Suggest a use case</a>
 </p>
 
 [![Define a task and a test case, pick a prompt, build with AI, verify the result, and carry progress into the next round](docs/images/en/overview.svg)](https://iphsiibl.github.io/vibecue/?lang=en)
 
-Building a first release, adding a feature, or tracking down a bug? Pick a workflow and paste the current step into Codex, Claude Code, Cursor, or your preferred coding assistant. Each step explains what to supply, what to expect, and how to check the result.
+**Try a task** · [Build an MVP](https://iphsiibl.github.io/vibecue/?lang=en#mvp) · [Fix a bug](https://iphsiibl.github.io/vibecue/?lang=en#debug) · [Add a feature](https://iphsiibl.github.io/vibecue/?lang=en#feature) · [Hand off a chat](https://iphsiibl.github.io/vibecue/?lang=en#single-handoff)
+
+Choose from **9 workflows, 37 development steps, and 24 standalone prompts**. Select **Try example** and paste the current step into Codex, Claude Code, Cursor, or your preferred coding assistant. Prefer to work offline? [Download the bilingual Markdown collection](https://github.com/Iphsiibl/vibecue/releases/latest).
 
 VibeCue runs in your browser without an account or API key. The [default site](https://iphsiibl.github.io/vibecue/) opens in Simplified Chinese. Use [the English link](https://iphsiibl.github.io/vibecue/?lang=en) with `?lang=en` or switch languages in the header or inside a prompt. Progress carries over, and your task, constraints, and handoff notes stay exactly as you typed them. VibeCue saves your edits to the English and Chinese prompt text separately.
 
@@ -104,6 +111,8 @@ Bookmark frequently used prompts or reopen a recent item. VibeCue stores your wo
 
 ## Run locally and contribute
 
+You can [suggest a use case](https://github.com/Iphsiibl/vibecue/issues/new?template=prompt.yml), [report a bug](https://github.com/Iphsiibl/vibecue/issues/new?template=bug.yml), or [contribute a prompt](CONTRIBUTING.md#contributing-to-vibecue). If a step saved you a round of revisions, consider starring the repo or sharing its template link with a teammate.
+
 The site uses HTML, CSS, and JavaScript modules. It needs no build step or front-end dependencies. With Python 3 installed, run the following commands.
 
 ```sh
@@ -128,6 +137,7 @@ Keep each English entry paired with its Chinese counterpart using the same stabl
 Run the content, behavior, and storage tests with Node.js 22 or later.
 
 ```sh
+node scripts/catalog.js --check
 node --test
 ```
 
