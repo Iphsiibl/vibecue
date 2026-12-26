@@ -112,7 +112,9 @@ function startRound(item, project, round, iteration, refresh) {
       <label for="new-task">${iteration ? '新增需求与验收例子' : '本轮任务'}</label>
       <textarea id="new-task" rows="4" required placeholder="${iteration ? '例如：给书架增加「只看收藏」开关，保留已有排序。打开开关后，搜索结果只包含已收藏的书。' : esc(item.example)}"></textarea>
       ${iteration ? `<label for="baseline">沿用的上下文 <small>可修改</small></label>
-      <textarea id="baseline" rows="3" placeholder="项目现状、已验证结果或需要保留的功能">${esc([round.task && '上轮目标：' + round.task, round.notes].filter(Boolean).join('\n'))}</textarea>` : ''}
+      <textarea id="baseline" rows="2" placeholder="需要保留的行为与验收条件">${esc(round.notes)}</textarea>
+      <label for="previous">首步交接 <small>核对上一轮的实际结果</small></label>
+      <textarea id="previous" rows="2" placeholder="关键决定、已验证结果或遗留问题">${esc(round.task && '上轮目标：' + round.task)}</textarea>` : ''}
       <div class="buttons"><button class="primary" type="submit">开始第 ${project.rounds.length + 1} 轮 ${icon('arrow',17)}</button></div>
     </form>`)
   const field = $('#new-task')
@@ -121,6 +123,7 @@ function startRound(item, project, round, iteration, refresh) {
     event.preventDefault()
     if (!field.value.trim()) { field.focus(); return }
     const next = newRound(iteration ? 'feature' : item.id, field.value.trim(), $('#baseline')?.value.trim())
+    if (iteration) next.handoffs[0] = $('#previous').value.trim()
     project.active = project.rounds.push(next) - 1
     dialog.close()
     refresh()
@@ -198,7 +201,7 @@ export function openWorkspace(item) {
         case 'copy': copy(compose(round), flow ? '当前步骤已复制' : '提示词已复制'); break
         case 'all': copy(compose(round,true), '已复制整套工作流'); break
         case 'download': download(item,project); break
-        case 'link': copy(location.origin + location.pathname + '#' + item.id, '模板链接已复制，不含个人内容'); break
+        case 'link': copy(location.origin + location.pathname + '#' + template.id, '模板链接已复制，不含个人内容'); break
         case 'example':
           $('#task').value = template.example
           $('#task').dispatchEvent(new Event('input', {bubbles:true}))

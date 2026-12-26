@@ -1,16 +1,15 @@
 import { icon } from './icons.js'
-import { findItem, categories, selectItems, compose } from './library.js'
-import { $, badge, bookmark, copy, data, notify, projectFor, remember, save } from './common.js'
+import { findItem, categories, selectItems } from './library.js'
+import { $, badge, bookmark, copy, data, notify, remember, save } from './common.js'
 import { openWorkspace, openGuide } from './workspace.js'
 
 const all = selector => document.querySelectorAll(selector)
 const state = { page: 'library', kind: 'flows', category: '全部', query: '', sort: 'default' }
 const pages = {
-  library: ['<span>Vibe Coding</span> 提示词工厂', $('#intro-text').textContent, '推荐排序'],
+  library: [$('h1').innerHTML, $('#intro-text').textContent, '推荐排序'],
   saved: ['我的收藏', '把常用的工作流和提示词放在这里，随时回来继续。', '最近收藏'],
   recent: ['最近使用', '查看最近用过的提示词，或从上次停下的步骤继续。', '最近使用'],
 }
-pages.library[0] = $('h1').innerHTML
 const panel = $('#panel')
 const results = $('#results')
 const search = $('#search')
@@ -21,7 +20,7 @@ function card(item) {
   const round = project?.rounds[project.active]
   const count = round?.done.length
   const total = round ? findItem(round.template).steps?.length : item.steps?.length
-  const action = count ? (count === total ? '查看成果' : '继续工作流') : '查看工作流'
+  const action = count ? (count === total ? '查看记录' : '继续工作流') : '查看工作流'
   const metadata = item.steps
     ? icon('flow', 16) + (count ? `已完成 ${count}/${total} 步` : `${total} 个步骤`)
     : item.category
@@ -35,7 +34,7 @@ function card(item) {
     <div class="card-foot">
       <span>${metadata}</span>
       ${item.steps ? `<span class="enter">${action} ${icon('arrow',17)}</span>` :
-        `<button data-copy="${item.id}">${icon('copy', 16)}复制提示词</button>`}
+        `<button data-copy="${item.id}" title="仅复制原始提示词，编辑后请在详情内复制">${icon('copy', 16)}复制原文</button>`}
     </div>
   </article>`
 }
@@ -103,18 +102,17 @@ document.addEventListener('click', event => {
   if (id) {
     const active = data.saved.includes(id)
     data.saved = active ? data.saved.filter(x => x !== id) : [id, ...data.saved]
-    save()
-    notify(active ? '已取消收藏' : '已加入我的收藏')
+    if (save() !== false) notify(active ? '已取消收藏' : '已加入我的收藏')
     if (panel.open) button.outerHTML = bookmark(findItem(id))
     render()
     const container = panel.open ? panel : results
     container.querySelector(`[data-bookmark="${id}"]`)?.focus({preventScroll: true})
   }
   if (copyId) {
-    const project = projectFor(copyId)
-    copy(compose(project.rounds[project.active]), '提示词已复制', () => {
-      remember(copyId)
+    copy(findItem(copyId).prompt, '已复制原始提示词', () => {
+      const ok = remember(copyId)
       if (state.page === 'recent' || state.sort === 'recent') render()
+      return ok
     })
   }
 })
@@ -122,7 +120,11 @@ document.addEventListener('click', event => {
 function route() {
   const hash = location.hash.slice(1)
   const item = findItem(hash)
-  if (!results.children.length) render(true)
+  if (!results.children.length) {
+    state.kind = item && !item.steps ? 'singles' : 'flows'
+    $('[data-page=library]').setAttribute('aria-current', 'page')
+    render(true)
+  }
   if (item || hash === 'guide') {
     if (item) openWorkspace(item)
     else openGuide()
