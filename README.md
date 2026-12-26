@@ -13,6 +13,8 @@
 <p align="center">
   <a href="https://iphsiibl.github.io/vibecue/"><strong>打开提示词工厂 ↗</strong></a>
   &nbsp; · &nbsp;
+  <a href="https://iphsiibl.github.io/vibecue/#tools"><strong>工具箱 ↗</strong></a>
+  &nbsp; · &nbsp;
   <a href="https://iphsiibl.github.io/vibecue/#design"><strong>前端设计 ↗</strong></a>
   &nbsp; · &nbsp;
   <a href="docs/prompts.md">在 GitHub 复制提示词</a>
@@ -29,6 +31,19 @@
 VibeCue 提供 **12 套工作流、49 个步骤和 32 条独立提示词**。选一个场景，点「填入示例」试读，再把当前步骤复制到 Codex、Claude Code、Cursor 或其他编程助手里。网页无需登录或配置 API Key。
 
 默认语言是简体中文，也可直接进入 [English](https://iphsiibl.github.io/vibecue/?lang=en)。在顶栏或提示词详情里切换语言，进度和手写内容都会保留。中英文正文修改分别保存。偏好离线使用？[下载双语 Markdown 提示词包](https://github.com/Iphsiibl/vibecue/releases/latest)。
+
+## 现在遇到了什么问题？
+
+<table>
+<tr><td width="50%" valign="top"><a href="https://iphsiibl.github.io/vibecue/#rescue"><img src="assets/tools/rescue.svg" alt="AI 卡死急救箱" width="96"><br><strong>AI 卡死急救箱 ↗</strong></a><p>同一个 Bug 修了三次？换一种方法验证根因。</p></td>
+<td width="50%" valign="top"><a href="https://iphsiibl.github.io/vibecue/#enhance"><img src="assets/tools/enhance.svg" alt="提示词增强器" width="96"><br><strong>提示词增强器 ↗</strong></a><p>从一句需求出发，补齐目标、步骤和验收。</p></td></tr>
+<tr><td width="50%" valign="top"><a href="https://iphsiibl.github.io/vibecue/#scope"><img src="assets/tools/scope.svg" alt="精准修改助手" width="96"><br><strong>精准修改助手 ↗</strong></a><p>只改指定部分，保护已有功能和数据。</p></td>
+<td width="50%" valign="top"><a href="https://iphsiibl.github.io/vibecue/#presets"><img src="assets/tools/presets.svg" alt="Agent 行为预设" width="96"><br><strong>Agent 行为预设 ↗</strong></a><p>八种协作偏好，可设为默认或单次关闭。</p></td></tr>
+</table>
+
+[打开开发工具箱](https://iphsiibl.github.io/vibecue/#tools) · [看一个收藏功能如何从需求走到排障](docs/toolkit.md) · [产品路线图](ROADMAP.md)
+
+点击「填入示例」或写下自己的任务。工具箱在本地组装提示词，草稿只留在当前标签页。行为预设可用于工具、前端设计和提示词详情。「复制原文」始终保留原始模板。
 
 ## 想让页面更好看，又说不清怎么改？
 
@@ -146,6 +161,7 @@ python -m http.server 5173 --bind 127.0.0.1
 | 语言切换和分类名称 | [i18n.js](i18n.js) |
 | 搜索、拼接、进度和导出 | [library.js](library.js) |
 | 目录、工作区和本地存储 | [app.js](app.js) · [workspace.js](workspace.js) · [storage.js](storage.js) |
+| 工具箱与预设 | [toolkit.js](toolkit.js) · [toolkit.css](toolkit.css) · [presets.js](data/presets.js) |
 | 设计与插画 | [styles.css](styles.css) · [workspace.css](workspace.css) · [工厂插画生成提示词](docs/illustration.md) |
 
 新增条目时，请在中英文数据文件中成对添加，用同一个稳定、唯一的英文 `id` 关联两种语言。保持工作流步骤顺序一致，方便切换语言时延续进度。用 `example` 示范一个具体任务，用 `tip` 解释何时使用，把可直接交给 AI 的正文放在 `prompt`。每一步都应给出可验证的结果。
@@ -163,6 +179,7 @@ node --test
 python -m pip install playwright
 python -m playwright install chromium
 python tests/browser.py
+python tests/toolkit_browser.py
 ```
 
 浏览器测试使用独立会话及模拟剪贴板，检查中英文切换、草稿保留、复制内容、跨轮交接、刷新恢复、导出和清除记录。更多设计依据与示例见[实战指南](docs/playbook.md)。

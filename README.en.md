@@ -13,6 +13,8 @@
 <p align="center">
   <a href="https://iphsiibl.github.io/vibecue/?lang=en"><strong>Open VibeCue ↗</strong></a>
   &nbsp; · &nbsp;
+  <a href="https://iphsiibl.github.io/vibecue/?lang=en#tools"><strong>Toolkit ↗</strong></a>
+  &nbsp; · &nbsp;
   <a href="https://iphsiibl.github.io/vibecue/?lang=en#design"><strong>Frontend design ↗</strong></a>
   &nbsp; · &nbsp;
   <a href="docs/prompts.en.md">Copy prompts on GitHub</a>
@@ -29,6 +31,19 @@
 Choose from **12 workflows, 49 development steps, and 32 standalone prompts**. Select **Try example** and paste the current step into Codex, Claude Code, Cursor, or your preferred coding assistant. Prefer to work offline? [Download the bilingual Markdown collection](https://github.com/Iphsiibl/vibecue/releases/latest).
 
 VibeCue runs in your browser without an account or API key. The [default site](https://iphsiibl.github.io/vibecue/) opens in Simplified Chinese. Use [the English link](https://iphsiibl.github.io/vibecue/?lang=en) with `?lang=en` or switch languages in the header or inside a prompt. Progress carries over, and your task, constraints, and handoff notes stay exactly as you typed them. VibeCue saves your edits to the English and Chinese prompt text separately.
+
+## Find the right tool for the task
+
+<table>
+<tr><td width="50%" valign="top"><a href="https://iphsiibl.github.io/vibecue/?lang=en#rescue"><img src="assets/tools/rescue.svg" alt="AI rescue kit" width="96"><br><strong>AI rescue kit ↗</strong></a><p>Break a debugging loop with a test that distinguishes likely causes.</p></td>
+<td width="50%" valign="top"><a href="https://iphsiibl.github.io/vibecue/?lang=en#enhance"><img src="assets/tools/enhance.svg" alt="Prompt enhancer" width="96"><br><strong>Prompt enhancer ↗</strong></a><p>Turn a rough request into concrete steps and acceptance checks.</p></td></tr>
+<tr><td width="50%" valign="top"><a href="https://iphsiibl.github.io/vibecue/?lang=en#scope"><img src="assets/tools/scope.svg" alt="Precision edits" width="96"><br><strong>Precision edits ↗</strong></a><p>Specify what may change and what must keep working.</p></td>
+<td width="50%" valign="top"><a href="https://iphsiibl.github.io/vibecue/?lang=en#presets"><img src="assets/tools/presets.svg" alt="Agent presets" width="96"><br><strong>Agent presets ↗</strong></a><p>Reuse one of eight working styles or opt out per task.</p></td></tr>
+</table>
+
+[Open the toolkit](https://iphsiibl.github.io/vibecue/?lang=en#tools) · [Follow one feature from first request to debugging](docs/toolkit.en.md) · [Product roadmap](ROADMAP.en.md)
+
+Try an example or write your own task. The toolkit assembles instructions locally and keeps your drafts in this tab. Choose a preset for tools, web design, or prompt details. **Copy original** always copies the unchanged template.
 
 ## Want a better-looking page, but unsure what to change?
 
@@ -150,6 +165,7 @@ Open the local site in [English](http://127.0.0.1:5173/?lang=en) or [Simplified 
 | Language switching and category names | [i18n.js](i18n.js) |
 | Search, prompt assembly, progress, and export | [library.js](library.js) |
 | Catalog, workspace, and browser storage | [app.js](app.js) · [workspace.js](workspace.js) · [storage.js](storage.js) |
+| Toolkit and preferences | [toolkit.js](toolkit.js) · [toolkit.css](toolkit.css) · [presets.js](data/presets.js) |
 | Design and illustration | [styles.css](styles.css) · [workspace.css](workspace.css) · [Illustration prompt](docs/illustration.md) |
 
 Keep each English entry paired with its Chinese counterpart using the same stable, unique `id`. Keep workflow steps in the same order so progress carries over. Put a realistic task in `example`, usage advice in `tip`, and the copyable instructions in `prompt`. Give every step a result the user can verify.
@@ -167,6 +183,7 @@ Optional browser tests use Python and Playwright. They default to installed Edge
 python -m pip install playwright
 python -m playwright install chromium
 python tests/browser.py
+python tests/toolkit_browser.py
 ```
 
 The tests use isolated sessions and a mock clipboard to check language switching, saved drafts, copied text, handoffs, persistence across reloads, exports, and clearing records. See the [playbook](docs/playbook.en.md) for more examples and the reasoning behind the prompts.
