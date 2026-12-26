@@ -111,4 +111,116 @@ Show the key steps in one chain linked by arrows. Give the file path and functio
 
 Recommend the best place to make the requested change. Identify code we can reuse and behavior we must preserve. End with one local test or manual check and its expected result.`,
   },
+  {
+    id: 'single-reference',
+    title: 'Build from a screenshot',
+    desc: 'Turn a reference image into working components, then compare the result at the original size.',
+    category: '界面设计',
+    tags: ['Screenshot to code', 'Layout', 'Component reuse'],
+    example: 'Build the podcast details page from the attached desktop mockup. Reuse our player and Subscribe button.',
+    tip: 'Include a reference you can use, the original viewport width, and the target route. Note what must match and where there is room to adapt.',
+    prompt: `Confirm you can see the reference image. If it is missing, ask for the image or enough layout detail to build from. Work from the overall content width and grid down to whitespace, type hierarchy, and reusable components. Mark any estimated measurements.
+
+Build the page using the existing project structure and style variables. Keep text selectable, use semantic controls, and render repeated items from data. Flag missing assets. Never use the whole screenshot as a substitute for the page.
+
+Compare each region at the original viewport size. Fix the two most visible differences first, then check narrow screens. Explain any remaining discrepancies. If you cannot capture screenshots, list the areas that need manual comparison.`,
+  },
+  {
+    id: 'single-performance',
+    title: 'Diagnose a sluggish page',
+    desc: 'Measure what slows down one interaction, then benchmark a targeted fix under the same conditions.',
+    category: '调试修复',
+    tags: ['Performance', 'Rendering', 'Benchmarks'],
+    example: 'Typing in search lags with 2,000 rows. Find out whether filtering or rendering takes longer.',
+    tip: 'Specify the action, data volume, and device where you see the slowdown. Attach a short performance trace if available.',
+    prompt: `Turn the slowdown into a repeatable benchmark. Keep the build mode, dataset size, device, and cache conditions fixed. Pick one metric that captures what the user feels. Define its start and end points, run the baseline several times, and record the variation.
+
+Use the available profiling tools to separate network delays, computation, and rendering. Find the largest cost we can control. Make one small change aimed at the measured bottleneck. Avoid speculative caching or new libraries.
+
+Repeat the benchmark under identical conditions. Report the sample count, before and after medians, variation, and any added costs. Check that behavior is unchanged. If you cannot measure it, provide only the sampling method and decision criteria. Make no speedup claims.`,
+  },
+  {
+    id: 'single-review',
+    title: 'Review the current diff',
+    desc: 'Rank reproducible issues by impact. Include the trigger, code location, and smallest viable fix.',
+    category: '代码质量',
+    tags: ['Code review', 'Git', 'Regression risk'],
+    example: 'Review the cart merge logic on this branch. Check whether signing in as a guest can double item quantities.',
+    tip: 'Specify a base branch or commit range. For uncommitted changes, ask for a review of the working tree.',
+    prompt: `Review the requested changes without editing files. Confirm the comparison range first. If none is specified, inspect both staged and unstaged changes. If there is no diff to inspect, identify the missing baseline and avoid guessing.
+
+Follow only the callers and tests needed to understand the changes. Focus on boundary inputs, state consistency, recovery from failures, and compatibility with existing usage. Report only issues introduced by this diff that have a concrete impact. Skip style preferences.
+
+Order findings by impact. For each one, give the file and line or symbol, trigger, expected and actual behavior, smallest fix, and how to verify it. If you find no clear defects, say so. List any untested risks separately.`,
+  },
+  {
+    id: 'single-readme',
+    title: 'Write a tested README',
+    desc: 'Check setup commands against the project and help a new user get a concrete first result.',
+    category: '部署交付',
+    tags: ['README', 'Documentation', 'Quickstart'],
+    example: 'Update the English README for our open-source image compressor so a new user can compress a sample image.',
+    tip: 'Identify the reader, such as an end user or a contributor. Describe what success looks like on the first run.',
+    prompt: `Update the README for someone using this project for the first time. Check the existing docs, manifests, lockfiles, and sample configuration to confirm the entry point, runtime, and package manager. Preserve contributor credits, licensing, and instructions that still apply.
+
+Open with what the project does and a result the reader can see. Give prerequisites, the shortest startup sequence, example input, and expected output in order. Add test commands and troubleshooting for common failures. Use variable names and safe sample values only. Keep real credentials out.
+
+Run each safe, side-effect-free command locally where possible. Skip anything that publishes or overwrites data. In the handoff, separate verified steps from those you could not check and explain why.`,
+  },
+  {
+    id: 'single-model',
+    title: 'Design a lean data model',
+    desc: 'Use sample records to define fields and test what happens to duplicates and deleted records.',
+    category: '新建项目',
+    tags: ['Data modeling', 'Field names', 'Business rules'],
+    example: 'Design a library app with multiple copies of each title. Keep the borrowing history after a reader returns a copy.',
+    tip: 'Give one typical record and one exception. Distinguish display names from stable, unique identifiers.',
+    prompt: `Work backward from the user actions to the smallest useful data model. Keep only what current reads and writes require. Show how one realistic fictional record changes from creation through an update. Then describe the entity relationships, key fields, types, required values, and uniqueness constraints.
+
+Follow the project’s naming conventions. Distinguish stable identifiers, editable properties, historical snapshots we must keep, and values we can derive. Specify units for time, money, and other ambiguous fields.
+
+Test the rules against a duplicate submission and deletion of a related object. Identify any information that could be lost. Return only the model draft and business decisions that need confirmation. Do not create tables or run migrations.`,
+  },
+  {
+    id: 'single-migrate',
+    title: 'Keep older data working',
+    desc: 'Compare old and new records, plan a safe retry, and test recovery from a failed upgrade.',
+    category: '功能迭代',
+    tags: ['Compatibility', 'Data migration', 'Rollback'],
+    example: 'Replace each local note’s single category with multiple tags. Users upgrading must keep their existing categories.',
+    tip: 'Share a redacted sample of each format. Mention whether older clients will continue writing records.',
+    prompt: `Find where the app reads and writes data. Compare field types, defaults, and meanings in redacted samples of both versions. Walk through the new app reading an old record, retrying an interrupted upgrade, and handling writes from a client still on the old version.
+
+Favor a compatibility plan we can roll out gradually. Show input and output examples, conflict rules, the result of running the conversion twice, and when to halt the upgrade. Explain what cannot be reconstructed and how to preserve the originals.
+
+Verify record counts and key fields only in isolated tests or in-memory samples. Leave real data untouched. Provide test results and recovery steps someone can follow. Flag anything unverified.`,
+  },
+  {
+    id: 'single-mobile',
+    title: 'Fix the mobile layout',
+    desc: 'Find clipped content, keep key actions reachable on small screens, and recheck desktop layouts.',
+    category: '界面设计',
+    tags: ['Responsive design', 'Mobile', 'CSS'],
+    example: 'The product table overflows on phones and hides the action buttons. Preserve the desktop column widths.',
+    tip: 'Give the narrowest target width, a long piece of real content, and the action people use most on mobile.',
+    prompt: `Start at the screen width where the layout breaks. Reproduce it with a long item. Inspect the overflowing element and its parents for fixed widths, intrinsic minimum sizes, positioning, or wrapping rules that cause the problem.
+
+Make a local adjustment using the existing breakpoints. Keep text readable and the main action within reach. If a wide table needs horizontal scrolling, confine it to the table region. Avoid hiding overflow globally or shrinking all text to remove the scrollbar.
+
+Check the target width, both sides of each affected breakpoint, and desktop. Include long text, overlays, and key actions with the on-screen keyboard open. Report the changed locations and observed results by width. List devices you could not simulate separately.`,
+  },
+  {
+    id: 'single-race',
+    title: 'Track down a race condition',
+    desc: 'Replay slow requests, repeated clicks, and navigation in a controlled order to isolate stale state.',
+    category: '调试修复',
+    tags: ['Race conditions', 'Async requests', 'State management'],
+    example: 'Switching quickly between projects sometimes shows details from the previous project, especially on a slow connection.',
+    tip: 'List the actions in order, the incorrect state, and what restored it. Attach a redacted request timeline.',
+    prompt: `Build a short timeline of the intermittent issue. Include user actions, request starts and completions, state writes, and UI reads. Identify which operation should be allowed to update the current state. Separate observed events from inferred timing.
+
+Use the existing test tools or controlled mock responses to complete two operations in both normal and reverse order. Avoid fixed delays where possible. Find the first point where the state violates the expected rule.
+
+If the issue reproduces reliably, fix it where that state is owned and add a deterministic regression test. Otherwise, leave the code alone. Identify the fewest safe, redacted observations to collect and the next action that will distinguish possible causes.`,
+  },
 ]
