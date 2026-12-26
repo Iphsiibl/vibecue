@@ -30,7 +30,9 @@ export function openGuide() {
       <p>${t('亲自检查关键路径和测试结果后，点击「完成并继续」。同一会话通常无需重复贴日志。更换会话时，在交接摘要里只写关键决定、文件路径、验证结果和未完成项。','Try the main path and check the tests before choosing Mark done. When changing sessions, include only key decisions, paths, verified outcomes, and unfinished work in the handoff.')}</p>
       <h3>${t('05　追加新需求','05　Add a follow-up')}</h3>
       <p>${t('点击「追加需求」，写出新增行为、要保留的旧行为和新的验收例子。原进度会保留，可在轮次菜单中切换，也能导出 Markdown。','Select Follow-up and describe what should change, what must stay the same, and how to test it. You can switch between rounds or export them as Markdown.')}</p>
-      <div class="privacy"><b>${t('数据留在本机','Stored on this device')}</b><p>${t('草稿、收藏和进度仅保存在当前浏览器。清除浏览器数据会丢失记录。请勿填写密钥或真实用户资料。分享链接只包含模板编号。','Drafts, bookmarks, and progress stay in this browser. Clearing site data removes them. Keep secrets and personal data out of prompts. Shared links only specify the language and template.')}</p></div>
+      <h3>${t('06　把页面问题说给 Agent 听','06　Describe a design problem')}</h3>
+      <p>${t('在「前端设计」选择喜欢的样例，勾选「字和内容太挤」等问题。复制提示词，连同脱敏截图或页面路径发给 Agent。想分步改版时，先选好语言，再点「带入分步工作流」。','In the design studio, pick a visual example and select issues such as crowded text. Send the prompt and a redacted screenshot or page path to your agent. For a guided redesign, choose your language first, then select Use in a workflow.')}</p>
+      <div class="privacy"><b>${t('数据留在本机','Stored on this device')}</b><p>${t('设计表单只保存在当前标签页。工作流草稿、收藏和进度留在当前浏览器。清除浏览器数据会丢失记录。请勿填写密钥或真实用户资料。分享链接只包含语言和模板编号。','The design form stays in this tab. Workflow drafts, bookmarks, and progress stay in this browser. Clearing site data removes them. Keep secrets and personal data out of prompts. Shared links only specify the language and template.')}</p></div>
       <div class="guide-links"><a href="https://github.com/Iphsiibl/vibecue/blob/main/docs/playbook${english ? '.en' : ''}.md" target="_blank" rel="noopener noreferrer">${t('阅读实战案例','Read the walkthrough')} ${icon('upRight',16)}</a>
         <button id="clear-data">${t('清除本地记录','Clear local data')}</button></div>
     </div>`)

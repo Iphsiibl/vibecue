@@ -12,6 +12,8 @@ Start with **who is using the page, what slows them down, and what they should s
 
 **If you have screenshots**, remove private information and send the images with your prompt to an assistant that accepts images. Label them “Current page” and “Reference.” Point to the specific detail you want, such as “Use the gap between the reference headline and body text, but keep our colors.” With only a current screenshot, try a [visual review](https://iphsiibl.github.io/vibecue/?lang=en#single-ui-review) to find the biggest obstacle first.
 
+**For a step-by-step redesign**, choose the output language in the [design studio](https://iphsiibl.github.io/vibecue/?lang=en#design), select a style and issues, then click **Use in a workflow**. The studio fills in your task and saves the visual instructions and requirements as editable constraints. Switching languages later changes the step prompts while preserving those fields as written.
+
 ## 1 · Give a cramped dialog room to breathe
 
 Start with the [redesign workflow](https://iphsiibl.github.io/vibecue/?lang=en#ui-redesign), or send this request directly to your agent.
