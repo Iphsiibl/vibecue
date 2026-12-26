@@ -40,8 +40,8 @@ export function guideBody() {
         'Workflows break building an app, fixing a bug, or adding a feature into steps. Use Copy all if the goal is clear. For a single review or test, choose a standalone prompt. In the <a href="#library">library</a>, press <kbd>/</kbd> to search and bookmark favorites. Lightbulb tips stay here when you copy.'
       ))}
       ${topic(t('怎么写清任务，之后再加功能？', 'How do I define a task and add a feature later?'), t(
-        '在「本轮任务」写下项目名、谁要做什么，以及怎样算成功。例如「书架 · 读者收藏一本书，刷新后还能在收藏夹找到它」。下一轮点「追加需求」，写明要新增的操作、要保留的旧功能和检查方法。可切换轮次查看旧进度，或导出 Markdown 文本。',
-        'Use Task to name the project, user, and expected result. Try “Bookshelf · A reader saves a book and finds it in Favorites after refreshing.” Choose Follow-up to add a change, a behavior to preserve, and a test. Switch rounds to revisit earlier work, or export all rounds as Markdown.'
+        '在「想让 AI 做什么？」写下项目名、谁要做什么，以及怎样算成功。例如「书架 · 读者收藏一本书，刷新后还能在收藏夹找到它」。下一轮点「追加需求」，写明要新增的操作、要保留的旧功能和检查方法。可切换轮次查看旧进度，或导出 Markdown 文本。',
+        'Under “What should the AI do?”, name the project, user, and expected result. Try “Bookshelf · A reader saves a book and finds it in Favorites after refreshing.” Choose Follow-up to add a change, a behavior to preserve, and a test. Switch rounds to revisit earlier work, or export all rounds as Markdown.'
       ))}
       ${topic(t('网页不好看，怎么说才具体？', 'How do I describe a visual problem?'), t(
         '在<a href="#design">前端设计</a>选喜欢的样例，勾选「字和内容太挤」等问题。把提示词和遮住个人信息的截图或页面路径一起发给助手。想分步改版，先选好语言，再点「带入分步工作流」。',

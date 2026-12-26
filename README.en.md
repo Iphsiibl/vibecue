@@ -11,6 +11,8 @@
   <a href="https://github.com/Iphsiibl/vibecue/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/Iphsiibl/vibecue?color=ff561e"></a>
 </p>
 <p align="center">
+  <a href="https://iphsiibl.github.io/vibecue/?lang=en#start"><strong>Quick start ↗</strong></a>
+  &nbsp; · &nbsp;
   <a href="https://iphsiibl.github.io/vibecue/?lang=en"><strong>Open VibeCue ↗</strong></a>
   &nbsp; · &nbsp;
   <a href="https://iphsiibl.github.io/vibecue/?lang=en#tools"><strong>Toolkit ↗</strong></a>
@@ -20,19 +22,27 @@
   <a href="docs/prompts.en.md">Copy prompts on GitHub</a>
   &nbsp; · &nbsp;
   <a href="docs/playbook.en.md">Walkthrough</a>
-  &nbsp; · &nbsp;
-  <a href="https://github.com/Iphsiibl/vibecue/issues/new?template=prompt.yml">Suggest a use case</a>
 </p>
 
-[![Define a task and a test case, pick a prompt, build with AI, verify the result, and carry progress into the next round](docs/images/en/overview.svg)](https://iphsiibl.github.io/vibecue/?lang=en)
+VibeCue turns your idea into a prompt you can paste into an AI coding assistant. It runs in your browser without an account or API key. Choose from **15 tools, 12 workflows, 49 steps, and 33 standalone prompts**.
 
-**Try a task** · [Build an MVP](https://iphsiibl.github.io/vibecue/?lang=en#mvp) · [Fix a bug](https://iphsiibl.github.io/vibecue/?lang=en#debug) · [Add a feature](https://iphsiibl.github.io/vibecue/?lang=en#feature) · [Hand off a chat](https://iphsiibl.github.io/vibecue/?lang=en#single-handoff)
+## [New here? Start with one sentence ↗](https://iphsiibl.github.io/vibecue/?lang=en#start)
 
-Choose from **15 tools, 12 workflows, 49 development steps, and 32 standalone prompts**. Select **Try example** and paste the current step into Codex, Claude Code, Cursor, or your preferred coding assistant. Prefer to work offline? [Download the bilingual Markdown collection](https://github.com/Iphsiibl/vibecue/releases/latest).
+> I'd like a family chore tracker. When I check off “Take out the trash” and reload, it should stay checked. Tapping again should undo it.
 
-VibeCue runs in your browser without an account or API key. The [default site](https://iphsiibl.github.io/vibecue/) opens in Simplified Chinese. Use [the English link](https://iphsiibl.github.io/vibecue/?lang=en) with `?lang=en` or switch languages in the header or inside a prompt. Progress carries over, and your task, constraints, and handoff notes stay exactly as you typed them. VibeCue saves your edits to the English and Chinese prompt text separately.
+1. Open [Quick start](https://iphsiibl.github.io/vibecue/?lang=en#start), choose **Build**, and enter the request above or select **Try example**. For an existing project, choose **Add a feature** or **Fix a bug**.
+2. Select **Open first step**, then **Preview** to check the full prompt. Choose **Copy step** and send it in Codex, Claude Code, or Cursor. By default, the prompt asks for a plain-language explanation and a check you can try yourself.
+3. Check the proposed features for version one. Select **Mark done** and send the next step in the same chat. Coding starts at step 3 of **Build**. Open the preview your assistant gives you, check off a chore, reload, and uncheck it.
+
+[![Define a task and a test case, pick a prompt, build with AI, verify the result, and carry progress into the next round](docs/images/en/overview.svg)](https://iphsiibl.github.io/vibecue/?lang=en#start)
+
+**Already have a site?** The [First-time user walkthrough](https://iphsiibl.github.io/vibecue/?lang=en#single-first-visit) asks your agent to try the site as a new visitor, fix issues, and retest. For feedback only, choose [Critique a page design](https://iphsiibl.github.io/vibecue/?lang=en#single-ui-review).
+
+The [default site](https://iphsiibl.github.io/vibecue/) opens in Simplified Chinese. Switch languages in the header or inside a prompt. Your progress and inputs carry over. Edits to the English and Chinese prompt text are saved separately. [Download the bilingual Markdown collection](https://github.com/Iphsiibl/vibecue/releases/latest) for offline use.
 
 ## Find the right tool for the task
+
+Press <kbd>/</kbd> on the [homepage](https://iphsiibl.github.io/vibecue/?lang=en) and search for “make it pretty,” “keeps failing,” or “explain” to find relevant tools. Or choose a situation under **Find by issue**.
 
 <table>
 <tr><td width="50%" valign="top"><a href="https://iphsiibl.github.io/vibecue/?lang=en#rescue"><img src="assets/tools/rescue.svg" alt="AI rescue kit" width="96"><br><strong>AI rescue kit ↗</strong></a><p>Break a debugging loop with a test that distinguishes likely causes.</p></td>
@@ -43,9 +53,7 @@ VibeCue runs in your browser without an account or API key. The [default site](h
 
 [Open the toolkit](https://iphsiibl.github.io/vibecue/?lang=en#tools) · [Follow one feature from first request to debugging](docs/toolkit.en.md) · [Product roadmap](ROADMAP.en.md)
 
-Try an example or write your own task. The toolkit assembles instructions locally and keeps your drafts in this tab. Choose a preset for tools, web design, or prompt details. **Copy original** always copies the unchanged template.
-
-### Explore all 15 tools
+### More tools by goal
 
 | What you need | Open a tool |
 | --- | --- |
@@ -59,9 +67,9 @@ The tools prepare instructions for your coding agent. They do not run Git comman
 
 ## Want a better-looking page, but unsure what to change?
 
-Open [Frontend design](https://iphsiibl.github.io/vibecue/?lang=en#design) and choose **Redesign**, **Build**, **Review**, or **Refine**. Pick one of six visual examples or let the assistant choose a direction based on your project. For a redesign, you can keep your existing brand.
+Open [Web design](https://iphsiibl.github.io/vibecue/?lang=en#design) and choose **Redesign**, **Build**, **Review**, or **Refine**. Pick one of six visual examples or let the assistant choose a direction based on your project. For a redesign, you can keep your existing brand.
 
-Choose from seven common issues, such as **Crowded text** or **Unclear hierarchy**. Describe the page’s purpose and what must stay intact. Preview the prompt, then copy it to your coding agent. The form keeps your entries in the current tab.
+Choose from seven common issues, such as **Crowded text** or **Unclear hierarchy**. Describe the page’s purpose and what must stay intact. Preview the prompt, then copy it to your coding agent.
 
 ```text
 Improve the reading dialog. Four instructions run together, making it easy to lose your place.
@@ -97,10 +105,11 @@ Choose a **workflow** when the next step depends on what you find, such as repro
 
 ### Use a standalone prompt for a specific task
 
-Press <kbd>/</kbd> to search. Select **Copy original** on a card for the unmodified template. To customize it, open the card and enter your task and constraints. Select **Edit** to change the wording and **Done** to return to reading mode. **Copy prompt** includes your inputs.
+Select **Copy original** on a card for the unmodified template. To customize it, open the card and enter your task and constraints. Select **Edit** to change the wording, then **Done**. Choose **Preview** to check the assembled instructions before selecting **Copy prompt**.
 
 | Situation | Try this prompt |
 | --- | --- |
+| You want to find where first-time visitors get stuck | [First-time user walkthrough](https://iphsiibl.github.io/vibecue/?lang=en#single-first-visit) |
 | Your assistant keeps reading unrelated files | [Narrow the search](https://iphsiibl.github.io/vibecue/?lang=en#single-context) |
 | You need to know what depends on a function | [Trace an unfamiliar module](https://iphsiibl.github.io/vibecue/?lang=en#single-trace) |
 | The main flow works but edge cases remain | [Add boundary tests](https://iphsiibl.github.io/vibecue/?lang=en#single-tests) |
@@ -122,7 +131,7 @@ Marking one as a favorite must leave the other unchanged.
 Reuse local storage. Leave accounts and cross-device sync out of the first release.
 ```
 
-Select **Copy step** and paste it into your assistant. The usage tip and placeholder text stay in VibeCue. Check the result before choosing **Mark done**. Use **Copy all** to review the whole plan up front.
+Select **Preview** to see the task, constraints, prompt, and selected preset together. Tips and placeholder text stay in VibeCue. Copy the step to your assistant and check the result before choosing **Mark done**. If you clicked too soon, **Undo** reopens the step you just completed and preserves your edits. **Copy all** copies the entire workflow.
 
 ### 2 · Continue verification in a new session
 
@@ -153,8 +162,10 @@ Next, test search and filtering with two different titles. Mark books A and B as
 - **Handoff notes** travel with their own step. Edit the previous goal before carrying it into the next round to keep the context short.
 - **Shared links** open the template in the selected language. They contain no project details.
 - **Markdown exports** include all rounds on the card, prompt edits in the selected language, and completion status. Check the file for private details before sharing.
+- **This tab** keeps drafts for Quick start, the toolkit, and web design. To keep a project record, open [Project memory](https://iphsiibl.github.io/vibecue/?lang=en#memory) and select **Save snapshot** or export JSON.
+- **This browser** stores tasks, progress, bookmarks, history, default presets, and saved snapshots. Pick up a task from **Recent**. Records do not sync automatically across devices.
 
-Bookmark frequently used prompts or reopen a recent item. VibeCue stores your work in this browser only. Clearing site data removes your records. You can also select **Clear local data** in the [guide](https://iphsiibl.github.io/vibecue/?lang=en#guide). Keep API keys, production credentials, and personal data out of your prompts.
+Clearing site data removes your records. You can also select **Clear local data** in the [guide](https://iphsiibl.github.io/vibecue/?lang=en#guide). Keep API keys, production credentials, and personal data out of your prompts.
 
 ## Run locally and contribute
 
@@ -175,6 +186,7 @@ Open the local site in [English](http://127.0.0.1:5173/?lang=en) or [Simplified 
 | Workflows | [English](data/flows.en.js) · [Simplified Chinese](data/flows.js) |
 | Standalone prompts | [English](data/singles.en.js) · [Simplified Chinese](data/singles.js) |
 | Language switching and category names | [i18n.js](i18n.js) |
+| Quick start and tool suggestions | [start.js](start.js) · [finder.js](finder.js) · [jump.js](jump.js) |
 | Search, prompt assembly, progress, and export | [library.js](library.js) |
 | Catalog, workspace, and browser storage | [app.js](app.js) · [workspace.js](workspace.js) · [storage.js](storage.js) |
 | Toolkit and preferences | [toolkit.js](toolkit.js) · [toolkit.css](toolkit.css) · [presets.js](data/presets.js) |
@@ -197,6 +209,7 @@ python -m playwright install chromium
 python tests/browser.py
 python tests/toolkit_browser.py
 python tests/roadmap_browser.py
+python tests/newcomer_browser.py
 ```
 
 The tests use isolated sessions and a mock clipboard to check language switching, saved drafts, copied text, handoffs, persistence across reloads, exports, and clearing records. See the [playbook](docs/playbook.en.md) for more examples and the reasoning behind the prompts.

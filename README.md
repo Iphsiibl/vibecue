@@ -11,6 +11,8 @@
   <a href="https://github.com/Iphsiibl/vibecue/releases/latest"><img alt="最新版本" src="https://img.shields.io/github/v/release/Iphsiibl/vibecue?color=ff561e"></a>
 </p>
 <p align="center">
+  <a href="https://iphsiibl.github.io/vibecue/#start"><strong>新手起步 ↗</strong></a>
+  &nbsp; · &nbsp;
   <a href="https://iphsiibl.github.io/vibecue/"><strong>打开提示词工厂 ↗</strong></a>
   &nbsp; · &nbsp;
   <a href="https://iphsiibl.github.io/vibecue/#tools"><strong>工具箱 ↗</strong></a>
@@ -20,19 +22,27 @@
   <a href="docs/prompts.md">在 GitHub 复制提示词</a>
   &nbsp; · &nbsp;
   <a href="docs/playbook.md">实战指南</a>
-  &nbsp; · &nbsp;
-  <a href="https://github.com/Iphsiibl/vibecue/issues/new?template=prompt.yml">提个新场景</a>
 </p>
 
-[![明确任务和验收例子，选择提示词，交给 AI 逐步开发，验证新旧行为，再按反馈迭代](docs/images/overview.svg)](https://iphsiibl.github.io/vibecue/)
+VibeCue 把你想做的事整理成可以复制给 AI 编程助手的提示词。网页免登录、无需 API Key，提供 **15 个开发工具、12 套工作流、49 个步骤和 33 条独立提示词**。
 
-**先试一个真实任务**　[做出第一版](https://iphsiibl.github.io/vibecue/#mvp) · [修复 Bug](https://iphsiibl.github.io/vibecue/#debug) · [给旧项目加功能](https://iphsiibl.github.io/vibecue/#feature) · [换会话交接](https://iphsiibl.github.io/vibecue/#single-handoff)
+## [第一次用？从一句话开始 ↗](https://iphsiibl.github.io/vibecue/#start)
 
-VibeCue 提供 **15 个开发工具、12 套工作流、49 个步骤和 32 条独立提示词**。选一个场景，点「填入示例」试读，再把当前步骤复制到 Codex、Claude Code、Cursor 或其他编程助手里。网页无需登录或配置 API Key。
+> 我想做个家务打卡网页。勾选「倒垃圾」后刷新，勾号还在。再点一次就能取消。
 
-默认语言是简体中文，也可直接进入 [English](https://iphsiibl.github.io/vibecue/?lang=en)。在顶栏或提示词详情里切换语言，进度和手写内容都会保留。中英文正文修改分别保存。偏好离线使用？[下载双语 Markdown 提示词包](https://github.com/Iphsiibl/vibecue/releases/latest)。
+1. 打开[新手起步](https://iphsiibl.github.io/vibecue/#start)，选 **从零开始**，写下上面这句话或点 **填入示例**。已有项目也能选「加个功能」或「修个问题」。
+2. 点 **打开第一步**，用 **预览全文** 核对要发送的内容。点 **复制当前步骤**，粘贴到 Codex、Claude Code 或 Cursor 的对话框里发送。默认勾选的新手选项会请 AI 用日常语言解释，告诉你怎样检查结果。
+3. 先看 AI 列出的第一版功能是否符合预期，再点 **完成并继续**，把下一步发到同一个对话。从零开始的第 3 步才写代码。拿到预览地址后，试试「勾选 → 刷新 → 取消」。
+
+[![明确任务和验收例子，选择提示词，交给 AI 逐步开发，验证新旧行为，再按反馈迭代](docs/images/overview.svg)](https://iphsiibl.github.io/vibecue/#start)
+
+**已经有网站了？** [新手视角全站体验与改进](https://iphsiibl.github.io/vibecue/#single-first-visit)会请 AI 像新用户一样试用网站、修复卡点并复测。只想先听建议，可选[界面评审](https://iphsiibl.github.io/vibecue/#single-ui-review)。
+
+默认简体中文，可切换至 [English](https://iphsiibl.github.io/vibecue/?lang=en#start)。进度和手写内容保留，中英文正文修改分别保存。偏好离线使用？[下载双语 Markdown 提示词包](https://github.com/Iphsiibl/vibecue/releases/latest)。
 
 ## 现在遇到了什么问题？
+
+在[首页](https://iphsiibl.github.io/vibecue/)按 <kbd>/</kbd>，直接搜「网页不好看」「修不好」或「看不懂」就能找到相关工具。也可以点 **按问题找**，挑一个最接近的场景。
 
 <table>
 <tr><td width="50%" valign="top"><a href="https://iphsiibl.github.io/vibecue/#rescue"><img src="assets/tools/rescue.svg" alt="AI 卡死急救箱" width="96"><br><strong>AI 卡死急救箱 ↗</strong></a><p>同一个 Bug 修了三次？换一种方法验证根因。</p></td>
@@ -43,9 +53,7 @@ VibeCue 提供 **15 个开发工具、12 套工作流、49 个步骤和 32 条�
 
 [打开开发工具箱](https://iphsiibl.github.io/vibecue/#tools) · [看一个收藏功能如何从需求走到排障](docs/toolkit.md) · [产品路线图](ROADMAP.md)
 
-点击「填入示例」或写下自己的任务。工具箱在本地组装提示词，草稿只留在当前标签页。行为预设可用于工具、前端设计和提示词详情。「复制原文」始终保留原始模板。
-
-### 继续探索 15 个开发工具
+### 按场景找更多工具
 
 | 想做什么 | 点开就能用 |
 | --- | --- |
@@ -61,7 +69,7 @@ VibeCue 提供 **15 个开发工具、12 套工作流、49 个步骤和 32 条�
 
 打开[前端设计](https://iphsiibl.github.io/vibecue/#design)，选择 **美化现有页面、从零建站、只做评审** 或 **继续精修**。从 6 种风格样例中挑一个喜欢的方向，或让助手根据项目判断。改版时可以保留现有品牌风格。
 
-从 7 个常见问题中勾选你看到的现象，例如「字和内容太挤」「看不出重点」。补充页面用途和必须保留的行为，预览提示词，再复制给 Agent。表单内容保存在当前标签页。
+从 7 个常见问题中勾选你看到的现象，例如「字和内容太挤」「看不出重点」。补充页面用途和必须保留的行为，预览提示词，再复制给 Agent。
 
 ```text
 请改善阅读弹窗。四条指令现在挤成一段，用户很难找到下一步。
@@ -96,10 +104,11 @@ VibeCue 提供 **15 个开发工具、12 套工作流、49 个步骤和 32 条�
 
 ### 用一条提示词解决眼前的问题
 
-按 <kbd>/</kbd> 搜索关键词。卡片上的 **复制原文** 只取原始模板。想定制时，打开卡片填写任务和约束，点 **编辑** 修改正文，再点 **完成编辑** 返回阅读模式。点 **复制提示词** 即可带上填写的内容。
+卡片上的 **复制原文** 只取原始模板。想定制时，打开卡片填写任务和约束，点 **编辑** 修改正文，再点 **完成编辑**。用 **预览全文** 核对合并后的内容，再点 **复制提示词**。
 
 | 常见时刻 | 试试这条 |
 | --- | --- |
+| 网站已经能用，想知道新用户会卡在哪一步 | [新手视角全站体验与改进](https://iphsiibl.github.io/vibecue/#single-first-visit) |
 | 代码库太大，AI 读了许多无关文件 | [缩小代码阅读范围](https://iphsiibl.github.io/vibecue/#single-context) |
 | 修改一个函数，想知道会影响谁 | [读懂陌生模块](https://iphsiibl.github.io/vibecue/#single-trace) |
 | 主路径跑通了，担心遗漏边界 | [补齐边界用例](https://iphsiibl.github.io/vibecue/#single-tests) |
@@ -110,7 +119,7 @@ VibeCue 提供 **15 个开发工具、12 套工作流、49 个步骤和 32 条�
 
 ### 1 · 写下验收方式
 
-打开 [MVP 工作流](https://iphsiibl.github.io/vibecue/#mvp)，在「本轮任务」里试试这段话。
+打开 [MVP 工作流](https://iphsiibl.github.io/vibecue/#mvp)，在「想让 AI 做什么？」里试试这段话。
 
 ```text
 书架 · 收藏后刷新仍保留
@@ -119,7 +128,7 @@ VibeCue 提供 **15 个开发工具、12 套工作流、49 个步骤和 32 条�
 沿用本地存储，第一版不做账号与跨设备同步。
 ```
 
-点 **复制当前步骤**，把提示词发给 AI。使用说明和未填入的示例会留在页面上。核对结果后，点 **完成并继续**。需要先通读完整计划时，点 **复制整套**。
+点 **预览全文** 核对任务、约束、正文和选用的行为预设。使用说明和未填入的示例会留在页面上。复制当前步骤发给 AI，核对结果后点 **完成并继续**。误点时可用 **撤销完成** 返回刚才那一步，手写修改会保留。要一次复制全部步骤，点 **复制整套**。
 
 ### 2 · 换个会话继续验证
 
@@ -149,8 +158,10 @@ VibeCue 提供 **15 个开发工具、12 套工作流、49 个步骤和 32 条�
 - **交接摘要** 仅加入对应步骤。新一轮可编辑上轮目标，避免反复带入全部历史。
 - **分享链接** 打开当前语言的模板。对方看不到你的项目内容。
 - **导出 Markdown** 包含这张卡片的全部轮次、当前语言的正文修改和完成进度。转发文件前请检查其中的项目信息。
+- **当前标签页** 暂存新手起步的输入、工具箱与前端设计草稿。要长期保留项目记录，请在[项目长期记忆](https://iphsiibl.github.io/vibecue/#memory)里点 **存入项目空间** 或导出 JSON。
+- **当前浏览器** 保存已打开的任务与进度、收藏、历史、默认预设和主动保存的快照。可从 **最近使用** 继续，记录不会自动同步到其他设备。
 
-用书签保存常用条目，或从 **最近使用** 找回上次进度。记录保存在当前浏览器的本地存储中，没有账户同步。清除站点数据会丢失记录。可通过 **使用指南 → 清除本地记录** 主动清空。请勿在任务中填写密钥、生产凭据或真实用户资料。
+清除站点数据会丢失记录。可通过 **使用指南 → 清除本地记录** 主动清空。请勿填写密钥、生产凭据或真实用户资料。
 
 ## 本地运行与贡献
 
@@ -171,6 +182,7 @@ python -m http.server 5173 --bind 127.0.0.1
 | 工作流 | [中文版](data/flows.js) · [英文版](data/flows.en.js) |
 | 独立提示词 | [中文版](data/singles.js) · [英文版](data/singles.en.js) |
 | 语言切换和分类名称 | [i18n.js](i18n.js) |
+| 新手起步与工具推荐 | [start.js](start.js) · [finder.js](finder.js) · [jump.js](jump.js) |
 | 搜索、拼接、进度和导出 | [library.js](library.js) |
 | 目录、工作区和本地存储 | [app.js](app.js) · [workspace.js](workspace.js) · [storage.js](storage.js) |
 | 工具箱与预设 | [toolkit.js](toolkit.js) · [toolkit.css](toolkit.css) · [presets.js](data/presets.js) |
@@ -193,6 +205,7 @@ python -m playwright install chromium
 python tests/browser.py
 python tests/toolkit_browser.py
 python tests/roadmap_browser.py
+python tests/newcomer_browser.py
 ```
 
 浏览器测试使用独立会话及模拟剪贴板，检查中英文切换、草稿保留、复制内容、跨轮交接、刷新恢复、导出和清除记录。更多设计依据与示例见[实战指南](docs/playbook.md)。
