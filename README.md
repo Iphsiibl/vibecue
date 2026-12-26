@@ -13,6 +13,8 @@
 <p align="center">
   <a href="https://iphsiibl.github.io/vibecue/"><strong>打开提示词工厂 ↗</strong></a>
   &nbsp; · &nbsp;
+  <a href="https://iphsiibl.github.io/vibecue/#design"><strong>前端设计 ↗</strong></a>
+  &nbsp; · &nbsp;
   <a href="docs/prompts.md">在 GitHub 复制提示词</a>
   &nbsp; · &nbsp;
   <a href="docs/playbook.md">实战指南</a>
@@ -24,9 +26,23 @@
 
 **先试一个真实任务**　[做出第一版](https://iphsiibl.github.io/vibecue/#mvp) · [修复 Bug](https://iphsiibl.github.io/vibecue/#debug) · [给旧项目加功能](https://iphsiibl.github.io/vibecue/#feature) · [换会话交接](https://iphsiibl.github.io/vibecue/#single-handoff)
 
-VibeCue 把开发任务拆成 **9 套工作流、37 个步骤和 24 条独立提示词**。选一个场景，点「填入示例」试读，再把当前步骤复制到 Codex、Claude Code、Cursor 或其他编程助手里。网页无需登录或配置 API Key。
+VibeCue 提供 **12 套工作流、49 个步骤和 32 条独立提示词**。选一个场景，点「填入示例」试读，再把当前步骤复制到 Codex、Claude Code、Cursor 或其他编程助手里。网页无需登录或配置 API Key。
 
 默认语言是简体中文，也可直接进入 [English](https://iphsiibl.github.io/vibecue/?lang=en)。在顶栏或提示词详情里切换语言，进度和手写内容都会保留。中英文正文修改分别保存。偏好离线使用？[下载双语 Markdown 提示词包](https://github.com/Iphsiibl/vibecue/releases/latest)。
+
+## 想让页面更好看，又说不清怎么改？
+
+打开[前端设计](https://iphsiibl.github.io/vibecue/#design)，选择 **美化现有页面、从零建站、只做评审** 或 **继续精修**。从 6 种风格样例中挑一个喜欢的方向，或让助手根据项目判断。改版时可以保留现有品牌风格。
+
+从 7 个常见问题中勾选你看到的现象，例如「字和内容太挤」「看不出重点」。补充页面用途和必须保留的行为，预览提示词，再复制给 Agent。表单内容保存在当前标签页。
+
+```text
+请改善阅读弹窗。四条指令现在挤成一段，用户很难找到下一步。
+按原有换行分段，拉开段落间距，保留当前配色和复制功能。
+在 1440px 和 390px 宽度下用同一篇长文验证。滚到底时末行应完整可见，复制内容应与原文一致。
+```
+
+查看[前端设计入门指南](docs/frontend.md)，学会用截图描述问题、设计官网首屏，或只针对上一版没改好的地方继续精修。
 
 ## 选工作流还是独立提示词？
 
@@ -42,6 +58,9 @@ VibeCue 把开发任务拆成 **9 套工作流、37 个步骤和 24 条独立提
 | 给现有项目加功能 | [现有项目新增功能](https://iphsiibl.github.io/vibecue/#feature) | 新行为和一个必须保留的旧行为 |
 | 修复反复出现的错误 | [Bug 定位与修复](https://iphsiibl.github.io/vibecue/#debug) | 最短复现路径、预期和实测 |
 | 把设计稿做成页面 | [从草图到响应式页面](https://iphsiibl.github.io/vibecue/#ui) | 参考图、真实文案和目标屏宽 |
+| 没有设计稿，想做官网 | [从零设计产品落地页](https://iphsiibl.github.io/vibecue/#web-design) | 产品照片和访客最应该完成的一件事 |
+| 现有页面显得杂乱 | [让现有网页更好看](https://iphsiibl.github.io/vibecue/#ui-redesign) | 现状截图、最难用的地方和要保留的操作 |
+| 不同页面像几个网站 | [统一多页产品的视觉风格](https://iphsiibl.github.io/vibecue/#ui-system) | 用作基准的页面和其他页面上的同类组件 |
 | 清理技术债 | [小步重构旧代码](https://iphsiibl.github.io/vibecue/#refactor) | 一处重复逻辑和不能变的外部行为 |
 | 发布静态应用 | [静态网站上线](https://iphsiibl.github.io/vibecue/#release) | 部署目标、访问路径和可用的构建命令 |
 | 在产品里使用大模型 | [接入 AI 功能](https://iphsiibl.github.io/vibecue/#api) | 脱敏输入、合格输出和调用预算 |
@@ -73,7 +92,7 @@ VibeCue 把开发任务拆成 **9 套工作流、37 个步骤和 24 条独立提
 沿用本地存储，第一版不做账号与跨设备同步。
 ```
 
-点 **复制当前步骤**，把提示词发给 AI。橙色说明和未填入的示例会留在页面上。核对结果后，点 **完成并继续**。需要先通读完整计划时，点 **复制整套**。
+点 **复制当前步骤**，把提示词发给 AI。使用说明和未填入的示例会留在页面上。核对结果后，点 **完成并继续**。需要先通读完整计划时，点 **复制整套**。
 
 ### 2 · 换个会话继续验证
 

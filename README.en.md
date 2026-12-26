@@ -13,6 +13,8 @@
 <p align="center">
   <a href="https://iphsiibl.github.io/vibecue/?lang=en"><strong>Open VibeCue ↗</strong></a>
   &nbsp; · &nbsp;
+  <a href="https://iphsiibl.github.io/vibecue/?lang=en#design"><strong>Frontend design ↗</strong></a>
+  &nbsp; · &nbsp;
   <a href="docs/prompts.en.md">Copy prompts on GitHub</a>
   &nbsp; · &nbsp;
   <a href="docs/playbook.en.md">Walkthrough</a>
@@ -24,9 +26,24 @@
 
 **Try a task** · [Build an MVP](https://iphsiibl.github.io/vibecue/?lang=en#mvp) · [Fix a bug](https://iphsiibl.github.io/vibecue/?lang=en#debug) · [Add a feature](https://iphsiibl.github.io/vibecue/?lang=en#feature) · [Hand off a chat](https://iphsiibl.github.io/vibecue/?lang=en#single-handoff)
 
-Choose from **9 workflows, 37 development steps, and 24 standalone prompts**. Select **Try example** and paste the current step into Codex, Claude Code, Cursor, or your preferred coding assistant. Prefer to work offline? [Download the bilingual Markdown collection](https://github.com/Iphsiibl/vibecue/releases/latest).
+Choose from **12 workflows, 49 development steps, and 32 standalone prompts**. Select **Try example** and paste the current step into Codex, Claude Code, Cursor, or your preferred coding assistant. Prefer to work offline? [Download the bilingual Markdown collection](https://github.com/Iphsiibl/vibecue/releases/latest).
 
 VibeCue runs in your browser without an account or API key. The [default site](https://iphsiibl.github.io/vibecue/) opens in Simplified Chinese. Use [the English link](https://iphsiibl.github.io/vibecue/?lang=en) with `?lang=en` or switch languages in the header or inside a prompt. Progress carries over, and your task, constraints, and handoff notes stay exactly as you typed them. VibeCue saves your edits to the English and Chinese prompt text separately.
+
+## Want a better-looking page, but unsure what to change?
+
+Open [Frontend design](https://iphsiibl.github.io/vibecue/?lang=en#design) and choose **Redesign**, **Build**, **Review**, or **Refine**. Pick one of six visual examples or let the assistant choose a direction based on your project. For a redesign, you can keep your existing brand.
+
+Choose from seven common issues, such as **Crowded text** or **Unclear hierarchy**. Describe the page’s purpose and what must stay intact. Preview the prompt, then copy it to your coding agent. The form keeps your entries in the current tab.
+
+```text
+Improve the reading dialog. Four instructions run together, making it easy to lose your place.
+Use the existing line breaks to form paragraphs. Increase paragraph spacing and keep the colors and copy action.
+Test the same long passage at 1440px and 390px wide. Scroll to the end and confirm the last line is fully visible.
+Check that the copied text still matches the original.
+```
+
+The [frontend design guide](docs/frontend.en.md) shows how to annotate a screenshot, design the first screen of a new site, and ask for a focused revision.
 
 ## Workflow or standalone prompt?
 
@@ -42,6 +59,9 @@ Choose a **workflow** when the next step depends on what you find, such as repro
 | Extend an existing project | [Add a feature](https://iphsiibl.github.io/vibecue/?lang=en#feature) | A new behavior and an existing one to preserve |
 | Fix a recurring bug | [Reproduce and fix a bug](https://iphsiibl.github.io/vibecue/?lang=en#debug) | The shortest reproduction, expected result, and actual result |
 | Turn a sketch into a working page | [Build a responsive UI](https://iphsiibl.github.io/vibecue/?lang=en#ui) | A reference image, real copy, and target screen sizes |
+| Start a site without a mockup | [Design a landing page](https://iphsiibl.github.io/vibecue/?lang=en#web-design) | A product photo and one action visitors should take |
+| Fix a cluttered layout | [Redesign an existing page](https://iphsiibl.github.io/vibecue/?lang=en#ui-redesign) | A screenshot, the main obstacle, and an action to preserve |
+| Make several screens feel consistent | [Unify a product’s UI](https://iphsiibl.github.io/vibecue/?lang=en#ui-system) | A reference page and matching components on other screens |
 | Reduce technical debt | [Refactor in small steps](https://iphsiibl.github.io/vibecue/?lang=en#refactor) | Duplicated logic and behavior that must stay intact |
 | Publish a static app | [Deploy a static site](https://iphsiibl.github.io/vibecue/?lang=en#release) | A host, base path, and build command |
 | Add a language model to a product | [Integrate an AI feature](https://iphsiibl.github.io/vibecue/?lang=en#api) | A sanitized input, an acceptable output, and a cost limit |
@@ -75,7 +95,7 @@ Marking one as a favorite must leave the other unchanged.
 Reuse local storage. Leave accounts and cross-device sync out of the first release.
 ```
 
-Select **Copy step** and paste it into your assistant. The orange usage tip and gray placeholder text stay in VibeCue. Check the result before choosing **Mark done**. Use **Copy all** to review the whole plan up front.
+Select **Copy step** and paste it into your assistant. The usage tip and placeholder text stay in VibeCue. Check the result before choosing **Mark done**. Use **Copy all** to review the whole plan up front.
 
 ### 2 · Continue verification in a new session
 
