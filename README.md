@@ -1,3 +1,5 @@
+**简体中文** · [English](./README.en.md)
+
 <p align="center">
   <a href="https://iphsiibl.github.io/vibecue/"><img src="assets/mark.svg" width="68" alt="VibeCue 工厂标志"></a>
 </p>
@@ -13,13 +15,21 @@
   <a href="https://github.com/Iphsiibl/vibecue/issues/new">提个新场景</a>
 </p>
 
-[![VibeCue 白色主题首页，提供工作流、独立提示词、搜索、分类和收藏](docs/images/catalog.png)](https://iphsiibl.github.io/vibecue/)
+[![明确任务和验收例子，选择提示词，交给 AI 逐步开发，验证新旧行为，再按反馈迭代](docs/images/overview.svg)](https://iphsiibl.github.io/vibecue/)
 
 想用 AI 做一个新项目、给旧项目加功能，或接手一段出错的代码？选好场景，把当前步骤复制到你正在使用的编程助手里。每一步都说明该给哪些信息、要得到什么结果，以及怎样检查结果。
 
-网页无需登录或配置 API Key。你可以把提示词粘贴到 Codex、Claude Code、Cursor 或其他工具里使用。
+网页无需登录或配置 API Key。你可以把提示词粘贴到 Codex、Claude Code、Cursor 或其他编程助手里使用。
 
-## 现在要做什么？
+[默认站点](https://iphsiibl.github.io/vibecue/) 使用简体中文。[英文站点](https://iphsiibl.github.io/vibecue/?lang=en) 在网址中加了 `?lang=en`。在顶栏或提示词详情里切换语言，工作流进度、任务、约束和交接摘要都会保留，手写内容保持原样。中英文提示词正文的修改分别保存，切回原语言即可继续编辑。
+
+## 选工作流还是独立提示词？
+
+如果下一步取决于上一步的结果，例如先复现故障，再定位、修复并回归测试，选**工作流**。只想检查一份改动或补几个用例，选**独立提示词**。
+
+![下一步要看上一步的结果吗？需要就用工作流，否则用独立提示词](docs/images/choose.svg)
+
+### 按开发目标选择工作流
 
 | 你的任务 | 点开即可用 | 先准备一个具体例子 |
 | --- | --- | --- |
@@ -32,6 +42,18 @@
 | 在产品里使用大模型 | [接入 AI 功能](https://iphsiibl.github.io/vibecue/#api) | 脱敏输入、合格输出和调用预算 |
 | 解决卡顿 | [性能瓶颈排查与优化](https://iphsiibl.github.io/vibecue/#performance) | 数据量、复现操作和可接受的延迟 |
 | 试一试创意交互 | [创意互动原型](https://iphsiibl.github.io/vibecue/#creative) | 用户做一个动作后，应看到什么反馈 |
+
+### 用一条提示词解决眼前的问题
+
+按 <kbd>/</kbd> 搜索关键词。卡片上的 **复制原文** 只取原始模板。想定制时，打开卡片填写任务和约束，点 **编辑** 修改正文，再点 **完成编辑** 返回阅读模式。点 **复制提示词** 即可带上填写的内容。
+
+| 常见时刻 | 试试这条 |
+| --- | --- |
+| 代码库太大，AI 读了许多无关文件 | [缩小代码阅读范围](https://iphsiibl.github.io/vibecue/#single-context) |
+| 修改一个函数，想知道会影响谁 | [读懂陌生模块](https://iphsiibl.github.io/vibecue/#single-trace) |
+| 主路径跑通了，担心遗漏边界 | [补齐边界用例](https://iphsiibl.github.io/vibecue/#single-tests) |
+| 对话太长，需要换一个会话 | [压缩上下文交接](https://iphsiibl.github.io/vibecue/#single-handoff) |
+| 准备提交，想检查改动范围 | [审查本次改动](https://iphsiibl.github.io/vibecue/#single-review) |
 
 ## 跟着一个例子走一轮
 
@@ -46,46 +68,36 @@
 沿用本地存储，第一版不做账号与跨设备同步。
 ```
 
-点 **复制当前步骤**，把提示词发给 AI。橙色说明和输入框中的灰色示例不会跟着复制。确认当前产出符合预期，再点 **完成并继续**。需要先通读完整计划时，点 **复制整套**。
+点 **复制当前步骤**，把提示词发给 AI。橙色说明和未填入的示例会留在页面上。核对结果后，点 **完成并继续**。需要先通读完整计划时，点 **复制整套**。
 
-![已完成需求梳理，第二步要求选定实现方案并注明检查方式](docs/images/steps.png)
+### 2 · 换个会话继续验证
 
-### 2 · 用一条提示词解决眼前的问题
+同一个会话里，直接复制下一步即可。换助手或换会话前，用 [压缩上下文交接](https://iphsiibl.github.io/vibecue/#single-handoff) 提炼关键信息，再将摘要填入下一步的「交接摘要」。
 
-按 <kbd>/</kbd> 搜索关键词。卡片上的 **复制原文** 只取原始模板。点开卡片可加入任务、约束和改写后的正文，再复制定制版。
+![从旧对话中去掉重复日志，保留目标、约束、相关文件、关键决定、验证结果和下一步](docs/images/handoff.svg)
 
-| 常见时刻 | 试试这条 |
-| --- | --- |
-| 代码库太大，AI 读了许多无关文件 | [缩小代码阅读范围](https://iphsiibl.github.io/vibecue/#single-context) |
-| 修改一个函数，想知道会影响谁 | [读懂陌生模块](https://iphsiibl.github.io/vibecue/#single-trace) |
-| 主路径跑通了，担心遗漏边界 | [补齐边界用例](https://iphsiibl.github.io/vibecue/#single-tests) |
-| 对话太长，需要换一个会话 | [压缩上下文交接](https://iphsiibl.github.io/vibecue/#single-handoff) |
-| 准备提交，想检查改动范围 | [审查本次改动](https://iphsiibl.github.io/vibecue/#single-review) |
+假设同名书的单元测试已通过，浏览器刷新还没验证，交接时可以这样写。
 
-<p align="center">
-  <img src="docs/images/single.png" width="630" alt="独立提示词编辑界面，示例为压缩上下文交接">
-</p>
+```text
+按书籍 ID 保存收藏，沿用本地存储。入口在 src/books/favorites.ts。
+同名书独立切换的单元测试已通过。请在浏览器里试一次「收藏 → 刷新 → 取消 → 刷新」，
+确认两次刷新后都能保留最后的选择。
+```
 
 ### 3 · 用上一轮结果启动新需求
 
-收藏功能验收后，用户想要「只看收藏」。点 **追加需求**，写下新行为和一个组合测试。新一轮会切换到功能迭代工作流，原轮次仍能打开。
+收藏功能验收后，读者想要「只看收藏」开关。点 **追加需求**，写下新增行为和需要保留的搜索、排序规则。新一轮会切换到功能迭代工作流，原轮次仍能打开。
 
-<p align="center">
-  <img src="docs/images/iteration.png" width="480" alt="追加只看收藏开关，保留排序和搜索，把实测结果带入首步">
-</p>
+![第一轮只收藏两本同名书中的第一本，第二轮打开只看收藏开关，书架只显示第一本](docs/images/iteration.svg)
 
-- **本轮任务和约束** 随本轮各步一起复制。
-- **交接摘要** 仅加入对应步骤。新一轮可编辑上轮目标，避免反复带入全部历史。
-- **分享链接** 只包含模板编号。对方看不到你的项目内容。
-- **导出 Markdown** 会包含这张卡片的全部轮次、编辑内容和完成进度。转发文件前请检查其中的项目信息。
+再用两本书名不同的书验收搜索与筛选的组合。收藏 A、B，搜索 A，再打开开关。此时应只看到 A。取消收藏 A 后应显示空状态，清空搜索后应只看到 B。
 
 ## 随时回来继续
 
-<p align="center">
-  <img src="docs/images/mobile.png" width="39%" alt="手机端分类和工作流进度">
-  &nbsp;&nbsp;
-  <img src="docs/images/mobile-editor.png" width="39%" alt="手机端提示词编辑和复制按钮">
-</p>
+- **本轮任务和约束** 随本轮各步一起复制。
+- **交接摘要** 仅加入对应步骤。新一轮可编辑上轮目标，避免反复带入全部历史。
+- **分享链接** 打开当前语言的模板。对方看不到你的项目内容。
+- **导出 Markdown** 包含这张卡片的全部轮次、当前语言的正文修改和完成进度。转发文件前请检查其中的项目信息。
 
 用书签保存常用条目，或从 **最近使用** 找回上次进度。记录保存在当前浏览器的本地存储中，没有账户同步。清除站点数据会丢失记录。可通过 **使用指南 → 清除本地记录** 主动清空。请勿在任务中填写密钥、生产凭据或真实用户资料。
 
@@ -99,16 +111,18 @@ cd vibecue
 python -m http.server 5173 --bind 127.0.0.1
 ```
 
-访问 [本地网页](http://127.0.0.1:5173/)。本仓库使用 GitHub Pages 发布 `main` 分支根目录。
+访问本地[中文版](http://127.0.0.1:5173/)或[英文版](http://127.0.0.1:5173/?lang=en)。本仓库使用 GitHub Pages 发布 `main` 分支根目录。
 
 | 想修改的内容 | 入口 |
 | --- | --- |
-| 工作流和独立提示词 | [data/flows.js](data/flows.js) · [data/singles.js](data/singles.js) |
+| 工作流 | [中文版](data/flows.js) · [英文版](data/flows.en.js) |
+| 独立提示词 | [中文版](data/singles.js) · [英文版](data/singles.en.js) |
+| 语言切换和分类名称 | [i18n.js](i18n.js) |
 | 搜索、拼接、进度和导出 | [library.js](library.js) |
 | 目录、工作区和本地存储 | [app.js](app.js) · [workspace.js](workspace.js) · [storage.js](storage.js) |
 | 设计与插画 | [styles.css](styles.css) · [workspace.css](workspace.css) · [工厂插画生成提示词](docs/illustration.md) |
 
-新增条目时，请保留稳定、唯一的英文 `id`。用 `example` 示范一个具体任务，用 `tip` 解释何时使用，把可直接交给 AI 的正文放在 `prompt`。工作流的每一步都要能判断是否完成。
+新增条目时，请在中英文数据文件中成对添加，用同一个稳定、唯一的英文 `id` 关联两种语言。保持工作流步骤顺序一致，方便切换语言时延续进度。用 `example` 示范一个具体任务，用 `tip` 解释何时使用，把可直接交给 AI 的正文放在 `prompt`。每一步都应给出可验证的结果。
 
 用 Node.js 22 或更新版本运行内容、组合逻辑和存储测试。
 
@@ -124,4 +138,4 @@ python -m playwright install chromium
 python tests/browser.py
 ```
 
-浏览器测试使用独立会话及剪贴板替身，检查复制内容、跨轮交接、刷新恢复、导出和清除记录。更多设计依据与示例见[实战指南](docs/playbook.md)。
+浏览器测试使用独立会话及模拟剪贴板，检查中英文切换、草稿保留、复制内容、跨轮交接、刷新恢复、导出和清除记录。更多设计依据与示例见[实战指南](docs/playbook.md)。

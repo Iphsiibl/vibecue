@@ -1,0 +1,142 @@
+[简体中文](./README.md) · **English**
+
+<p align="center">
+  <a href="https://iphsiibl.github.io/vibecue/?lang=en"><img src="assets/mark.svg" width="68" alt="VibeCue factory logo"></a>
+</p>
+
+<h1 align="center">VibeCue</h1>
+<p align="center"><strong>A prompt factory for vibe coding</strong></p>
+<p align="center">9 workflows · 37 development steps · 24 standalone prompts</p>
+<p align="center">
+  <a href="https://iphsiibl.github.io/vibecue/?lang=en"><strong>Open VibeCue ↗</strong></a>
+  &nbsp; · &nbsp;
+  <a href="docs/playbook.en.md">From your first prompt to the next feature</a>
+  &nbsp; · &nbsp;
+  <a href="https://github.com/Iphsiibl/vibecue/issues/new">Suggest a use case</a>
+</p>
+
+[![Define a task and a test case, pick a prompt, build with AI, verify the result, and carry progress into the next round](docs/images/en/overview.svg)](https://iphsiibl.github.io/vibecue/?lang=en)
+
+Building a first release, adding a feature, or tracking down a bug? Pick a workflow and paste the current step into Codex, Claude Code, Cursor, or your preferred coding assistant. Each step explains what to supply, what to expect, and how to check the result.
+
+VibeCue runs in your browser without an account or API key. The [default site](https://iphsiibl.github.io/vibecue/) opens in Simplified Chinese. Use [the English link](https://iphsiibl.github.io/vibecue/?lang=en) with `?lang=en` or switch languages in the header or inside a prompt. Progress carries over, and your task, constraints, and handoff notes stay exactly as you typed them. VibeCue saves your edits to the English and Chinese prompt text separately.
+
+## Workflow or standalone prompt?
+
+Choose a **workflow** when the next step depends on what you find, such as reproducing a bug before fixing and retesting it. Choose a **standalone prompt** for a single task like reviewing a diff or adding tests.
+
+![Choose a workflow for dependent steps or a single prompt for a self-contained task](docs/images/en/choose.svg)
+
+### Pick a workflow by goal
+
+| Goal | Open a workflow | Bring one concrete example |
+| --- | --- | --- |
+| Turn an idea into a first release | [Build an MVP](https://iphsiibl.github.io/vibecue/?lang=en#mvp) | The first action a user should be able to complete |
+| Extend an existing project | [Add a feature](https://iphsiibl.github.io/vibecue/?lang=en#feature) | A new behavior and an existing one to preserve |
+| Fix a recurring bug | [Reproduce and fix a bug](https://iphsiibl.github.io/vibecue/?lang=en#debug) | The shortest reproduction, expected result, and actual result |
+| Turn a sketch into a working page | [Build a responsive UI](https://iphsiibl.github.io/vibecue/?lang=en#ui) | A reference image, real copy, and target screen sizes |
+| Reduce technical debt | [Refactor in small steps](https://iphsiibl.github.io/vibecue/?lang=en#refactor) | Duplicated logic and behavior that must stay intact |
+| Publish a static app | [Deploy a static site](https://iphsiibl.github.io/vibecue/?lang=en#release) | A host, base path, and build command |
+| Add a language model to a product | [Integrate an AI feature](https://iphsiibl.github.io/vibecue/?lang=en#api) | A sanitized input, an acceptable output, and a cost limit |
+| Investigate a slowdown | [Find the bottleneck](https://iphsiibl.github.io/vibecue/?lang=en#performance) | Data volume, steps to reproduce, and acceptable latency |
+| Try out an interaction | [Prototype an interaction](https://iphsiibl.github.io/vibecue/?lang=en#creative) | One gesture and the feedback a user should see |
+
+### Use a standalone prompt for a specific task
+
+Press <kbd>/</kbd> to search. Select **Copy original** on a card for the unmodified template. To customize it, open the card and enter your task and constraints. Select **Edit** to change the wording and **Done** to return to reading mode. **Copy prompt** includes your inputs.
+
+| Situation | Try this prompt |
+| --- | --- |
+| Your assistant keeps reading unrelated files | [Narrow the search](https://iphsiibl.github.io/vibecue/?lang=en#single-context) |
+| You need to know what depends on a function | [Trace an unfamiliar module](https://iphsiibl.github.io/vibecue/?lang=en#single-trace) |
+| The main flow works but edge cases remain | [Add boundary tests](https://iphsiibl.github.io/vibecue/?lang=en#single-tests) |
+| The conversation is too long to continue | [Prepare a handoff](https://iphsiibl.github.io/vibecue/?lang=en#single-handoff) |
+| You want a final check before committing | [Review the diff](https://iphsiibl.github.io/vibecue/?lang=en#single-review) |
+
+## Walk through an example
+
+### 1 · Decide how to check the result
+
+Open the [MVP workflow](https://iphsiibl.github.io/vibecue/?lang=en#mvp) and enter this as your task.
+
+```text
+Bookshelf · Keep favorites after a refresh
+Readers can mark a book as a favorite and click again to remove it.
+Refreshing the page should preserve their last choice.
+Test with two books that have the same title but different IDs.
+Marking one as a favorite must leave the other unchanged.
+Reuse local storage. Leave accounts and cross-device sync out of the first release.
+```
+
+Select **Copy step** and paste it into your assistant. The orange usage tip and gray placeholder text stay in VibeCue. Check the result before choosing **Mark done**. Use **Copy all** to review the whole plan up front.
+
+### 2 · Continue verification in a new session
+
+In the same conversation, simply copy the next step. Before switching assistants or starting a new chat, use the [handoff prompt](https://iphsiibl.github.io/vibecue/?lang=en#single-handoff) to summarize progress. Paste the summary into the next step’s handoff field.
+
+![Trim repeated logs and carry the goal, constraints, files, decisions, results, and next step into a fresh chat](docs/images/en/handoff.svg)
+
+Suppose the duplicate-title test passed and the browser check is still pending. Here’s a handoff you could use.
+
+```text
+Favorites use book IDs and local storage. Start in src/books/favorites.ts.
+The unit test for toggling two books with the same title independently passed.
+Try favorite → refresh → remove → refresh in a browser.
+Check that both refreshes preserve the last choice.
+```
+
+### 3 · Start the next round
+
+Once favorites work, readers ask for a “Favorites only” toggle. Choose **Follow-up** and describe how the new filter should interact with search and sorting. VibeCue starts a new round using the feature workflow. You can reopen earlier rounds from the round selector.
+
+![In round one, mark one of two same-title books as a favorite. In round two, the filter shows only that book.](docs/images/en/iteration.svg)
+
+Next, test search and filtering with two different titles. Mark books A and B as favorites, search for A, then enable the toggle. Only A should appear. Remove A from favorites and check for an empty list. Clear the search and verify that only B appears.
+
+## Pick up where you left off
+
+- **Task and constraints** accompany every step in the round.
+- **Handoff notes** travel with their own step. Edit the previous goal before carrying it into the next round to keep the context short.
+- **Shared links** open the template in the selected language. They contain no project details.
+- **Markdown exports** include all rounds on the card, prompt edits in the selected language, and completion status. Check the file for private details before sharing.
+
+Bookmark frequently used prompts or reopen a recent item. VibeCue stores your work in this browser only. Clearing site data removes your records. You can also select **Clear local data** in the [guide](https://iphsiibl.github.io/vibecue/?lang=en#guide). Keep API keys, production credentials, and personal data out of your prompts.
+
+## Run locally and contribute
+
+The site uses HTML, CSS, and JavaScript modules. It needs no build step or front-end dependencies. With Python 3 installed, run the following commands.
+
+```sh
+git clone https://github.com/Iphsiibl/vibecue.git
+cd vibecue
+python -m http.server 5173 --bind 127.0.0.1
+```
+
+Open the local site in [English](http://127.0.0.1:5173/?lang=en) or [Simplified Chinese](http://127.0.0.1:5173/). GitHub Pages serves the root of the `main` branch.
+
+| Area | Files |
+| --- | --- |
+| Workflows | [English](data/flows.en.js) · [Simplified Chinese](data/flows.js) |
+| Standalone prompts | [English](data/singles.en.js) · [Simplified Chinese](data/singles.js) |
+| Language switching and category names | [i18n.js](i18n.js) |
+| Search, prompt assembly, progress, and export | [library.js](library.js) |
+| Catalog, workspace, and browser storage | [app.js](app.js) · [workspace.js](workspace.js) · [storage.js](storage.js) |
+| Design and illustration | [styles.css](styles.css) · [workspace.css](workspace.css) · [Illustration prompt](docs/illustration.md) |
+
+Keep each English entry paired with its Chinese counterpart using the same stable, unique `id`. Keep workflow steps in the same order so progress carries over. Put a realistic task in `example`, usage advice in `tip`, and the copyable instructions in `prompt`. Give every step a result the user can verify.
+
+Run the content, behavior, and storage tests with Node.js 22 or later.
+
+```sh
+node --test
+```
+
+Optional browser tests use Python and Playwright. They default to installed Edge on Windows and Playwright Chromium elsewhere. Set `BROWSER_CHANNEL` to select a browser or `VIBECUE_URL` to test a deployed site. Include a trailing slash in the site URL.
+
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python tests/browser.py
+```
+
+The tests use isolated sessions and a mock clipboard to check language switching, saved drafts, copied text, handoffs, persistence across reloads, exports, and clearing records. See the [playbook](docs/playbook.en.md) for more examples and the reasoning behind the prompts.
