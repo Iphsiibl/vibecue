@@ -23,7 +23,7 @@ Pick a task below and use the copy button on its code block. Add your goal and c
 
 ### [Build an MVP from scratch ↗](https://iphsiibl.github.io/vibecue/?lang=en#mvp)
 
-Build a working first version (MVP). Define the scope and plan in steps one and two, build in step three, then try it yourself.
+Decide what to build, then make and test a working first version.
 
 **Example task** · Build a local income tracker for freelancers. Enter an amount and a client, see monthly totals, and keep the records after a refresh.
 
@@ -84,7 +84,7 @@ If no feedback exists, suggest one concrete observation to make during a trial. 
 
 ### [Extend an existing app ↗](https://iphsiibl.github.io/vibecue/?lang=en#feature)
 
-Describe what you want to add. Have your assistant build it, then try the new feature and make sure the old ones still work.
+Check what the change affects, build it, then test old and new features.
 
 **Example task** · Add a customer filter to the order list. Combine it with the date filter and keep the date range when the customer filter is cleared.
 
@@ -134,7 +134,7 @@ Deliver a short acceptance report with passed, failed, and skipped checks. Turn 
 
 ### [Find and fix a bug ↗](https://iphsiibl.github.io/vibecue/?lang=en#debug)
 
-Describe what you clicked and saw. Have your assistant reproduce the issue, find the cause, fix it, and try the same steps again.
+Retrace your steps to find the cause, fix the bug, and test it again.
 
 **Example task** · On a slow network, tapping Save twice quickly creates duplicate entries. A single action should create just one record.
 
@@ -184,7 +184,7 @@ Explain the cause and fix in everyday terms. Include steps I can repeat, expecte
 
 ### [Design a responsive page ↗](https://iphsiibl.github.io/vibecue/?lang=en#ui)
 
-Turn a sketch or brief into a layout. Test real content, touch controls, and keyboard access.
+Build from a sketch and test real content with touch and keyboard input.
 
 **Example task** · Create a portfolio for a photographer. Browse by series on desktop, switch photos one-handed on mobile, and return to the same scroll position after closing a photo.
 
@@ -233,7 +233,7 @@ Provide screenshots or actual measurements and reproducible steps. Explain what 
 
 ### [Refactor in small steps ↗](https://iphsiibl.github.io/vibecue/?lang=en#refactor)
 
-Capture existing behavior with tests, then simplify complex code one verifiable change at a time.
+Write tests for current behavior before simplifying code one change at a time.
 
 **Example task** · The order page and export script calculate discounts separately. Share the logic while preserving rounding for old orders and the export format.
 
@@ -283,7 +283,7 @@ Use observed results to recommend which changes to keep, narrow, or undo. Flag r
 
 ### [Deploy a static site ↗](https://iphsiibl.github.io/vibecue/?lang=en#release)
 
-Give people a working link to your site. Preview it locally, publish it, then check images and features at the live address.
+Preview locally, publish the site, then test images and features online.
 
 **Example task** · Publish our docs under the repository path on GitHub Pages. Images should load and copied article links should work in a fresh tab.
 
@@ -333,7 +333,7 @@ Report tested URLs, passes, gaps, and blockers. For a serious failure, give step
 
 ### [Integrate an AI feature ↗](https://iphsiibl.github.io/vibecue/?lang=en#api)
 
-Prototype with mock responses, connect a model, then check quality, usage, and failure handling.
+Try sample responses, connect the model, then check quality and usage.
 
 **Example task** · Add an AI summary to the notes app. Let users preview three key points before inserting them and always preserve the original note.
 
@@ -383,7 +383,7 @@ Show before-and-after results, recommend keeping or reverting the change, and no
 
 ### [Fix a performance bottleneck ↗](https://iphsiibl.github.io/vibecue/?lang=en#performance)
 
-Measure one slow action under consistent conditions and decide if an optimization earns its keep.
+Time a slow action, fix the bottleneck, and repeat the same test.
 
 **Example task** · Typing in search feels sluggish with 10,000 notes. Improve responsiveness while keeping the same results and sort order.
 
@@ -433,7 +433,7 @@ Use the target and measured variation to recommend keeping the change, reverting
 
 ### [Prototype an interaction ↗](https://iphsiibl.github.io/vibecue/?lang=en#creative)
 
-Turn a spark of inspiration into a hands-on web experience with touch, motion, and sharing.
+Turn an idea into a web demo with touch controls, motion, and sharing.
 
 **Example task** · Make an interactive night sky greeting card. Drag to connect stars, release to light up the constellation, and let visitors draw again.
 
@@ -483,7 +483,7 @@ Provide a repeatable walkthrough, devices tested, and untested conditions. Use o
 
 ### [Design a landing page ↗](https://iphsiibl.github.io/vibecue/?lang=en#web-design)
 
-Build a distinctive product site and guide visitors from their first impression to a useful action.
+Show what the product offers and guide visitors to one clear action.
 
 **Example task** · Build a warm, quiet site for a pottery studio. First-time visitors should see what they can make, how long a class takes, and which sessions they can book.
 
@@ -533,7 +533,7 @@ Show before-and-after evidence and interaction results. Separate measured facts,
 
 ### [Redesign an existing page ↗](https://iphsiibl.github.io/vibecue/?lang=en#ui-redesign)
 
-Find visual friction in a screenshot or live page, refine the design, and protect existing behavior.
+Spot clutter in a screenshot, revise the layout, then retest key actions.
 
 **Example task** · Our order dashboard feels cramped and the filters overpower the orders. Help support staff spot pending orders while preserving sorting, bulk actions, and active filters.
 
@@ -583,7 +583,7 @@ Deliver a concise comparison, changed files, and unverified cases. If visual pre
 
 ### [Unify a product’s UI ↗](https://iphsiibl.github.io/vibecue/?lang=en#ui-system)
 
-Turn mismatched pages into shared type, color, and component rules that future screens can reuse.
+Compare pages and create shared rules for type, colors, and components.
 
 **Example task** · The course list, details, and signup form feel like different sites. Use the detail page typography and colors while keeping the compact list and form error messages.
 
@@ -633,7 +633,7 @@ Leave one real usage example in the existing component gallery or docs. Explain 
 
 ### [Turn project history into prompts ↗](https://iphsiibl.github.io/vibecue/?lang=en#prompt-lab)
 
-Find what prevented rework, turn it into reusable instructions, and try them on another project before adding them to your library.
+Turn a step that prevented rework into a prompt and test it on a new project.
 
 **Example task** · Review how we replaced blurry screenshots with diagrams. Extract instructions another team could use, then try them on the onboarding guide for an expense tracker.
 
@@ -683,7 +683,7 @@ Report the actual location, how to use it, what passed, and any gaps. Commit, pu
 
 ### [From user pain points to delivery ↗](https://iphsiibl.github.io/vibecue/?lang=en#roadmap)
 
-Turn scattered feedback into a Markdown roadmap. Deliver changes in small batches and leave a clear place to resume in a new chat.
+Plan fixes in Markdown, deliver in batches, and record where to resume.
 
 **Example task** · Our family recipe site misses “aubergine” when I search for “eggplant”. Favorites also disappear on refresh. Fix both issues and keep existing favorites. Save menu sharing for later. Do not publish yet.
 
@@ -733,7 +733,7 @@ Write results and evidence back to the roadmap and update usage instructions. En
 
 ### [Localize a site and its docs ↗](https://iphsiibl.github.io/vibecue/?lang=en#bilingual)
 
-Guide Chinese and English readers from the README to the same feature. Keep drafts intact when switching languages and check mobile layouts and exports.
+Check Chinese and English links and keep drafts when switching languages.
 
 **Example task** · Add English to a travel checklist site. Keep Simplified Chinese as the default. Link the English README directly to the packing list. Switching languages should preserve my items and checkmarks. Export headings should follow the selected language.
 
@@ -783,7 +783,7 @@ Use the existing test approach to catch a missing translation or state loss duri
 
 ### [Make a GitHub project easy to try ↗](https://iphsiibl.github.io/vibecue/?lang=en#showcase)
 
-Help first-time visitors understand the project, find a starting point, and reproduce the result in your illustration.
+Give README readers an illustrated example they can try and verify.
 
 **Example task** · My tool turns a pasted spreadsheet into a Markdown table. Help GitHub visitors try it with a two-row reading list. Show Chinese by default and give English readers a direct route to the example.
 
@@ -837,7 +837,7 @@ Fix and recheck issues in the edited docs and diagrams. Deliver the ready-to-use
 
 ### [Scope the first release ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-mvp)
 
-Turn a rough idea into one user journey. Decide what the MVP needs and what can wait.
+Pick one user task and decide what the MVP needs and what can wait.
 
 **Example task** · Build a quoting tool for freelance illustrators. I want to try it with my first client this weekend.
 
@@ -857,7 +857,7 @@ Finish with three pass/fail acceptance criteria, including recovery from invalid
 
 ### [Define a feature request ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-change)
 
-Compare a request with current behavior to uncover regressions and missing acceptance criteria.
+Find features a change could break and add missing acceptance checks.
 
 **Example task** · Add bulk archiving to the task list. Keep the active filters and the option to archive one task at a time.
 
@@ -877,7 +877,7 @@ Identify the smallest set of modules involved and what we can reuse. Ask only ab
 
 ### [Polish the visual hierarchy ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-polish)
 
-Make the main action easy to find. Compare spacing and alignment at the same viewport size.
+Adjust spacing and alignment to make the main action easy to find.
 
 **Example task** · Make the amount due and the Pay button easy to spot on the order details page. Keep our brand colors.
 
@@ -897,7 +897,7 @@ Compare before and after using identical data and viewport sizes. Check long tex
 
 ### [Pinpoint the root cause ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-debug)
 
-Trace the first useful error, reproduce it, and verify a small fix with a repeatable check.
+Trace the first useful error to its trigger, then test a small fix.
 
 **Example task** · I save a new nickname and see a success message, but the name sometimes goes blank until I refresh.
 
@@ -917,7 +917,7 @@ Rerun the original input and check one related feature that worked before. Summa
 
 ### [Add missing edge cases ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-tests)
 
-Cover risky boundaries, failure paths, and past bugs without duplicating existing tests.
+Test boundary values, error cases, and bugs that could return.
 
 **Example task** · Orders of $100 or more get $10 off. An order of $99.99 gets no discount. Test both sides of that threshold.
 
@@ -937,7 +937,7 @@ Edit only tests and run the relevant cases. Report conflicts with the rules with
 
 ### [Prepare a chat handoff ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-handoff)
 
-Condense a long chat into a brief for your next session with key decisions and one next step.
+Give your next chat a short summary of decisions and where to resume.
 
 **Example task** · I want to continue search suggestions in a fresh chat. Keep why we wait for a pause in typing, changes outside the last commit, and failing examples.
 
@@ -957,7 +957,7 @@ Return only the handoff in under 200 words if possible. Preserve one failed appr
 
 ### [Choose your tech stack ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-stack)
 
-Compare two viable stacks, estimate upkeep, and defer dependencies you can live without.
+Compare two options against project constraints and maintenance costs.
 
 **Example task** · I’m building an internal event signup page on my own for about 200 signups a month. I need simple hosting and maintenance.
 
@@ -977,7 +977,7 @@ Design a small experiment for the biggest uncertainty. Give an outcome I can obs
 
 ### [Trace an unfamiliar feature ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-trace)
 
-Follow one action through the code to find where to make a change and what must keep working.
+Follow a click through the code to see what to edit and what to keep.
 
 **Example task** · I inherited an admin app. Where does the data go when I click Export report, and where could I add a column?
 
@@ -997,7 +997,7 @@ Recommend the best place to make the requested change. Identify code we can reus
 
 ### [Build from a screenshot ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-reference)
 
-Turn a reference image into working components, then compare the result at the original size.
+Build the layout and components, then compare at the original size.
 
 **Example task** · Build the podcast details page from the attached desktop mockup. Reuse our player and Subscribe button.
 
@@ -1017,7 +1017,7 @@ Compare each region at a window size close to the reference. Fix up to two key d
 
 ### [Diagnose a sluggish page ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-performance)
 
-Measure what slows down one interaction, then benchmark a targeted fix under the same conditions.
+Time each step after a click, then retest the fix with the same data.
 
 **Example task** · Typing in search lags with 2,000 rows. Find out whether filtering or rendering takes longer.
 
@@ -1037,7 +1037,7 @@ Retest under identical conditions. Report sample size, before and after medians,
 
 ### [Review the current diff ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-review)
 
-Rank reproducible issues by impact. Include the trigger, code location, and smallest viable fix.
+Rank issues by impact and show how to reproduce, locate, and fix each.
 
 **Example task** · Review the cart merge logic on this branch. Check whether a guest’s item quantities can double when they sign in.
 
@@ -1057,7 +1057,7 @@ Rank issues by impact. Start each finding with who would encounter what. Include
 
 ### [Write a tested README ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-readme)
 
-Check setup commands against the project and help a new user get a concrete first result.
+Verify setup commands and show newcomers what success looks like.
 
 **Example task** · Update the English README for our open-source image compressor so a new user can compress a sample image.
 
@@ -1077,7 +1077,7 @@ Run each safe, side-effect-free command locally where possible. Skip anything th
 
 ### [Design a lean data model ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-model)
 
-Use sample records to define fields and test what happens to duplicates and deleted records.
+Define fields from sample records and test duplicates and deletions.
 
 **Example task** · Design a library app with multiple copies of each title. Keep the borrowing history after a reader returns a copy.
 
@@ -1097,7 +1097,7 @@ Test the rules against duplicate submission and deletion of a related item. Show
 
 ### [Keep older data working ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-migrate)
 
-Compare old and new records, plan a safe retry, and test recovery from a failed upgrade.
+Compare old and new records and test recovery after a failed upgrade.
 
 **Example task** · Replace each local note’s single category with multiple tags. Users upgrading must keep their existing categories.
 
@@ -1117,7 +1117,7 @@ Verify counts and key fields in isolated tests or in-memory examples only. Leave
 
 ### [Fix the mobile layout ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-mobile)
 
-Find clipped content, keep key actions reachable on small screens, and recheck desktop layouts.
+Fix clipped text and hard-to-reach buttons, then recheck desktop.
 
 **Example task** · The product table overflows on phones and hides the action buttons. Preserve the desktop column widths.
 
@@ -1137,7 +1137,7 @@ Check narrow screens, both sides of affected breakpoints, and desktop. Include l
 
 ### [Track down a race condition ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-race)
 
-Replay slow requests, repeated clicks, and navigation in a controlled order to isolate stale state.
+Replay slow requests and repeated clicks to find why old data appears.
 
 **Example task** · Switching quickly between projects sometimes shows details from the previous project, especially on a slow connection.
 
@@ -1157,7 +1157,7 @@ Once reproducible, fix only the logic that owns the update and add a regression 
 
 ### [Untangle a complex function ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-refactor)
 
-Separate calculations from side effects. Use the same inputs to verify that behavior stays intact.
+Separate calculations from side effects and retest with the same inputs.
 
 **Example task** · Extract discount calculations from form handling and order submission in checkout. Keep the public interface unchanged.
 
@@ -1177,7 +1177,7 @@ Compare the same examples before and after and run related tests. Give me one ma
 
 ### [Check release readiness ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-release)
 
-Verify the candidate build, identify launch blockers, and prepare a concrete rollback plan.
+Check the build and host, flag launch blockers, and plan a rollback.
 
 **Example task** · We’re publishing a static site under a repository subpath. Check asset URLs, page refreshes, and how to restore the last version.
 
@@ -1197,7 +1197,7 @@ Lead with a plain-language release recommendation and blockers. Tell me which ad
 
 ### [Build a clickable prototype ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-prototype)
 
-Test one product assumption with an interactive local demo and realistic sample data.
+Use local sample data to see if users can complete one key task.
 
 **Example task** · Can a first-time user plan a week of meals in under a minute? Let them pick dishes, swap them, and view the list.
 
@@ -1217,7 +1217,7 @@ Try the demo and record the result. Give me a preview link or explain where to s
 
 ### [Replace mocks with an API ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-api)
 
-Map API fields to the UI in one place and handle missing values, errors, and retries.
+Match API fields to the page and handle missing data, errors, and retries.
 
 **Example task** · Switch the orders list to a paginated API. Amounts come back in cents and the shipping address can be null.
 
@@ -1237,7 +1237,7 @@ Test success, empty results, and failures with sanitized samples. If an approved
 
 ### [Fill gaps in UI feedback ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-states)
 
-Guide users through first use, loading, errors, and recovery with a clear next action.
+Show what to do on first use, while loading, and after an error.
 
 **Example task** · Improve file uploads from selection to success. After a network interruption, keep the selected file and allow a retry.
 
@@ -1257,7 +1257,7 @@ Test with a simulated slow response and a failure followed by a successful retry
 
 ### [Debug a failing CI build ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-ci)
 
-Compare CI with your local setup and isolate a remote-only failure one variable at a time.
+Compare CI with local settings at the first step that fails remotely.
 
 **Example task** · The site runs on my computer, but the latest build in GitHub Actions has a red X and says it cannot find a component.
 
@@ -1277,7 +1277,7 @@ Rerun the original command and compare results. Distinguish local success from a
 
 ### [Narrow the code search ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-context)
 
-Find the few files that explain a problem. Use paths and symbols to keep the chat focused.
+Locate relevant files and functions so you can paste less code into chat.
 
 **Example task** · This repo is huge. I need to know what clears the cart on a language change. First list the files worth reading.
 
@@ -1297,7 +1297,7 @@ End with a single recommended next action. If you cannot access the project, ask
 
 ### [Write clear release notes ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-changelog)
 
-Turn the actual diff into user-facing changes, upgrade steps, and known limitations.
+Turn recent commits into user-facing changes and upgrade steps.
 
 **Example task** · Summarize changes from v1.3.0 to the release candidate. Explain how the new export format affects existing users.
 
@@ -1317,7 +1317,7 @@ Add a short, separate checklist for maintainers linking key changes to commits o
 
 ### [First-time user walkthrough ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-first-visit)
 
-Try the whole site as a newcomer, from finding the first action to getting a result. Fix points of friction and try again.
+Try the site as a first-time user, fix confusing steps, and try again.
 
 **Example task** · I’ve never coded or used this prompt library. I want to make a family chore tracker. Can I find a starting point, copy the right text, tell what to do next, and come back to add a feature? Push incremental commits to GitHub and deploy the site.
 
@@ -1339,7 +1339,7 @@ Run checks and commit each coherent change. Only with authorization, push to the
 
 ### [Give text room to breathe ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-spacing)
 
-Fix dense paragraphs, awkward line lengths, and tight spacing while keeping actions in reach.
+Adjust line length and paragraph spacing to make dense text easier to read.
 
 **Example task** · Instructions in the prompt dialog run together. Make them easy to scan and keep Copy within reach on a laptop.
 
@@ -1359,7 +1359,7 @@ Compare the same long passage on a wide screen, a short laptop screen, and a pho
 
 ### [Give color a clear role ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-color)
 
-Keep the brand recognizable while improving contrast, action hierarchy, and status cues.
+Keep brand colors, improve text contrast, and highlight the main action.
 
 **Example task** · Orange is everywhere in my app. Make Generate stand out and keep links, warnings, and selected items distinct.
 
@@ -1379,7 +1379,7 @@ Measure contrast for body text, secondary labels, and focus rings against their 
 
 ### [Redesign the hero section ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-hero)
 
-Show what the product does with a clear headline, a credible visual, and one obvious next step.
+Pair a clear headline with a product image and one obvious next step.
 
 **Example task** · Our tool helps photographers deliver client galleries. Show a real gallery and let visitors explore a sample.
 
@@ -1399,7 +1399,7 @@ Inspect desktop and mobile screenshots for readable copy and a visible subject. 
 
 ### [Unify imagery and icons ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-assets)
 
-Choose informative visuals and bring consistency to crops, composition, and icon strokes.
+Choose useful images, match their framing, and unify icon strokes.
 
 **Example task** · Our guesthouse photos have different proportions and the amenity icons vary in weight. Show daylight and space while keeping each room accurate.
 
@@ -1419,7 +1419,7 @@ Reserve space to prevent layout shifts. Check the subject, sharpness, and failed
 
 ### [Make motion explain change ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-motion)
 
-Show where content went, let people act again immediately, and respect reduced motion.
+Show changes with brief transitions and respect reduced motion settings.
 
 **Example task** · After I drag a task into Done, I often lose track of it. Make the landing spot clear and let me undo immediately.
 
@@ -1439,7 +1439,7 @@ Test rapid repeats, undo, a failed request, and keyboard input. Check that the f
 
 ### [Make dashboards scannable ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-dashboard)
 
-Organize metrics, tables, and filters so people can compare values and spot exceptions quickly.
+Organize metrics, tables, and filters to compare values and spot outliers.
 
 **Example task** · Support staff scan hundreds of refunds for approaching deadlines. Eight summary cards push all orders below the fold.
 
@@ -1459,7 +1459,7 @@ Check long names, large numbers, zeroes, and missing values. Compare visible row
 
 ### [Simplify a long form ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-form)
 
-Group fields in a natural order and help people find missing details, fix mistakes, and submit.
+Group related fields and show how to fix mistakes or fill in missing details.
 
 **Example task** · Event attendees scroll past a full page of company details even when registering as individuals. Errors are hard to find after submission.
 
@@ -1479,7 +1479,7 @@ Test completion and a failed attempt followed by correction using both a keyboar
 
 ### [Critique a page design ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-ui-review)
 
-Get precise visual annotations, explain their impact on use, and prioritize the next edits.
+Point out visual issues, explain their impact, and rank the fixes.
 
 **Example task** · My portfolio feels generic. Review only the opening screen and tell me what draws attention away from the work.
 
@@ -1499,7 +1499,7 @@ Finish with the order you would choose if limited to three edits. Explain what c
 
 ### [Name a project people will remember ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-name)
 
-Start from what users do. Compare pronunciation, spelling, and distinctiveness, then choose a repository name and a one-line pitch.
+Compare name ideas by sound and spelling, then write a one-line pitch.
 
 **Example task** · Name an idea organizer. People jot down a sentence, then turn related notes into writing topics on the weekend. Make it easy to recommend aloud and type in English and Chinese.
 
@@ -1517,7 +1517,7 @@ Choose a winner and a backup. Explain what makes them memorable. If search is av
 
 ### [Put a local project on GitHub ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-github-start)
 
-Check what belongs online, keep local history, create or connect a repository, and verify your first remote backup.
+Check files, create or connect a repository, and verify the first push.
 
 **Example task** · My website lives in this folder. Put its source in a private repository called weekend-notes under my designated personal GitHub account. Preserve local commits and keep the site offline.
 
@@ -1535,7 +1535,7 @@ Only when the destination, visibility, and permissions are clear, initialize Git
 
 ### [Find the next feature in user friction ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-pain-points)
 
-Find where people give up on a real task, then turn assumptions into inexpensive ways to test an idea.
+Find where users give up and plan a small test for a possible fix.
 
 **Example task** · My library has dozens of prompts. Beginners cannot tell which one to use. Beyond adding search, what could help them go from an idea to copying their first prompt?
 
@@ -1553,7 +1553,7 @@ Choose the two biggest obstacles to finishing the task. For each, compare an imp
 
 ### [Save scattered ideas as Markdown ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-roadmap)
 
-Keep decisions, open questions, and ideas for later in one file so the next chat has a clear starting point.
+Save decisions, open questions, and ideas for later in one file.
 
 **Example task** · Save our ideas for the budgeting app. Duplicate entry warnings come first. Receipt recognition needs research. Shared accounts can wait. Only update the notes today.
 
@@ -1571,7 +1571,7 @@ Start with a short note on where to resume. Check that every original idea has a
 
 ### [Replace a blurry screenshot with a diagram ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-diagram)
 
-Remove distracting interface details and illustrate the action, change, and outcome right in the README.
+Draw the key steps and outcome in a diagram for your README.
 
 **Example task** · The full-screen capture in our README becomes unreadable when scaled down. Show two books with the same title, favorite one, refresh, and filter by favorites. Make it clear which book survived in both languages.
 
@@ -1589,7 +1589,7 @@ Embed the asset with a relative path and write alt text that still explains the 
 
 ### [Make a growing feature set easier to navigate ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-navigation)
 
-Organize entry points and search around everyday language. Keep old links working and help returning users pick up where they left off.
+Use everyday terms in menus and search while keeping old links working.
 
 **Example task** · We have fifteen tools. New visitors say “my agent keeps getting it wrong” or “the page feels crowded”. Others want to resume yesterday’s task. Reduce detours without adding another row of buttons.
 
@@ -1607,7 +1607,7 @@ Retest with the user’s own words, a query with no matches, and an existing tas
 
 ### [Commit each verified change ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-checkpoints)
 
-Keep recoverable progress throughout a development task. Check each batch, commit it, and track what reached the remote.
+Test and commit each batch, then track what reached the remote.
 
 **Example task** · Add language switching in three batches: a language selector, draft preservation, and bilingual docs. After each passes, commit and push to the authorized feature branch. Do not merge to main or deploy.
 
@@ -1625,7 +1625,7 @@ Push only to the designated branch when authorized and when doing so cannot trig
 
 ### [Turn my last request into a reusable prompt ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-extract)
 
-Keep what made an instruction useful, remove private details, and get a version you can copy into another project.
+Keep the useful instructions, remove private details, and reuse the prompt.
 
 **Example task** · “Try the entire site as a first-time user, fix problems as you find them, then check on mobile” worked well. Turn that request into a prompt for any small tool.
 

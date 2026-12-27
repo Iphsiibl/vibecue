@@ -2,7 +2,7 @@ export const singles = [
   {
     id: 'single-mvp',
     title: 'Scope the first release',
-    desc: 'Turn a rough idea into one user journey. Decide what the MVP needs and what can wait.',
+    desc: 'Pick one user task and decide what the MVP needs and what can wait.',
     category: '新建项目',
     tags: ['MVP', 'Requirements', 'Acceptance criteria'],
     example: 'Build a quoting tool for freelance illustrators. I want to try it with my first client this weekend.',
@@ -16,7 +16,7 @@ Finish with three pass/fail acceptance criteria, including recovery from invalid
   {
     id: 'single-change',
     title: 'Define a feature request',
-    desc: 'Compare a request with current behavior to uncover regressions and missing acceptance criteria.',
+    desc: 'Find features a change could break and add missing acceptance checks.',
     category: '功能迭代',
     tags: ['Impact analysis', 'User stories', 'Regression'],
     example: 'Add bulk archiving to the task list. Keep the active filters and the option to archive one task at a time.',
@@ -30,7 +30,7 @@ Identify the smallest set of modules involved and what we can reuse. Ask only ab
   {
     id: 'single-polish',
     title: 'Polish the visual hierarchy',
-    desc: 'Make the main action easy to find. Compare spacing and alignment at the same viewport size.',
+    desc: 'Adjust spacing and alignment to make the main action easy to find.',
     category: '界面设计',
     tags: ['UI', 'Visual hierarchy', 'Spacing'],
     example: 'Make the amount due and the Pay button easy to spot on the order details page. Keep our brand colors.',
@@ -44,7 +44,7 @@ Compare before and after using identical data and viewport sizes. Check long tex
   {
     id: 'single-debug',
     title: 'Pinpoint the root cause',
-    desc: 'Trace the first useful error, reproduce it, and verify a small fix with a repeatable check.',
+    desc: 'Trace the first useful error to its trigger, then test a small fix.',
     category: '调试修复',
     tags: ['Bug', 'Error logs', 'Reproduction'],
     example: 'I save a new nickname and see a success message, but the name sometimes goes blank until I refresh.',
@@ -58,7 +58,7 @@ Rerun the original input and check one related feature that worked before. Summa
   {
     id: 'single-tests',
     title: 'Add missing edge cases',
-    desc: 'Cover risky boundaries, failure paths, and past bugs without duplicating existing tests.',
+    desc: 'Test boundary values, error cases, and bugs that could return.',
     category: '代码质量',
     tags: ['Test generation', 'Boundary values', 'Regression'],
     example: 'Orders of $100 or more get $10 off. An order of $99.99 gets no discount. Test both sides of that threshold.',
@@ -72,7 +72,7 @@ Edit only tests and run the relevant cases. Report conflicts with the rules with
   {
     id: 'single-handoff',
     title: 'Prepare a chat handoff',
-    desc: 'Condense a long chat into a brief for your next session with key decisions and one next step.',
+    desc: 'Give your next chat a short summary of decisions and where to resume.',
     category: '部署交付',
     tags: ['Context', 'Token savings', 'Handoff'],
     example: 'I want to continue search suggestions in a fresh chat. Keep why we wait for a pause in typing, changes outside the last commit, and failing examples.',
@@ -86,7 +86,7 @@ Return only the handoff in under 200 words if possible. Preserve one failed appr
   {
     id: 'single-stack',
     title: 'Choose your tech stack',
-    desc: 'Compare two viable stacks, estimate upkeep, and defer dependencies you can live without.',
+    desc: 'Compare two options against project constraints and maintenance costs.',
     category: '新建项目',
     tags: ['Tech stack', 'Architecture', 'Maintenance'],
     example: 'I’m building an internal event signup page on my own for about 200 signups a month. I need simple hosting and maintenance.',
@@ -100,7 +100,7 @@ Design a small experiment for the biggest uncertainty. Give an outcome I can obs
   {
     id: 'single-trace',
     title: 'Trace an unfamiliar feature',
-    desc: 'Follow one action through the code to find where to make a change and what must keep working.',
+    desc: 'Follow a click through the code to see what to edit and what to keep.',
     category: '功能迭代',
     tags: ['Code reading', 'Call chain', 'Existing projects'],
     example: 'I inherited an admin app. Where does the data go when I click Export report, and where could I add a column?',
@@ -114,7 +114,7 @@ Recommend the best place to make the requested change. Identify code we can reus
   {
     id: 'single-reference',
     title: 'Build from a screenshot',
-    desc: 'Turn a reference image into working components, then compare the result at the original size.',
+    desc: 'Build the layout and components, then compare at the original size.',
     category: '界面设计',
     tags: ['Screenshot to code', 'Layout', 'Component reuse'],
     example: 'Build the podcast details page from the attached desktop mockup. Reuse our player and Subscribe button.',
@@ -128,7 +128,7 @@ Compare each region at a window size close to the reference. Fix up to two key d
   {
     id: 'single-performance',
     title: 'Diagnose a sluggish page',
-    desc: 'Measure what slows down one interaction, then benchmark a targeted fix under the same conditions.',
+    desc: 'Time each step after a click, then retest the fix with the same data.',
     category: '调试修复',
     tags: ['Performance', 'Rendering', 'Benchmarks'],
     example: 'Typing in search lags with 2,000 rows. Find out whether filtering or rendering takes longer.',
@@ -142,7 +142,7 @@ Retest under identical conditions. Report sample size, before and after medians,
   {
     id: 'single-review',
     title: 'Review the current diff',
-    desc: 'Rank reproducible issues by impact. Include the trigger, code location, and smallest viable fix.',
+    desc: 'Rank issues by impact and show how to reproduce, locate, and fix each.',
     category: '代码质量',
     tags: ['Code review', 'Git', 'Regression risk'],
     example: 'Review the cart merge logic on this branch. Check whether a guest’s item quantities can double when they sign in.',
@@ -156,7 +156,7 @@ Rank issues by impact. Start each finding with who would encounter what. Include
   {
     id: 'single-readme',
     title: 'Write a tested README',
-    desc: 'Check setup commands against the project and help a new user get a concrete first result.',
+    desc: 'Verify setup commands and show newcomers what success looks like.',
     category: '部署交付',
     tags: ['README', 'Documentation', 'Quickstart'],
     example: 'Update the English README for our open-source image compressor so a new user can compress a sample image.',
@@ -170,7 +170,7 @@ Run each safe, side-effect-free command locally where possible. Skip anything th
   {
     id: 'single-model',
     title: 'Design a lean data model',
-    desc: 'Use sample records to define fields and test what happens to duplicates and deleted records.',
+    desc: 'Define fields from sample records and test duplicates and deletions.',
     category: '新建项目',
     tags: ['Data modeling', 'Field names', 'Business rules'],
     example: 'Design a library app with multiple copies of each title. Keep the borrowing history after a reader returns a copy.',
@@ -184,7 +184,7 @@ Test the rules against duplicate submission and deletion of a related item. Show
   {
     id: 'single-migrate',
     title: 'Keep older data working',
-    desc: 'Compare old and new records, plan a safe retry, and test recovery from a failed upgrade.',
+    desc: 'Compare old and new records and test recovery after a failed upgrade.',
     category: '功能迭代',
     tags: ['Compatibility', 'Data migration', 'Rollback'],
     example: 'Replace each local note’s single category with multiple tags. Users upgrading must keep their existing categories.',
@@ -198,7 +198,7 @@ Verify counts and key fields in isolated tests or in-memory examples only. Leave
   {
     id: 'single-mobile',
     title: 'Fix the mobile layout',
-    desc: 'Find clipped content, keep key actions reachable on small screens, and recheck desktop layouts.',
+    desc: 'Fix clipped text and hard-to-reach buttons, then recheck desktop.',
     category: '界面设计',
     tags: ['Responsive design', 'Mobile', 'CSS'],
     example: 'The product table overflows on phones and hides the action buttons. Preserve the desktop column widths.',
@@ -212,7 +212,7 @@ Check narrow screens, both sides of affected breakpoints, and desktop. Include l
   {
     id: 'single-race',
     title: 'Track down a race condition',
-    desc: 'Replay slow requests, repeated clicks, and navigation in a controlled order to isolate stale state.',
+    desc: 'Replay slow requests and repeated clicks to find why old data appears.',
     category: '调试修复',
     tags: ['Race conditions', 'Async requests', 'State management'],
     example: 'Switching quickly between projects sometimes shows details from the previous project, especially on a slow connection.',
@@ -226,7 +226,7 @@ Once reproducible, fix only the logic that owns the update and add a regression 
   {
     id: 'single-refactor',
     title: 'Untangle a complex function',
-    desc: 'Separate calculations from side effects. Use the same inputs to verify that behavior stays intact.',
+    desc: 'Separate calculations from side effects and retest with the same inputs.',
     category: '代码质量',
     tags: ['Refactoring', 'Technical debt', 'Maintainability'],
     example: 'Extract discount calculations from form handling and order submission in checkout. Keep the public interface unchanged.',
@@ -240,7 +240,7 @@ Compare the same examples before and after and run related tests. Give me one ma
   {
     id: 'single-release',
     title: 'Check release readiness',
-    desc: 'Verify the candidate build, identify launch blockers, and prepare a concrete rollback plan.',
+    desc: 'Check the build and host, flag launch blockers, and plan a rollback.',
     category: '部署交付',
     tags: ['Release checks', 'Build', 'Rollback'],
     example: 'We’re publishing a static site under a repository subpath. Check asset URLs, page refreshes, and how to restore the last version.',
@@ -254,7 +254,7 @@ Lead with a plain-language release recommendation and blockers. Tell me which ad
   {
     id: 'single-prototype',
     title: 'Build a clickable prototype',
-    desc: 'Test one product assumption with an interactive local demo and realistic sample data.',
+    desc: 'Use local sample data to see if users can complete one key task.',
     category: '新建项目',
     tags: ['Prototyping', 'User testing', 'Mock data'],
     example: 'Can a first-time user plan a week of meals in under a minute? Let them pick dishes, swap them, and view the list.',
@@ -268,7 +268,7 @@ Try the demo and record the result. Give me a preview link or explain where to s
   {
     id: 'single-api',
     title: 'Replace mocks with an API',
-    desc: 'Map API fields to the UI in one place and handle missing values, errors, and retries.',
+    desc: 'Match API fields to the page and handle missing data, errors, and retries.',
     category: '功能迭代',
     tags: ['API', 'Integration', 'Mock data'],
     example: 'Switch the orders list to a paginated API. Amounts come back in cents and the shipping address can be null.',
@@ -282,7 +282,7 @@ Test success, empty results, and failures with sanitized samples. If an approved
   {
     id: 'single-states',
     title: 'Fill gaps in UI feedback',
-    desc: 'Guide users through first use, loading, errors, and recovery with a clear next action.',
+    desc: 'Show what to do on first use, while loading, and after an error.',
     category: '界面设计',
     tags: ['Interaction design', 'Empty states', 'Accessibility'],
     example: 'Improve file uploads from selection to success. After a network interruption, keep the selected file and allow a retry.',
@@ -296,7 +296,7 @@ Test with a simulated slow response and a failure followed by a successful retry
   {
     id: 'single-ci',
     title: 'Debug a failing CI build',
-    desc: 'Compare CI with your local setup and isolate a remote-only failure one variable at a time.',
+    desc: 'Compare CI with local settings at the first step that fails remotely.',
     category: '调试修复',
     tags: ['CI', 'Build failures', 'Environment'],
     example: 'The site runs on my computer, but the latest build in GitHub Actions has a red X and says it cannot find a component.',
@@ -310,7 +310,7 @@ Rerun the original command and compare results. Distinguish local success from a
   {
     id: 'single-context',
     title: 'Narrow the code search',
-    desc: 'Find the few files that explain a problem. Use paths and symbols to keep the chat focused.',
+    desc: 'Locate relevant files and functions so you can paste less code into chat.',
     category: '代码质量',
     tags: ['Token savings', 'Context', 'Code search'],
     example: 'This repo is huge. I need to know what clears the cart on a language change. First list the files worth reading.',
@@ -324,7 +324,7 @@ End with a single recommended next action. If you cannot access the project, ask
   {
     id: 'single-changelog',
     title: 'Write clear release notes',
-    desc: 'Turn the actual diff into user-facing changes, upgrade steps, and known limitations.',
+    desc: 'Turn recent commits into user-facing changes and upgrade steps.',
     category: '部署交付',
     tags: ['Changelog', 'Versioning', 'User docs'],
     example: 'Summarize changes from v1.3.0 to the release candidate. Explain how the new export format affects existing users.',
@@ -338,7 +338,7 @@ Add a short, separate checklist for maintainers linking key changes to commits o
   {
     id: 'single-first-visit',
     title: 'First-time user walkthrough',
-    desc: 'Try the whole site as a newcomer, from finding the first action to getting a result. Fix points of friction and try again.',
+    desc: 'Try the site as a first-time user, fix confusing steps, and try again.',
     category: '界面设计',
     tags: ['First visit', 'Site walkthrough', 'Usability'],
     example: 'I’ve never coded or used this prompt library. I want to make a family chore tracker. Can I find a starting point, copy the right text, tell what to do next, and come back to add a feature? Push incremental commits to GitHub and deploy the site.',
@@ -354,7 +354,7 @@ Run checks and commit each coherent change. Only with authorization, push to the
   {
     id: 'single-spacing',
     title: 'Give text room to breathe',
-    desc: 'Fix dense paragraphs, awkward line lengths, and tight spacing while keeping actions in reach.',
+    desc: 'Adjust line length and paragraph spacing to make dense text easier to read.',
     category: '界面设计',
     tags: ['Typography', 'White space', 'Paragraph spacing'],
     example: 'Instructions in the prompt dialog run together. Make them easy to scan and keep Copy within reach on a laptop.',
@@ -368,7 +368,7 @@ Compare the same long passage on a wide screen, a short laptop screen, and a pho
   {
     id: 'single-color',
     title: 'Give color a clear role',
-    desc: 'Keep the brand recognizable while improving contrast, action hierarchy, and status cues.',
+    desc: 'Keep brand colors, improve text contrast, and highlight the main action.',
     category: '界面设计',
     tags: ['Color palette', 'Contrast', 'Brand color'],
     example: 'Orange is everywhere in my app. Make Generate stand out and keep links, warnings, and selected items distinct.',
@@ -382,7 +382,7 @@ Measure contrast for body text, secondary labels, and focus rings against their 
   {
     id: 'single-hero',
     title: 'Redesign the hero section',
-    desc: 'Show what the product does with a clear headline, a credible visual, and one obvious next step.',
+    desc: 'Pair a clear headline with a product image and one obvious next step.',
     category: '界面设计',
     tags: ['Landing page', 'Hero layout', 'Call to action'],
     example: 'Our tool helps photographers deliver client galleries. Show a real gallery and let visitors explore a sample.',
@@ -396,7 +396,7 @@ Inspect desktop and mobile screenshots for readable copy and a visible subject. 
   {
     id: 'single-assets',
     title: 'Unify imagery and icons',
-    desc: 'Choose informative visuals and bring consistency to crops, composition, and icon strokes.',
+    desc: 'Choose useful images, match their framing, and unify icon strokes.',
     category: '界面设计',
     tags: ['Photos and illustration', 'Icons', 'Asset selection'],
     example: 'Our guesthouse photos have different proportions and the amenity icons vary in weight. Show daylight and space while keeping each room accurate.',
@@ -410,7 +410,7 @@ Reserve space to prevent layout shifts. Check the subject, sharpness, and failed
   {
     id: 'single-motion',
     title: 'Make motion explain change',
-    desc: 'Show where content went, let people act again immediately, and respect reduced motion.',
+    desc: 'Show changes with brief transitions and respect reduced motion settings.',
     category: '界面设计',
     tags: ['Microinteractions', 'Motion design', 'Reduced motion'],
     example: 'After I drag a task into Done, I often lose track of it. Make the landing spot clear and let me undo immediately.',
@@ -424,7 +424,7 @@ Test rapid repeats, undo, a failed request, and keyboard input. Check that the f
   {
     id: 'single-dashboard',
     title: 'Make dashboards scannable',
-    desc: 'Organize metrics, tables, and filters so people can compare values and spot exceptions quickly.',
+    desc: 'Organize metrics, tables, and filters to compare values and spot outliers.',
     category: '界面设计',
     tags: ['Dashboards', 'Tables', 'Information density'],
     example: 'Support staff scan hundreds of refunds for approaching deadlines. Eight summary cards push all orders below the fold.',
@@ -438,7 +438,7 @@ Check long names, large numbers, zeroes, and missing values. Compare visible row
   {
     id: 'single-form',
     title: 'Simplify a long form',
-    desc: 'Group fields in a natural order and help people find missing details, fix mistakes, and submit.',
+    desc: 'Group related fields and show how to fix mistakes or fill in missing details.',
     category: '界面设计',
     tags: ['Forms', 'Grouping', 'Error recovery'],
     example: 'Event attendees scroll past a full page of company details even when registering as individuals. Errors are hard to find after submission.',
@@ -452,7 +452,7 @@ Test completion and a failed attempt followed by correction using both a keyboar
   {
     id: 'single-ui-review',
     title: 'Critique a page design',
-    desc: 'Get precise visual annotations, explain their impact on use, and prioritize the next edits.',
+    desc: 'Point out visual issues, explain their impact, and rank the fixes.',
     category: '界面设计',
     tags: ['Screenshot annotations', 'Design critique', 'Visual review'],
     example: 'My portfolio feels generic. Review only the opening screen and tell me what draws attention away from the work.',
@@ -466,7 +466,7 @@ Finish with the order you would choose if limited to three edits. Explain what c
   {
     id: 'single-name',
     title: 'Name a project people will remember',
-    desc: 'Start from what users do. Compare pronunciation, spelling, and distinctiveness, then choose a repository name and a one-line pitch.',
+    desc: 'Compare name ideas by sound and spelling, then write a one-line pitch.',
     category: '新建项目',
     tags: ['Naming', 'Branding', 'Repository name'],
     example: 'Name an idea organizer. People jot down a sentence, then turn related notes into writing topics on the weekend. Make it easy to recommend aloud and type in English and Chinese.',
@@ -478,7 +478,7 @@ Choose a winner and a backup. Explain what makes them memorable. If search is av
   {
     id: 'single-github-start',
     title: 'Put a local project on GitHub',
-    desc: 'Check what belongs online, keep local history, create or connect a repository, and verify your first remote backup.',
+    desc: 'Check files, create or connect a repository, and verify the first push.',
     category: '部署交付',
     tags: ['New repository', 'GitHub', 'First push'],
     example: 'My website lives in this folder. Put its source in a private repository called weekend-notes under my designated personal GitHub account. Preserve local commits and keep the site offline.',
@@ -490,7 +490,7 @@ Only when the destination, visibility, and permissions are clear, initialize Git
   {
     id: 'single-pain-points',
     title: 'Find the next feature in user friction',
-    desc: 'Find where people give up on a real task, then turn assumptions into inexpensive ways to test an idea.',
+    desc: 'Find where users give up and plan a small test for a possible fix.',
     category: '功能迭代',
     tags: ['Brainstorming', 'User pain points', 'Prioritization'],
     example: 'My library has dozens of prompts. Beginners cannot tell which one to use. Beyond adding search, what could help them go from an idea to copying their first prompt?',
@@ -502,7 +502,7 @@ Choose the two biggest obstacles to finishing the task. For each, compare an imp
   {
     id: 'single-roadmap',
     title: 'Save scattered ideas as Markdown',
-    desc: 'Keep decisions, open questions, and ideas for later in one file so the next chat has a clear starting point.',
+    desc: 'Save decisions, open questions, and ideas for later in one file.',
     category: '功能迭代',
     tags: ['Idea archive', 'Roadmap', 'Context recovery'],
     example: 'Save our ideas for the budgeting app. Duplicate entry warnings come first. Receipt recognition needs research. Shared accounts can wait. Only update the notes today.',
@@ -514,7 +514,7 @@ Start with a short note on where to resume. Check that every original idea has a
   {
     id: 'single-diagram',
     title: 'Replace a blurry screenshot with a diagram',
-    desc: 'Remove distracting interface details and illustrate the action, change, and outcome right in the README.',
+    desc: 'Draw the key steps and outcome in a diagram for your README.',
     category: '界面设计',
     tags: ['README visuals', 'SVG', 'Flow diagram'],
     example: 'The full-screen capture in our README becomes unreadable when scaled down. Show two books with the same title, favorite one, refresh, and filter by favorites. Make it clear which book survived in both languages.',
@@ -526,7 +526,7 @@ Embed the asset with a relative path and write alt text that still explains the 
   {
     id: 'single-navigation',
     title: 'Make a growing feature set easier to navigate',
-    desc: 'Organize entry points and search around everyday language. Keep old links working and help returning users pick up where they left off.',
+    desc: 'Use everyday terms in menus and search while keeping old links working.',
     category: '界面设计',
     tags: ['Information architecture', 'Navigation', 'Search usability'],
     example: 'We have fifteen tools. New visitors say “my agent keeps getting it wrong” or “the page feels crowded”. Others want to resume yesterday’s task. Reduce detours without adding another row of buttons.',
@@ -538,7 +538,7 @@ Retest with the user’s own words, a query with no matches, and an existing tas
   {
     id: 'single-checkpoints',
     title: 'Commit each verified change',
-    desc: 'Keep recoverable progress throughout a development task. Check each batch, commit it, and track what reached the remote.',
+    desc: 'Test and commit each batch, then track what reached the remote.',
     category: '部署交付',
     tags: ['Small commits', 'Git backup', 'Continuous delivery'],
     example: 'Add language switching in three batches: a language selector, draft preservation, and bilingual docs. After each passes, commit and push to the authorized feature branch. Do not merge to main or deploy.',
@@ -550,7 +550,7 @@ Push only to the designated branch when authorized and when doing so cannot trig
   {
     id: 'single-extract',
     title: 'Turn my last request into a reusable prompt',
-    desc: 'Keep what made an instruction useful, remove private details, and get a version you can copy into another project.',
+    desc: 'Keep the useful instructions, remove private details, and reuse the prompt.',
     category: '代码质量',
     tags: ['Prompt extraction', 'Reuse', 'Less rework'],
     example: '“Try the entire site as a first-time user, fix problems as you find them, then check on mobile” worked well. Turn that request into a prompt for any small tool.',

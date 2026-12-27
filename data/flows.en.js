@@ -3,7 +3,7 @@ export const flows = [
   {
     id: 'mvp',
     title: 'Build an MVP from scratch',
-    desc: 'Build a working first version (MVP). Define the scope and plan in steps one and two, build in step three, then try it yourself.',
+    desc: 'Decide what to build, then make and test a working first version.',
     category: '新建项目',
     tags: ['Requirements', 'Prototype', 'MVP'],
     example: 'Build a local income tracker for freelancers. Enter an amount and a client, see monthly totals, and keep the records after a refresh.',
@@ -49,7 +49,7 @@ If no feedback exists, suggest one concrete observation to make during a trial. 
   {
     id: 'feature',
     title: 'Extend an existing app',
-    desc: 'Describe what you want to add. Have your assistant build it, then try the new feature and make sure the old ones still work.',
+    desc: 'Check what the change affects, build it, then test old and new features.',
     category: '功能迭代',
     tags: ['New feature', 'Impact analysis', 'Regression tests'],
     example: 'Add a customer filter to the order list. Combine it with the date filter and keep the date range when the customer filter is cleared.',
@@ -87,7 +87,7 @@ Deliver a short acceptance report with passed, failed, and skipped checks. Turn 
   {
     id: 'debug',
     title: 'Find and fix a bug',
-    desc: 'Describe what you clicked and saw. Have your assistant reproduce the issue, find the cause, fix it, and try the same steps again.',
+    desc: 'Retrace your steps to find the cause, fix the bug, and test it again.',
     category: '调试修复',
     tags: ['Debugging', 'Root cause', 'Regression tests'],
     example: 'On a slow network, tapping Save twice quickly creates duplicate entries. A single action should create just one record.',
@@ -125,7 +125,7 @@ Explain the cause and fix in everyday terms. Include steps I can repeat, expecte
   {
     id: 'ui',
     title: 'Design a responsive page',
-    desc: 'Turn a sketch or brief into a layout. Test real content, touch controls, and keyboard access.',
+    desc: 'Build from a sketch and test real content with touch and keyboard input.',
     category: '界面设计',
     tags: ['UI design', 'Responsive', 'Accessibility'],
     example: 'Create a portfolio for a photographer. Browse by series on desktop, switch photos one-handed on mobile, and return to the same scroll position after closing a photo.',
@@ -162,7 +162,7 @@ Provide screenshots or actual measurements and reproducible steps. Explain what 
   {
     id: 'refactor',
     title: 'Refactor in small steps',
-    desc: 'Capture existing behavior with tests, then simplify complex code one verifiable change at a time.',
+    desc: 'Write tests for current behavior before simplifying code one change at a time.',
     category: '代码质量',
     tags: ['Technical debt', 'Refactoring', 'Behavior tests'],
     example: 'The order page and export script calculate discounts separately. Share the logic while preserving rounding for old orders and the export format.',
@@ -200,7 +200,7 @@ Use observed results to recommend which changes to keep, narrow, or undo. Flag r
   {
     id: 'release',
     title: 'Deploy a static site',
-    desc: 'Give people a working link to your site. Preview it locally, publish it, then check images and features at the live address.',
+    desc: 'Preview locally, publish the site, then test images and features online.',
     category: '部署交付',
     tags: ['Static hosting', 'GitHub Pages', 'Release checks'],
     example: 'Publish our docs under the repository path on GitHub Pages. Images should load and copied article links should work in a fresh tab.',
@@ -238,7 +238,7 @@ Report tested URLs, passes, gaps, and blockers. For a serious failure, give step
   {
     id: 'api',
     title: 'Integrate an AI feature',
-    desc: 'Prototype with mock responses, connect a model, then check quality, usage, and failure handling.',
+    desc: 'Try sample responses, connect the model, then check quality and usage.',
     category: '功能迭代',
     tags: ['API integration', 'Prompts', 'Evaluation'],
     example: 'Add an AI summary to the notes app. Let users preview three key points before inserting them and always preserve the original note.',
@@ -276,7 +276,7 @@ Show before-and-after results, recommend keeping or reverting the change, and no
   {
     id: 'performance',
     title: 'Fix a performance bottleneck',
-    desc: 'Measure one slow action under consistent conditions and decide if an optimization earns its keep.',
+    desc: 'Time a slow action, fix the bottleneck, and repeat the same test.',
     category: '调试修复',
     tags: ['Profiling', 'Benchmarks', 'Optimization'],
     example: 'Typing in search feels sluggish with 10,000 notes. Improve responsiveness while keeping the same results and sort order.',
@@ -314,7 +314,7 @@ Use the target and measured variation to recommend keeping the change, reverting
   {
     id: 'creative',
     title: 'Prototype an interaction',
-    desc: 'Turn a spark of inspiration into a hands-on web experience with touch, motion, and sharing.',
+    desc: 'Turn an idea into a web demo with touch controls, motion, and sharing.',
     category: '新建项目',
     tags: ['Creative coding', 'Motion', 'Prototype'],
     example: 'Make an interactive night sky greeting card. Drag to connect stars, release to light up the constellation, and let visitors draw again.',
@@ -352,7 +352,7 @@ Provide a repeatable walkthrough, devices tested, and untested conditions. Use o
   {
     id: 'web-design',
     title: 'Design a landing page',
-    desc: 'Build a distinctive product site and guide visitors from their first impression to a useful action.',
+    desc: 'Show what the product offers and guide visitors to one clear action.',
     category: '界面设计',
     tags: ['Frontend', 'Web design', 'Landing page'],
     example: 'Build a warm, quiet site for a pottery studio. First-time visitors should see what they can make, how long a class takes, and which sessions they can book.',
@@ -390,7 +390,7 @@ Show before-and-after evidence and interaction results. Separate measured facts,
   {
     id: 'ui-redesign',
     title: 'Redesign an existing page',
-    desc: 'Find visual friction in a screenshot or live page, refine the design, and protect existing behavior.',
+    desc: 'Spot clutter in a screenshot, revise the layout, then retest key actions.',
     category: '界面设计',
     tags: ['Frontend polish', 'Screenshot review', 'UI redesign'],
     example: 'Our order dashboard feels cramped and the filters overpower the orders. Help support staff spot pending orders while preserving sorting, bulk actions, and active filters.',
@@ -428,7 +428,7 @@ Deliver a concise comparison, changed files, and unverified cases. If visual pre
   {
     id: 'ui-system',
     title: 'Unify a product’s UI',
-    desc: 'Turn mismatched pages into shared type, color, and component rules that future screens can reuse.',
+    desc: 'Compare pages and create shared rules for type, colors, and components.',
     category: '界面设计',
     tags: ['Design system', 'Components', 'Frontend styles'],
     example: 'The course list, details, and signup form feel like different sites. Use the detail page typography and colors while keeping the compact list and form error messages.',
@@ -466,7 +466,7 @@ Leave one real usage example in the existing component gallery or docs. Explain 
   {
     id: 'prompt-lab',
     title: 'Turn project history into prompts',
-    desc: 'Find what prevented rework, turn it into reusable instructions, and try them on another project before adding them to your library.',
+    desc: 'Turn a step that prevented rework into a prompt and test it on a new project.',
     category: '代码质量',
     tags: ['Retrospective', 'Prompt design', 'Comparison tests'],
     example: 'Review how we replaced blurry screenshots with diagrams. Extract instructions another team could use, then try them on the onboarding guide for an expense tracker.',
@@ -504,7 +504,7 @@ Report the actual location, how to use it, what passed, and any gaps. Commit, pu
   {
     id: 'roadmap',
     title: 'From user pain points to delivery',
-    desc: 'Turn scattered feedback into a Markdown roadmap. Deliver changes in small batches and leave a clear place to resume in a new chat.',
+    desc: 'Plan fixes in Markdown, deliver in batches, and record where to resume.',
     category: '功能迭代',
     tags: ['Brainstorming', 'Roadmap', 'Incremental delivery'],
     example: 'Our family recipe site misses “aubergine” when I search for “eggplant”. Favorites also disappear on refresh. Fix both issues and keep existing favorites. Save menu sharing for later. Do not publish yet.',
@@ -542,7 +542,7 @@ Write results and evidence back to the roadmap and update usage instructions. En
   {
     id: 'bilingual',
     title: 'Localize a site and its docs',
-    desc: 'Guide Chinese and English readers from the README to the same feature. Keep drafts intact when switching languages and check mobile layouts and exports.',
+    desc: 'Check Chinese and English links and keep drafts when switching languages.',
     category: '功能迭代',
     tags: ['Chinese and English', 'Localization', 'i18n'],
     example: 'Add English to a travel checklist site. Keep Simplified Chinese as the default. Link the English README directly to the packing list. Switching languages should preserve my items and checkmarks. Export headings should follow the selected language.',
@@ -580,7 +580,7 @@ Use the existing test approach to catch a missing translation or state loss duri
   {
     id: 'showcase',
     title: 'Make a GitHub project easy to try',
-    desc: 'Help first-time visitors understand the project, find a starting point, and reproduce the result in your illustration.',
+    desc: 'Give README readers an illustrated example they can try and verify.',
     category: '部署交付',
     tags: ['GitHub', 'README diagrams', 'Open source discovery'],
     example: 'My tool turns a pasted spreadsheet into a Markdown table. Help GitHub visitors try it with a two-row reading list. Show Chinese by default and give English readers a direct route to the example.',
