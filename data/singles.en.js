@@ -511,4 +511,28 @@ Choose the two biggest obstacles to finishing the task. For each, compare an imp
 Group items into decided, needs evidence, deferred, and completed. Give each a short ID, user problem, source, next action, and one example of success. Note when to revisit deferred ideas. Merge duplicates, keep both sides of unresolved disagreements, and distinguish assistant suggestions from user decisions.
 Start with a short note on where to resume. Check that every original idea has a destination. Remove private details, save, then report the path and changes. If writing files is unavailable, return complete Markdown. Update only this document and leave implementation for later.`,
   },
+  {
+    id: 'single-diagram',
+    title: 'Replace a blurry screenshot with a diagram',
+    desc: 'Remove distracting interface details and illustrate the action, change, and outcome right in the README.',
+    category: '界面设计',
+    tags: ['README visuals', 'SVG', 'Flow diagram'],
+    example: 'The full-screen capture in our README becomes unreadable when scaled down. Show two books with the same title, favorite one, refresh, and filter by favorites. Make it clear which book survived in both languages.',
+    tip: 'Point to an image and name the question the reader should be able to answer. A real sequence of actions works without a screenshot.',
+    prompt: `Find the least readable screenshot in the docs and identify the one question it should answer. Check actual behavior and use one example to show the initial state, key action, and result. With only a written description, draw a labeled illustration, flag uncertain details, and avoid inventing an actual interface.
+Create an original, editable SVG. Track the same object with consistent colors, numbers, and brief labels. Use arrows or alignment to show change. Remove menus and unrelated data. Keep important inputs, results, and necessary branches. Pair color with another cue. Split long processes into smaller diagrams that make sense independently.
+Embed the asset with a relative path and write alt text that still explains the outcome if the image fails. Lay out each supported language separately. Preview at mobile and desktop widths, checking type size, wrapping, clipping, and light and dark backgrounds. Deliver the source, references, and observed results. If you cannot write files, return complete SVG and an embedding example.`,
+  },
+  {
+    id: 'single-navigation',
+    title: 'Make a growing feature set easier to navigate',
+    desc: 'Organize entry points and search around everyday language. Keep old links working and help returning users pick up where they left off.',
+    category: '界面设计',
+    tags: ['Information architecture', 'Navigation', 'Search usability'],
+    example: 'We have fifteen tools. New visitors say “my agent keeps getting it wrong” or “the page feels crowded”. Others want to resume yesterday’s task. Reduce detours without adding another row of buttons.',
+    tip: 'Share a few phrases visitors might search for and a shortcut a regular user expects to keep.',
+    prompt: `Review the site around user goals. Map the shortest route to a result for a first visit, a specific problem, and a return visit. Identify labels that require jargon and filters that make a feature appear missing. If you cannot access the site, draft a layout from available material and mark assumptions to test.
+Choose the biggest obstacle and make a small change within the current structure. Prefer clearer labels, task-based groups, or search aliases. Reveal secondary choices when needed. Preserve links, saved items, drafts, and return paths. Keep the first screen focused.
+Retest with the user’s own words, a query with no matches, and an existing task. Check clearing search, going back, resuming work, and long labels on mobile. Describe the paths before and after and remaining obstacles. Only report step counts you measured.`,
+  },
 ]

@@ -6,12 +6,12 @@
 
 Pick a task below and use the copy button on its code block. Add your goal and constraints above the prompt before sending it to your coding assistant. For a workflow, verify each step before moving on. Open any title in the app to customize the prompt and save progress.
 
-| [Workflows](#all-workflows) · 16 | [Standalone prompts](#all-prompts) · 37 |
+| [Workflows](#all-workflows) · 16 | [Standalone prompts](#all-prompts) · 39 |
 | --- | --- |
 | [Build an MVP from scratch](#mvp) · [Prototype an interaction](#creative) | [Scope the first release](#single-mvp) · [Choose your tech stack](#single-stack) · [Design a lean data model](#single-model) · [Build a clickable prototype](#single-prototype) · [Name a project people will remember](#single-name) |
 | [Extend an existing app](#feature) · [Integrate an AI feature](#api) · [From user pain points to delivery](#roadmap) · [Localize a site and its docs](#bilingual) | [Define a feature request](#single-change) · [Trace an unfamiliar feature](#single-trace) · [Keep older data working](#single-migrate) · [Replace mocks with an API](#single-api) · [Find the next feature in user friction](#single-pain-points) · [Save scattered ideas as Markdown](#single-roadmap) |
 | [Find and fix a bug](#debug) · [Fix a performance bottleneck](#performance) | [Pinpoint the root cause](#single-debug) · [Diagnose a sluggish page](#single-performance) · [Track down a race condition](#single-race) · [Debug a failing CI build](#single-ci) |
-| [Design a responsive page](#ui) · [Design a landing page](#web-design) · [Redesign an existing page](#ui-redesign) · [Unify a product’s UI](#ui-system) | [Polish the visual hierarchy](#single-polish) · [Build from a screenshot](#single-reference) · [Fix the mobile layout](#single-mobile) · [Fill gaps in UI feedback](#single-states) · [First-time user walkthrough](#single-first-visit) · [Give text room to breathe](#single-spacing) · [Give color a clear role](#single-color) · [Redesign the hero section](#single-hero) · [Unify imagery and icons](#single-assets) · [Make motion explain change](#single-motion) · [Make dashboards scannable](#single-dashboard) · [Simplify a long form](#single-form) · [Critique a page design](#single-ui-review) |
+| [Design a responsive page](#ui) · [Design a landing page](#web-design) · [Redesign an existing page](#ui-redesign) · [Unify a product’s UI](#ui-system) | [Polish the visual hierarchy](#single-polish) · [Build from a screenshot](#single-reference) · [Fix the mobile layout](#single-mobile) · [Fill gaps in UI feedback](#single-states) · [First-time user walkthrough](#single-first-visit) · [Give text room to breathe](#single-spacing) · [Give color a clear role](#single-color) · [Redesign the hero section](#single-hero) · [Unify imagery and icons](#single-assets) · [Make motion explain change](#single-motion) · [Make dashboards scannable](#single-dashboard) · [Simplify a long form](#single-form) · [Critique a page design](#single-ui-review) · [Replace a blurry screenshot with a diagram](#single-diagram) · [Make a growing feature set easier to navigate](#single-navigation) |
 | [Refactor in small steps](#refactor) · [Turn project history into prompts](#prompt-lab) | [Add missing edge cases](#single-tests) · [Review the current diff](#single-review) · [Untangle a complex function](#single-refactor) · [Narrow the code search](#single-context) |
 | [Deploy a static site](#release) · [Make a GitHub project easy to try](#showcase) | [Prepare a chat handoff](#single-handoff) · [Write a tested README](#single-readme) · [Check release readiness](#single-release) · [Write clear release notes](#single-changelog) · [Put a local project on GitHub](#single-github-start) |
 
@@ -1563,6 +1563,42 @@ Keep decisions, open questions, and ideas for later in one file so the next chat
 While the context is fresh, turn this conversation and available project records into Markdown that another session can pick up. Find the existing roadmap first. Merge in place, preserving IDs, decisions, rationale, and completion history. Otherwise use ROADMAP.md. If you cannot see prior discussions, ask for a short excerpt instead of inventing one.
 Group items into decided, needs evidence, deferred, and completed. Give each a short ID, user problem, source, next action, and one example of success. Note when to revisit deferred ideas. Merge duplicates, keep both sides of unresolved disagreements, and distinguish assistant suggestions from user decisions.
 Start with a short note on where to resume. Check that every original idea has a destination. Remove private details, save, then report the path and changes. If writing files is unavailable, return complete Markdown. Update only this document and leave implementation for later.
+```
+
+[↑ Back to index](#index)
+
+<a name="single-diagram"></a>
+
+### [Replace a blurry screenshot with a diagram ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-diagram)
+
+Remove distracting interface details and illustrate the action, change, and outcome right in the README.
+
+**Example task** · The full-screen capture in our README becomes unreadable when scaled down. Show two books with the same title, favorite one, refresh, and filter by favorites. Make it clear which book survived in both languages.
+
+> Point to an image and name the question the reader should be able to answer. A real sequence of actions works without a screenshot.
+
+```text
+Find the least readable screenshot in the docs and identify the one question it should answer. Check actual behavior and use one example to show the initial state, key action, and result. With only a written description, draw a labeled illustration, flag uncertain details, and avoid inventing an actual interface.
+Create an original, editable SVG. Track the same object with consistent colors, numbers, and brief labels. Use arrows or alignment to show change. Remove menus and unrelated data. Keep important inputs, results, and necessary branches. Pair color with another cue. Split long processes into smaller diagrams that make sense independently.
+Embed the asset with a relative path and write alt text that still explains the outcome if the image fails. Lay out each supported language separately. Preview at mobile and desktop widths, checking type size, wrapping, clipping, and light and dark backgrounds. Deliver the source, references, and observed results. If you cannot write files, return complete SVG and an embedding example.
+```
+
+[↑ Back to index](#index)
+
+<a name="single-navigation"></a>
+
+### [Make a growing feature set easier to navigate ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-navigation)
+
+Organize entry points and search around everyday language. Keep old links working and help returning users pick up where they left off.
+
+**Example task** · We have fifteen tools. New visitors say “my agent keeps getting it wrong” or “the page feels crowded”. Others want to resume yesterday’s task. Reduce detours without adding another row of buttons.
+
+> Share a few phrases visitors might search for and a shortcut a regular user expects to keep.
+
+```text
+Review the site around user goals. Map the shortest route to a result for a first visit, a specific problem, and a return visit. Identify labels that require jargon and filters that make a feature appear missing. If you cannot access the site, draft a layout from available material and mark assumptions to test.
+Choose the biggest obstacle and make a small change within the current structure. Prefer clearer labels, task-based groups, or search aliases. Reveal secondary choices when needed. Preserve links, saved items, drafts, and return paths. Keep the first screen focused.
+Retest with the user’s own words, a query with no matches, and an existing task. Check clearing search, going back, resuming work, and long labels on mobile. Describe the paths before and after and remaining obstacles. Only report step counts you measured.
 ```
 
 [↑ Back to index](#index)
