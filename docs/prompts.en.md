@@ -6,10 +6,10 @@
 
 Pick a task below and use the copy button on its code block. Add your goal and constraints above the prompt before sending it to your coding assistant. For a workflow, verify each step before moving on. Open any title in the app to customize the prompt and save progress.
 
-| [Workflows](#all-workflows) · 14 | [Standalone prompts](#all-prompts) · 33 |
+| [Workflows](#all-workflows) · 15 | [Standalone prompts](#all-prompts) · 33 |
 | --- | --- |
 | [Build an MVP from scratch](#mvp) · [Prototype an interaction](#creative) | [Scope the first release](#single-mvp) · [Choose your tech stack](#single-stack) · [Design a lean data model](#single-model) · [Build a clickable prototype](#single-prototype) |
-| [Extend an existing app](#feature) · [Integrate an AI feature](#api) · [From user pain points to delivery](#roadmap) | [Define a feature request](#single-change) · [Trace an unfamiliar feature](#single-trace) · [Keep older data working](#single-migrate) · [Replace mocks with an API](#single-api) |
+| [Extend an existing app](#feature) · [Integrate an AI feature](#api) · [From user pain points to delivery](#roadmap) · [Localize a site and its docs](#bilingual) | [Define a feature request](#single-change) · [Trace an unfamiliar feature](#single-trace) · [Keep older data working](#single-migrate) · [Replace mocks with an API](#single-api) |
 | [Find and fix a bug](#debug) · [Fix a performance bottleneck](#performance) | [Pinpoint the root cause](#single-debug) · [Diagnose a sluggish page](#single-performance) · [Track down a race condition](#single-race) · [Debug a failing CI build](#single-ci) |
 | [Design a responsive page](#ui) · [Design a landing page](#web-design) · [Redesign an existing page](#ui-redesign) · [Unify a product’s UI](#ui-system) | [Polish the visual hierarchy](#single-polish) · [Build from a screenshot](#single-reference) · [Fix the mobile layout](#single-mobile) · [Fill gaps in UI feedback](#single-states) · [First-time user walkthrough](#single-first-visit) · [Give text room to breathe](#single-spacing) · [Give color a clear role](#single-color) · [Redesign the hero section](#single-hero) · [Unify imagery and icons](#single-assets) · [Make motion explain change](#single-motion) · [Make dashboards scannable](#single-dashboard) · [Simplify a long form](#single-form) · [Critique a page design](#single-ui-review) |
 | [Refactor in small steps](#refactor) · [Turn project history into prompts](#prompt-lab) | [Add missing edge cases](#single-tests) · [Review the current diff](#single-review) · [Untangle a complex function](#single-refactor) · [Narrow the code search](#single-context) |
@@ -725,6 +725,56 @@ Investigate and retry failures. For a genuine blocker, record the cause and what
 Check the project against this round’s roadmap IDs or delivery list. Ask for the list if the scope is missing. Use test data to repeat the original task across the changed features. Check recovery from a mistake and verify that existing records survive.
 Fix gaps within this round and retest. Mark anything you could not check as untested. Push or deploy only when the target is known, release checks pass, and the action is authorized. After deployment, repeat the task at the live URL. Report local checks, remote pushes, and live availability separately.
 Write results and evidence back to the roadmap and update usage instructions. End with a short handoff I can paste into a new chat. Include the file location, latest verified IDs, open issues, and next action. If this round is complete, say so and leave the next round for later.
+```
+
+[↑ Back to index](#index)
+
+<a name="bilingual"></a>
+
+### [Localize a site and its docs ↗](https://iphsiibl.github.io/vibecue/?lang=en#bilingual)
+
+Guide Chinese and English readers from the README to the same feature. Keep drafts intact when switching languages and check mobile layouts and exports.
+
+**Example task** · Add English to a travel checklist site. Keep Simplified Chinese as the default. Link the English README directly to the packing list. Switching languages should preserve my items and checkmarks. Export headings should follow the selected language.
+
+#### 1 · Decide what to translate
+
+> Name a task you do often and point out the text you enter yourself. Your assistant can inventory the copy.
+
+```text
+Trace a first visit from the repository guide through one core task. Inspect language controls, UI text, saved state, and outputs. If you cannot access the project, tell me what to open and flag anything unverified. Leave files unchanged for now.
+Give one example in each group. The interface and built-in examples should follow the selected language. User input and progress should stay intact. Identifiers such as feature IDs in links should remain stable.
+Use Simplified Chinese by default. Explain how to open the English version directly and what to expect after switching languages, refreshing, and following an old link. Hand off one repeatable task and a list of changes ranked by impact.
+```
+
+#### 2 · Keep drafts intact
+
+> Open the existing project. Enter “Passport × 2” alongside its Chinese translation in one field to spot accidental edits.
+
+```text
+Implement Chinese and English switching for the core task, verify it, then cover the remaining agreed pages. Reuse the existing framework and URL conventions. Default to Simplified Chinese unless the link specifies a language. Stay on the same feature and step when switching. Keep the chosen language on reload.
+Localize the page language attribute, titles, buttons, accessible labels, errors, and built-in examples. Use stable IDs to preserve user text, unsaved drafts, and progress. For existing copy or export actions, localize generated text and include each user entry once, verbatim.
+Enter a mixed-language sample and switch both ways. Report both entry links, observed results, and which docs need updates.
+```
+
+#### 3 · Connect both guides
+
+> Imagine a reader arriving from GitHub for the first time. Say where they should land and what they should be able to do.
+
+```text
+Update the project docs using the actual site links. Keep the default README in Simplified Chinese and link both editions to each other near the top. Follow existing file conventions. Use the same worked example in both guides, including what to click, what to enter, and how to recognize success.
+Match button names, illustration captions, and example results to each interface. Keep commands, paths, and configuration names intact. Link both editions to the same feature in the right language, including when the site runs under a subdirectory. Keep private drafts out of shared URLs.
+Follow both paths and fix broken links. List the starting points, expected destinations, and links still to verify.
+```
+
+#### 4 · Test both languages
+
+> Pick a long button label and a field where mistakes are easy. Check that you can read the text and fix an error on your phone.
+
+```text
+Start from each guide on desktop and at phone width with identical test data. Check the default language and old links. Make and correct a mistake, then switch languages mid-task and back. Inspect drafts, progress, and actual clipboard or export output. Distinguish missing translations from intentionally preserved user text.
+Check long headings, buttons, and messages for crowding, clipping, and blocked controls. Adjust wrapping, spacing, and layout while keeping text comfortably sized. Fix issues from this work and repeat the same checks.
+Use the existing test approach to catch a missing translation or state loss during switching. Report passed, failed, and untested cases. Give me a short way to repeat the key check myself.
 ```
 
 [↑ Back to index](#index)

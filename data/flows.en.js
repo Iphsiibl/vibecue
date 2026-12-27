@@ -539,4 +539,42 @@ Write results and evidence back to the roadmap and update usage instructions. En
       },
     ],
   },
+  {
+    id: 'bilingual',
+    title: 'Localize a site and its docs',
+    desc: 'Guide Chinese and English readers from the README to the same feature. Keep drafts intact when switching languages and check mobile layouts and exports.',
+    category: '功能迭代',
+    tags: ['Chinese and English', 'Localization', 'i18n'],
+    example: 'Add English to a travel checklist site. Keep Simplified Chinese as the default. Link the English README directly to the packing list. Switching languages should preserve my items and checkmarks. Export headings should follow the selected language.',
+    steps: [
+      {
+        title: 'Decide what to translate',
+        tip: 'Name a task you do often and point out the text you enter yourself. Your assistant can inventory the copy.',
+        prompt: `Trace a first visit from the repository guide through one core task. Inspect language controls, UI text, saved state, and outputs. If you cannot access the project, tell me what to open and flag anything unverified. Leave files unchanged for now.
+Give one example in each group. The interface and built-in examples should follow the selected language. User input and progress should stay intact. Identifiers such as feature IDs in links should remain stable.
+Use Simplified Chinese by default. Explain how to open the English version directly and what to expect after switching languages, refreshing, and following an old link. Hand off one repeatable task and a list of changes ranked by impact.`,
+      },
+      {
+        title: 'Keep drafts intact',
+        tip: 'Open the existing project. Enter “Passport × 2” alongside its Chinese translation in one field to spot accidental edits.',
+        prompt: `Implement Chinese and English switching for the core task, verify it, then cover the remaining agreed pages. Reuse the existing framework and URL conventions. Default to Simplified Chinese unless the link specifies a language. Stay on the same feature and step when switching. Keep the chosen language on reload.
+Localize the page language attribute, titles, buttons, accessible labels, errors, and built-in examples. Use stable IDs to preserve user text, unsaved drafts, and progress. For existing copy or export actions, localize generated text and include each user entry once, verbatim.
+Enter a mixed-language sample and switch both ways. Report both entry links, observed results, and which docs need updates.`,
+      },
+      {
+        title: 'Connect both guides',
+        tip: 'Imagine a reader arriving from GitHub for the first time. Say where they should land and what they should be able to do.',
+        prompt: `Update the project docs using the actual site links. Keep the default README in Simplified Chinese and link both editions to each other near the top. Follow existing file conventions. Use the same worked example in both guides, including what to click, what to enter, and how to recognize success.
+Match button names, illustration captions, and example results to each interface. Keep commands, paths, and configuration names intact. Link both editions to the same feature in the right language, including when the site runs under a subdirectory. Keep private drafts out of shared URLs.
+Follow both paths and fix broken links. List the starting points, expected destinations, and links still to verify.`,
+      },
+      {
+        title: 'Test both languages',
+        tip: 'Pick a long button label and a field where mistakes are easy. Check that you can read the text and fix an error on your phone.',
+        prompt: `Start from each guide on desktop and at phone width with identical test data. Check the default language and old links. Make and correct a mistake, then switch languages mid-task and back. Inspect drafts, progress, and actual clipboard or export output. Distinguish missing translations from intentionally preserved user text.
+Check long headings, buttons, and messages for crowding, clipping, and blocked controls. Adjust wrapping, spacing, and layout while keeping text comfortably sized. Fix issues from this work and repeat the same checks.
+Use the existing test approach to catch a missing translation or state loss during switching. Report passed, failed, and untested cases. Give me a short way to repeat the key check myself.`,
+      },
+    ],
+  },
 ]
