@@ -15,14 +15,16 @@
 </p>
 
 <p align="center">
-  <a href="https://iphsiibl.github.io/vibecue/?lang=en#start"><strong>Quick start ↗</strong></a>
+  <a href="https://iphsiibl.github.io/vibecue/?lang=en#start"><strong>Quick start</strong></a>
   &nbsp; · &nbsp;
-  <a href="https://iphsiibl.github.io/vibecue/?lang=en">Browse prompts</a>
+  <a href="https://iphsiibl.github.io/vibecue/?lang=en">Library</a>
   &nbsp; · &nbsp;
   <a href="https://github.com/Iphsiibl/vibecue/releases/latest">Download</a>
 </p>
 
-[![Describe the goal, choose a prompt, build with AI, and check the result before the next change](docs/images/en/overview.svg)](https://iphsiibl.github.io/vibecue/?lang=en#start)
+<p align="center">
+  <a href="https://iphsiibl.github.io/vibecue/?lang=en#start"><img src="docs/images/en/overview.svg" alt="Describe the goal, choose a prompt, build with AI, and check the result before the next change"></a>
+</p>
 
 ## Your first prompt
 
@@ -34,40 +36,42 @@
 
 No sign-in or API key required. Your progress stays in this browser.
 
-## Three examples for a bookshelf app
+## One app, three examples
 
-Open a title and paste the example under “What should the AI do?” Or send it directly to your assistant.
+Choose a title and paste the example under “What should the AI do?” You can also send it directly to your assistant.
 
-### 01　[Build a bookshelf ↗](https://iphsiibl.github.io/vibecue/?lang=en#mvp)
+### 01　[Build a bookshelf](https://iphsiibl.github.io/vibecue/?lang=en#mvp)
 
 ```text
 Build a searchable bookshelf.
 Tap a star to save a favorite.
-Tap again to remove it.
-Keep favorites after a refresh.
+Tap again to remove the star.
+Keep stars after a refresh.
 ```
 
-### 02　[Fix a bug with matching titles ↗](https://iphsiibl.github.io/vibecue/?lang=en#debug)
+### 02　[Fix the extra star](https://iphsiibl.github.io/vibecue/?lang=en#debug)
 
 ```text
 Two books share a title.
-Their IDs differ. Starring one
-lights up both stars. Fix it
-and check that only one lights up.
+They have different IDs.
+I star one. Both light up.
+Fix it so only one lights up.
 ```
 
-### 03　[Add a favorites filter ↗](https://iphsiibl.github.io/vibecue/?lang=en#feature)
+### 03　[Add a favorites filter](https://iphsiibl.github.io/vibecue/?lang=en#feature)
 
 ```text
 Add a “Favorites only” switch.
-Keep search and sorting intact.
-With the switch on, show only
-favorites matching the search.
+Keep search and sorting.
+When on, show only favorites
+that match the search.
 ```
 
-![Save one of two books with the same title, then filter the list to show just that book](docs/images/en/iteration.svg)
+<p align="center">
+  <img src="docs/images/en/iteration.svg" alt="Save one of two books with the same title, then filter the list to show just that book">
+</p>
 
-[Full bookshelf walkthrough](docs/playbook.en.md)　·　[Continue in a new chat](https://iphsiibl.github.io/vibecue/?lang=en#single-handoff)
+[Full walkthrough](docs/playbook.en.md)　·　[Switch chats](https://iphsiibl.github.io/vibecue/?lang=en#single-handoff)
 
 ## Explore VibeCue
 
@@ -86,7 +90,7 @@ favorites matching the search.
 </details>
 
 <details>
-<summary><strong>Project prompts</strong> · Plan, build, publish, and review</summary>
+<summary><strong>Project prompts</strong> · Plan to release</summary>
 
 **Plan**
 
@@ -116,7 +120,7 @@ favorites matching the search.
 </details>
 
 <details>
-<summary><strong>Library and progress</strong> · Copy, save, and share</summary>
+<summary><strong>Library and progress</strong> · Save and share</summary>
 
 - The library includes 16 workflows, 65 steps, and 41 standalone prompts.
 - **Copy original** copies the template. Use **Preview** to check your edits before copying.
@@ -128,6 +132,6 @@ favorites matching the search.
 
 ## Run locally and contribute
 
-[Setup and tests](CONTRIBUTING.md#run-locally)　·　[Contribute](CONTRIBUTING.md#contributing-to-vibecue)　·　[Roadmap](ROADMAP.en.md)
+[Setup](CONTRIBUTING.md#run-locally)　·　[Contribute](CONTRIBUTING.md#contributing-to-vibecue)　·　[Roadmap](ROADMAP.en.md)
 
 [Suggest a prompt](https://github.com/Iphsiibl/vibecue/issues/new?template=prompt.yml)　·　[Report a bug](https://github.com/Iphsiibl/vibecue/issues/new?template=bug.yml)

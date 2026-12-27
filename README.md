@@ -7,7 +7,7 @@
 <h1 align="center">VibeCue</h1>
 
 <p align="center"><strong>Vibe Coding 提示词工厂</strong></p>
-<p align="center">把一句需求变成 AI 编程助手能执行、你能亲自检查的步骤。</p>
+<p align="center">把一句需求拆成可以逐步验证的任务。</p>
 
 <p align="center">
   <a href="https://github.com/Iphsiibl/vibecue/actions/workflows/check.yml"><img alt="双语内容与逻辑测试" src="https://github.com/Iphsiibl/vibecue/actions/workflows/check.yml/badge.svg?branch=main"></a>
@@ -15,30 +15,32 @@
 </p>
 
 <p align="center">
-  <a href="https://iphsiibl.github.io/vibecue/#start"><strong>新手起步 ↗</strong></a>
+  <a href="https://iphsiibl.github.io/vibecue/#start"><strong>新手起步</strong></a>
   &nbsp; · &nbsp;
   <a href="https://iphsiibl.github.io/vibecue/">浏览提示词库</a>
   &nbsp; · &nbsp;
   <a href="https://github.com/Iphsiibl/vibecue/releases/latest">离线下载</a>
 </p>
 
-[![写下目标，选择提示词，交给 AI 开发，检查结果后继续迭代](docs/images/overview.svg)](https://iphsiibl.github.io/vibecue/#start)
+<p align="center">
+  <a href="https://iphsiibl.github.io/vibecue/#start"><img src="docs/images/overview.svg" alt="写下目标，选择提示词，交给 AI 开发，检查结果后继续迭代"></a>
+</p>
 
 ## 第一次使用
 
-1. 打开[新手起步](https://iphsiibl.github.io/vibecue/#start)，写下想做的事，或点 **填入示例**。
+1. 打开[新手起步](https://iphsiibl.github.io/vibecue/#start)，写需求或点 **填入示例**。
 
 2. 点 **打开第一步** → **复制当前步骤**，发给你的 AI 编程助手。
 
 3. 检查结果，符合预期后点 **完成并继续**。
 
-网页免登录，无需 API Key。进度保存在当前浏览器。
+免登录，无需密钥。进度保存在浏览器。
 
 ## 三个示例，做一个小书架
 
 点开标题，把示例填进「想让 AI 做什么？」。也可以直接复制给助手。
 
-### 01　[从零做一个书架 ↗](https://iphsiibl.github.io/vibecue/#mvp)
+### 01　[从零做一个书架](https://iphsiibl.github.io/vibecue/#mvp)
 
 ```text
 做一个能按书名搜索的网页书架。
@@ -46,7 +48,7 @@
 刷新后保留收藏。
 ```
 
-### 02　[修复同名书一起被收藏的问题 ↗](https://iphsiibl.github.io/vibecue/#debug)
+### 02　[修复同名书的收藏错误](https://iphsiibl.github.io/vibecue/#debug)
 
 ```text
 两本书同名，编号不同。
@@ -54,7 +56,7 @@
 请修好它，确认只有第一本亮。
 ```
 
-### 03　[加一个「只看收藏」开关 ↗](https://iphsiibl.github.io/vibecue/#feature)
+### 03　[加一个「只看收藏」开关](https://iphsiibl.github.io/vibecue/#feature)
 
 ```text
 加一个「只看收藏」开关。
@@ -62,7 +64,9 @@
 打开后，只显示搜到的收藏书籍。
 ```
 
-![第一轮只收藏两本同名书中的第一本，第二轮打开筛选后只显示它](docs/images/iteration.svg)
+<p align="center">
+  <img src="docs/images/iteration.svg" alt="第一轮只收藏两本同名书中的第一本，第二轮打开筛选后只显示它">
+</p>
 
 [查看完整书架教程](docs/playbook.md)　·　[换个对话继续](https://iphsiibl.github.io/vibecue/#single-handoff)
 
@@ -125,6 +129,6 @@
 
 ## 本地运行与贡献
 
-[本地运行与测试](CONTRIBUTING.md#本地运行)　·　[贡献指南](CONTRIBUTING.md)　·　[产品路线图](ROADMAP.md)
+[本地运行](CONTRIBUTING.md#本地运行)　·　[贡献指南](CONTRIBUTING.md)　·　[路线图](ROADMAP.md)
 
 [提议新场景](https://github.com/Iphsiibl/vibecue/issues/new?template=prompt.yml)　·　[报告问题](https://github.com/Iphsiibl/vibecue/issues/new?template=bug.yml)
