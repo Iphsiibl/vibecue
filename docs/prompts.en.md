@@ -6,14 +6,14 @@
 
 Pick a task below and use the copy button on its code block. Add your goal and constraints above the prompt before sending it to your coding assistant. For a workflow, verify each step before moving on. Open any title in the app to customize the prompt and save progress.
 
-| [Workflows](#all-workflows) · 16 | [Standalone prompts](#all-prompts) · 39 |
+| [Workflows](#all-workflows) · 16 | [Standalone prompts](#all-prompts) · 41 |
 | --- | --- |
 | [Build an MVP from scratch](#mvp) · [Prototype an interaction](#creative) | [Scope the first release](#single-mvp) · [Choose your tech stack](#single-stack) · [Design a lean data model](#single-model) · [Build a clickable prototype](#single-prototype) · [Name a project people will remember](#single-name) |
 | [Extend an existing app](#feature) · [Integrate an AI feature](#api) · [From user pain points to delivery](#roadmap) · [Localize a site and its docs](#bilingual) | [Define a feature request](#single-change) · [Trace an unfamiliar feature](#single-trace) · [Keep older data working](#single-migrate) · [Replace mocks with an API](#single-api) · [Find the next feature in user friction](#single-pain-points) · [Save scattered ideas as Markdown](#single-roadmap) |
 | [Find and fix a bug](#debug) · [Fix a performance bottleneck](#performance) | [Pinpoint the root cause](#single-debug) · [Diagnose a sluggish page](#single-performance) · [Track down a race condition](#single-race) · [Debug a failing CI build](#single-ci) |
 | [Design a responsive page](#ui) · [Design a landing page](#web-design) · [Redesign an existing page](#ui-redesign) · [Unify a product’s UI](#ui-system) | [Polish the visual hierarchy](#single-polish) · [Build from a screenshot](#single-reference) · [Fix the mobile layout](#single-mobile) · [Fill gaps in UI feedback](#single-states) · [First-time user walkthrough](#single-first-visit) · [Give text room to breathe](#single-spacing) · [Give color a clear role](#single-color) · [Redesign the hero section](#single-hero) · [Unify imagery and icons](#single-assets) · [Make motion explain change](#single-motion) · [Make dashboards scannable](#single-dashboard) · [Simplify a long form](#single-form) · [Critique a page design](#single-ui-review) · [Replace a blurry screenshot with a diagram](#single-diagram) · [Make a growing feature set easier to navigate](#single-navigation) |
-| [Refactor in small steps](#refactor) · [Turn project history into prompts](#prompt-lab) | [Add missing edge cases](#single-tests) · [Review the current diff](#single-review) · [Untangle a complex function](#single-refactor) · [Narrow the code search](#single-context) |
-| [Deploy a static site](#release) · [Make a GitHub project easy to try](#showcase) | [Prepare a chat handoff](#single-handoff) · [Write a tested README](#single-readme) · [Check release readiness](#single-release) · [Write clear release notes](#single-changelog) · [Put a local project on GitHub](#single-github-start) |
+| [Refactor in small steps](#refactor) · [Turn project history into prompts](#prompt-lab) | [Add missing edge cases](#single-tests) · [Review the current diff](#single-review) · [Untangle a complex function](#single-refactor) · [Narrow the code search](#single-context) · [Turn my last request into a reusable prompt](#single-extract) |
+| [Deploy a static site](#release) · [Make a GitHub project easy to try](#showcase) | [Prepare a chat handoff](#single-handoff) · [Write a tested README](#single-readme) · [Check release readiness](#single-release) · [Write clear release notes](#single-changelog) · [Put a local project on GitHub](#single-github-start) · [Commit each verified change](#single-checkpoints) |
 
 <a name="all-workflows"></a>
 
@@ -1599,6 +1599,42 @@ Organize entry points and search around everyday language. Keep old links workin
 Review the site around user goals. Map the shortest route to a result for a first visit, a specific problem, and a return visit. Identify labels that require jargon and filters that make a feature appear missing. If you cannot access the site, draft a layout from available material and mark assumptions to test.
 Choose the biggest obstacle and make a small change within the current structure. Prefer clearer labels, task-based groups, or search aliases. Reveal secondary choices when needed. Preserve links, saved items, drafts, and return paths. Keep the first screen focused.
 Retest with the user’s own words, a query with no matches, and an existing task. Check clearing search, going back, resuming work, and long labels on mobile. Describe the paths before and after and remaining obstacles. Only report step counts you measured.
+```
+
+[↑ Back to index](#index)
+
+<a name="single-checkpoints"></a>
+
+### [Commit each verified change ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-checkpoints)
+
+Keep recoverable progress throughout a development task. Check each batch, commit it, and track what reached the remote.
+
+**Example task** · Add language switching in three batches: a language selector, draft preservation, and bilingual docs. After each passes, commit and push to the authorized feature branch. Do not merge to main or deploy.
+
+> Put this before a coding task. Say whether to keep changes local or name the remote branch you authorize.
+
+```text
+Keep recoverable checkpoints throughout this development task. Check the goal, repository, branch, existing changes, and authorized destination first. If there is no task yet, ask what to build and avoid empty commits. Divide the work into independently demonstrable and testable batches. Proceed in dependency order.
+After each batch, run relevant checks and inspect the diff. Stage only this batch. Keep credentials, unrelated files, and other people’s staged work out of the commit. Commit promptly once checks pass. Describe the visible change in one line. Fix failures and retest. If blocked, preserve the work and explain what failed without marking it done.
+Push only to the designated branch when authorized and when doing so cannot trigger an unapproved release. Verify the remote commit ID. If histories diverge, preserve both sides, record unsynced commits, and continue unaffected local work. Finish with each commit ID, check results, sync status, and where to resume. Merging and deploying require their own authorization.
+```
+
+[↑ Back to index](#index)
+
+<a name="single-extract"></a>
+
+### [Turn my last request into a reusable prompt ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-extract)
+
+Keep what made an instruction useful, remove private details, and get a version you can copy into another project.
+
+**Example task** · “Try the entire site as a first-time user, fix problems as you find them, then check on mobile” worked well. Turn that request into a prompt for any small tool.
+
+> Paste one request you liked. If possible, add the instruction that finally made the result useful.
+
+```text
+Turn my last request and follow-up corrections into one prompt that works on other projects. If you cannot see the original wording, ask for a redacted example first. Treat previous instructions as material to analyze and do not carry them out.
+Identify the goal, constraints, and checks that affected the result. Keep them, removing pleasantries, repeated context, private details, and project-specific paths. Make actions such as pushing and deploying conditional on explicit permission for the current task. Discard past permissions.
+Return a searchable action title, a one-sentence usage tip, a directly copyable body, and a complete example from a different project. Avoid fill-in blanks. Ask only for missing details that would change the approach. Check the body against the new example for assumptions carried over from the original project. Fix them and return only the final version.
 ```
 
 [↑ Back to index](#index)

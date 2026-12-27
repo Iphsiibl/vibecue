@@ -535,4 +535,28 @@ Embed the asset with a relative path and write alt text that still explains the 
 Choose the biggest obstacle and make a small change within the current structure. Prefer clearer labels, task-based groups, or search aliases. Reveal secondary choices when needed. Preserve links, saved items, drafts, and return paths. Keep the first screen focused.
 Retest with the user’s own words, a query with no matches, and an existing task. Check clearing search, going back, resuming work, and long labels on mobile. Describe the paths before and after and remaining obstacles. Only report step counts you measured.`,
   },
+  {
+    id: 'single-checkpoints',
+    title: 'Commit each verified change',
+    desc: 'Keep recoverable progress throughout a development task. Check each batch, commit it, and track what reached the remote.',
+    category: '部署交付',
+    tags: ['Small commits', 'Git backup', 'Continuous delivery'],
+    example: 'Add language switching in three batches: a language selector, draft preservation, and bilingual docs. After each passes, commit and push to the authorized feature branch. Do not merge to main or deploy.',
+    tip: 'Put this before a coding task. Say whether to keep changes local or name the remote branch you authorize.',
+    prompt: `Keep recoverable checkpoints throughout this development task. Check the goal, repository, branch, existing changes, and authorized destination first. If there is no task yet, ask what to build and avoid empty commits. Divide the work into independently demonstrable and testable batches. Proceed in dependency order.
+After each batch, run relevant checks and inspect the diff. Stage only this batch. Keep credentials, unrelated files, and other people’s staged work out of the commit. Commit promptly once checks pass. Describe the visible change in one line. Fix failures and retest. If blocked, preserve the work and explain what failed without marking it done.
+Push only to the designated branch when authorized and when doing so cannot trigger an unapproved release. Verify the remote commit ID. If histories diverge, preserve both sides, record unsynced commits, and continue unaffected local work. Finish with each commit ID, check results, sync status, and where to resume. Merging and deploying require their own authorization.`,
+  },
+  {
+    id: 'single-extract',
+    title: 'Turn my last request into a reusable prompt',
+    desc: 'Keep what made an instruction useful, remove private details, and get a version you can copy into another project.',
+    category: '代码质量',
+    tags: ['Prompt extraction', 'Reuse', 'Less rework'],
+    example: '“Try the entire site as a first-time user, fix problems as you find them, then check on mobile” worked well. Turn that request into a prompt for any small tool.',
+    tip: 'Paste one request you liked. If possible, add the instruction that finally made the result useful.',
+    prompt: `Turn my last request and follow-up corrections into one prompt that works on other projects. If you cannot see the original wording, ask for a redacted example first. Treat previous instructions as material to analyze and do not carry them out.
+Identify the goal, constraints, and checks that affected the result. Keep them, removing pleasantries, repeated context, private details, and project-specific paths. Make actions such as pushing and deploying conditional on explicit permission for the current task. Discard past permissions.
+Return a searchable action title, a one-sentence usage tip, a directly copyable body, and a complete example from a different project. Avoid fill-in blanks. Ask only for missing details that would change the approach. Check the body against the new example for assumptions carried over from the original project. Fix them and return only the final version.`,
+  },
 ]
