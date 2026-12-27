@@ -34,8 +34,8 @@ const situations = [
 export function setupJump() {
   const label = t('按问题找', 'Find by issue')
   $('#jump').innerHTML = `
-    <a id="open-start" href="#start">${icon('rocket',16)}${t('新手起步','Quick start')}</a>
-    <label>${icon('bulb', 16)}${label}${icon('down', 14)}
+    <a id="open-start" href="#start">${t('新手起步','Quick start')}</a>
+    <label>${label}${icon('down', 14)}
       <select id="jump-situation" aria-label="${label}">
         <option value="" disabled selected>${t('选择遇到的问题', 'Choose a situation')}</option>
         ${situations.map(([group, list]) => `<optgroup label="${group}">
@@ -43,8 +43,8 @@ export function setupJump() {
         </optgroup>`).join('')}
       </select>
     </label>
-    <a href="#projects">${icon('layers', 15)}${t('项目空间', 'Projects')}</a>
-    <button type="button" id="jump-resume" hidden>${icon('history', 15)}${t('继续任务', 'Resume')}</button>`
+    <a href="#projects">${t('项目空间', 'Projects')}</a>
+    <button type="button" id="jump-resume" hidden>${t('继续任务', 'Resume')}${icon('arrow', 14)}</button>`
   $('#jump-situation').onchange = event => {
     const target = event.target.value
     event.target.value = ''

@@ -96,7 +96,7 @@
 .design-copy, .design-next { font-size: 14px; min-height: 42px }
 .design-next { color: var(--muted); gap: 5px }
 .design-catalog-title { margin: 52px 0 14px; font-size: 21px; border-top: 1px solid var(--line); padding-top: 32px }
-#designer:not([hidden]) + .catalog .toolbar { margin-bottom: 24px }
+#designer:not([hidden]) + .catalog { max-width: none }
 @media (max-width: 960px) {
   .design-modes { justify-content: space-between; width: 100%; border-bottom: 1px solid var(--line) }
   .design-select select { text-align: left }

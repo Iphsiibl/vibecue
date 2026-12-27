@@ -21,7 +21,6 @@ export function setupLanguage() {
   if (!english) return
   document.title = 'VibeCue · Vibe Coding Prompt Factory'
   document.querySelector('meta[name=description]').content = 'Rescue stuck coding agents, enhance prompts, limit edits, and choose agent presets. Explore bilingual workflows and prompts from MVP to release.'
-  document.querySelector('.factory').alt = 'A little factory turning ideas into code'
   document.querySelector('.intro h1').lastChild.textContent = ' Prompt Factory'
   document.querySelector('#search').placeholder = 'Search tools or describe a problem…'
   // Only the initial, static page shell has these attributes. User content stays untouched.

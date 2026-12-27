@@ -35,16 +35,16 @@
     <div class="wrap bar">
       <a class="brand" href="#library"><img src="assets/mark.svg" width="38" height="38" alt="">VibeCue</a>
       <nav aria-label="主导航" data-en-label="Main navigation">
-        <a href="#library" data-page="library" data-en="Library"><i data-icon="library"></i>提示词库</a>
-        <a href="#tools" data-page="tools" data-en="Toolkit"><i data-icon="toolbox"></i>工具箱</a>
-        <a href="#design" data-page="design" data-en="Web design"><i data-icon="magic"></i>前端设计</a>
-        <a href="#saved" data-page="saved" data-en="Saved"><i data-icon="bookmark"></i>我的收藏</a>
-        <a href="#recent" data-page="recent" data-en="Recent"><i data-icon="history"></i>最近使用</a>
+        <a href="#library" data-page="library" data-en="Library">提示词库</a>
+        <a href="#tools" data-page="tools" data-en="Toolkit">工具箱</a>
+        <a href="#design" data-page="design" data-en="Web design">前端设计</a>
+        <a href="#saved" data-page="saved" data-en="Saved">我的收藏</a>
+        <a href="#recent" data-page="recent" data-en="Recent">最近使用</a>
       </nav>
       <div class="tools">
-        <a href="#guide" aria-label="使用指南" data-en-label="Guide"><i data-icon="book"></i><span data-en="Guide">使用指南</span></a>
+        <a href="#guide" title="使用指南" aria-label="使用指南" data-en-label="Guide"><i data-icon="book"></i></a>
         <button data-language class="language" data-en-label="切换到简体中文" aria-label="Switch to English"><i data-icon="globe" data-size="17"></i><span data-en="中文">English</span></button>
-        <a class="github" href="https://github.com/Iphsiibl/vibecue" target="_blank" rel="noopener noreferrer" aria-label="GitHub 仓库" data-en-label="GitHub repository"><i data-icon="github" data-size="20"></i><span>GitHub</span><i data-icon="upRight" data-size="14"></i></a>
+        <a class="github" href="https://github.com/Iphsiibl/vibecue" target="_blank" rel="noopener noreferrer" title="GitHub 仓库" aria-label="GitHub 仓库" data-en-label="GitHub repository"><i data-icon="github" data-size="20"></i></a>
       </div>
     </div>
   </header>
@@ -52,7 +52,7 @@
     <section class="hero">
       <div class="intro">
         <h1><span>Vibe Coding<svg aria-hidden="true" viewBox="0 0 300 16" preserveAspectRatio="none"><path d="M3 13Q124 -4 296 8Q160 5 11 16Z" fill="#ff5b22"/></svg></span> 提示词工厂</h1>
-        <p id="intro-text" data-en="Describe your idea, copy a prompt, then paste it into your AI coding assistant.">用一句话描述需求，复制提示词，发给你的 AI 编程助手。</p>
+        <p id="intro-text" data-en="Copy a prompt and paste it into your AI coding assistant.">选好提示词，复制后发给你的 AI 编程助手。</p>
         <div class="search">
           <i data-icon="search" data-size="21"></i>
           <input id="search" type="search" aria-label="搜索工具、工作流和提示词" data-en-label="Search tools, workflows and prompts" autocomplete="off" placeholder="搜索工具或问题，如「网页不好看」">
@@ -61,7 +61,6 @@
         </div>
         <div id="jump"></div>
       </div>
-      <img class="factory" src="assets/factory.webp" fetchpriority="high" alt="一座把想法加工成代码的小工厂" width="1854" height="848">
     </section>
     <div id="suggest" aria-live="polite" hidden></div>
     <section id="toolkit" hidden></section>
@@ -69,9 +68,15 @@
     <section class="catalog" aria-label="提示词目录" data-en-label="Prompt library">
       <div class="toolbar">
         <div class="tabs">
-          <button data-kind="flows" data-en="Workflows"><i data-icon="flow" data-size="21"></i>工作流 <span></span></button>
-          <button data-kind="singles" data-en="Prompts"><i data-icon="terminal" data-size="21"></i>独立提示词 <span></span></button>
+          <button data-kind="flows" data-en="Workflows">工作流 <span></span></button>
+          <button data-kind="singles" data-en="Prompts">独立提示词 <span></span></button>
         </div>
+        <button id="filter-toggle" aria-expanded="false" aria-controls="filter-panel" title="筛选、排序和视图" aria-label="筛选、排序和视图" data-en-label="Filters, sorting and view">
+          <i data-icon="tune" data-size="16"></i><span data-en="Filters">筛选</span><i data-icon="down" data-size="14"></i>
+        </button>
+      </div>
+      <div id="filter-panel" hidden>
+        <div class="filter" id="filters" role="group" aria-label="按场景筛选" data-en-label="Filter by use case"></div>
         <div class="display">
           <label class="sort">
             <i data-icon="sort"></i><span id="order"></span><i data-icon="down" data-size="15"></i>
@@ -87,7 +92,9 @@
           </div>
         </div>
       </div>
-      <div class="filter" id="filters" aria-label="按场景筛选" data-en-label="Filter by use case"></div>
+      <div id="active-filters" hidden>
+        <span></span><button data-en="Clear">清除</button>
+      </div>
       <a class="design-entry" hidden href="#design"><i data-icon="magic"></i><span data-en="Pick a visual style and build a custom prompt">不知道怎么描述？选个喜欢的风格，生成前端设计提示词</span><i data-icon="arrow"></i></a>
       <p class="sr" role="status" id="count"></p>
       <div id="results" class="results"></div>

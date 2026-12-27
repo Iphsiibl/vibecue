@@ -3,14 +3,14 @@ import { findItem, newRound } from './library.js'
 import { isPreset } from './data/presets.js'
 
 const key = 'vibecue.local.v1'
-const empty = () => ({ saved: [], recent: [], view: 'grid', work: {}, generation: 0, preset: '', records: [] })
+const empty = () => ({ saved: [], recent: [], view: 'list', work: {}, generation: 0, preset: '', records: [] })
 
 function read(raw) {
   const data = empty()
   if (raw === null) return data
   const value = JSON.parse(raw)
   data.generation = value.generation ?? 0
-  data.view = value.view === 'list' ? 'list' : 'grid'
+  data.view = value.view === 'grid' ? 'grid' : 'list'
   if (isPreset(value.preset)) data.preset = value.preset
   if (Array.isArray(value.records)) data.records = value.records.filter(row =>
     row && typeof row.fields?.project === 'string' && Number.isSafeInteger(row.time))

@@ -27,17 +27,6 @@ export function bookmark(item) {
   return `<button class="quiet bookmark" data-bookmark="${item.id}" aria-label="${label}" title="${label}" aria-pressed="${active}">${icon('bookmark', 20)}</button>`
 }
 
-const badges = {
-  '新建项目': ['rocket','orange'], '功能迭代': ['layers','purple'],
-  '调试修复': ['bug','green'], '界面设计': ['layout','blue'],
-  '代码质量': ['code','rose'], '部署交付': ['box','ochre'],
-  api: ['plug','teal'], performance: ['gauge','blue'], creative: ['magic','purple'],
-}
-export function badge(item) {
-  const [symbol, color] = badges[item.id] ?? badges[item.category]
-  return `<span class="badge ${color}">${icon(symbol, 25)}</span>`
-}
-
 export function utility(title, body) {
   const dialog = $('#utility')
   dialog.innerHTML = `<header><h2 id="utility-title">${title}</h2><button class="quiet" aria-label="${t('关闭','Close')}">${icon('close', 21)}</button></header>${body}`
