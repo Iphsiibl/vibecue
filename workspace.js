@@ -203,10 +203,11 @@ export function openWorkspace(item) {
     const status = $('#after-copy')
     function copyPrompt(whole) {
       copy(compose(round,whole,data.preset), '', () => {
-        const pasted = t('已复制。粘贴到 Codex 或 Cursor 的对话里发送。','Copied. Paste into a chat in Codex or Cursor and send.')
-        const next = flow && !whole ? t('确认结果符合这一步，再点「',' Check the result before selecting ') +
-          panel.querySelector('[data-action=next]')?.textContent.trim() + t('」。','.') : ''
-        status.textContent = pasted + next
+        const copied = t('已复制。请粘贴到你的 AI 编程助手中并发送。','Copied. Paste the prompt into your AI coding assistant and send it.')
+        const next = !whole && panel.querySelector('[data-action=next]')?.textContent.trim()
+        status.textContent = next
+          ? copied + t(`确认结果后，点击「${next}」。`, ` Check the result, then select ${next}.`)
+          : copied
         status.hidden = false
         return false
       })

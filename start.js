@@ -52,7 +52,7 @@ export function openStart(show,closeButton) {
     <h2 id="panel-title">${t('从第一条提示词开始','Your first prompt')}</h2>${closeButton}</header>
     <form id="start-form">
       <div class="start-body">
-        <p>${t('用自己的话写一句，VibeCue 会整理成一段指令。把它复制到 Codex、Cursor 等 AI 编程助手的对话框里，就能开始。','Describe your idea in your own words. VibeCue turns it into instructions you can paste into a coding assistant such as Codex or Cursor.')}</p>
+        <p>${t('用自己的话写一句，VibeCue 会帮你整理成提示词。复制后，发给你常用的 AI 编程助手。','Describe your idea in your own words. VibeCue turns it into a prompt you can paste into the AI coding assistant of your choice.')}</p>
         <div class="start-goals" role="group" aria-label="${t('选择任务','Choose a task')}">
           ${Object.entries(goals).map(([id,[label]])=>`<button type="button" data-goal="${id}">${label}</button>`).join('')}
         </div>

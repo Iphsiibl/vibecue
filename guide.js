@@ -17,9 +17,9 @@ export function guideBody() {
         'Try “Make a chore list that keeps completed items checked after a refresh.” Or select Try example.'),
     ],
     [
-      t('把指令发给 AI', 'Send it to your assistant'),
-      t('点「打开第一步」，再点「复制当前步骤」。粘贴到 Codex、Cursor 或 Claude Code 的对话框里，点击发送。',
-        'Select Open first step, then Copy step. Paste the text into a chat in Codex, Cursor, or Claude Code and send it.'),
+      t('把提示词发给 AI 编程助手', 'Send the prompt to your AI coding assistant'),
+      t('点「打开第一步」，再点「复制当前步骤」。打开你常用的助手，粘贴提示词并发送。',
+        'Select Open first step, then Copy step. Open your preferred assistant, paste the prompt, and send it.'),
     ],
     [
       t('检查结果，再继续', 'Check the result before moving on'),

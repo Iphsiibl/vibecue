@@ -13,6 +13,7 @@ def check_newcomer(browser, base, width, height, english):
     url = base + ('?lang=en' if english else '')
     other = base + ('' if english else '?lang=en')
     task = 'private-draft-937 </textarea><my-demo> & "notes"'
+    assistant = 'AI coding assistant' if english else 'AI 编程助手'
     requests = []
     page.on('request', lambda request: requests.append(request.url))
 
@@ -32,9 +33,14 @@ def check_newcomer(browser, base, width, height, english):
         expect(loc('#task')).to_have_value(text)
         fits()
 
+    click('header.site-head a[href="#guide"]')
+    expect(loc('.guide-steps')).to_contain_text(assistant)
+    click('[data-action=close]')
+
     # Typed text stays intact, while built-in examples follow the language.
     click('#open-start')
     expect(page).to_have_url(url + '#start')
+    expect(loc('.start-body > p')).to_contain_text(assistant)
     expect(loc('[data-goal=mvp]')).to_have_attribute('aria-pressed', 'true')
     loc('#first-task').fill(task)
     click('[data-goal=debug]')
@@ -60,11 +66,17 @@ def check_newcomer(browser, base, width, height, english):
     fits()
     click('#copy-preview')
     expect(loc('#after-copy')).to_be_visible()
+    expect(loc('#after-copy')).to_contain_text(assistant)
+    next_label = loc('[data-action=next]').inner_text().strip()
+    expect(loc('#after-copy')).to_contain_text(next_label)
     copied = page.evaluate('window.copied')
     assert copied == preview
     assert copied.count(task) == 1
     assert copied.count('Beginner friendly' if english else '新手友好') == 1
     fits()
+    click('[data-action=all]')
+    expect(loc('#after-copy')).to_contain_text(assistant)
+    expect(loc('#after-copy')).not_to_contain_text(next_label)
     click('[data-action=next]')
     expect(loc('[data-step="1"]')).to_have_attribute('aria-current', 'step')
     click('[data-action=edit]')
@@ -99,6 +111,8 @@ def check_newcomer(browser, base, width, height, english):
     click('[data-action=example]')
     click('[data-action=copy]')
     expect(loc('#after-copy')).to_be_visible()
+    expect(loc('#after-copy')).to_contain_text(assistant)
+    expect(loc('#after-copy')).not_to_contain_text(next_label)
     result = page.evaluate('window.copied')
     for phrase in (['chore tracker', 'browser', 'GitHub'] if english else ['家务打卡', '浏览器', 'GitHub']):
         assert phrase in result

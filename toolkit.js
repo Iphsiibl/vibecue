@@ -259,7 +259,7 @@ export function showTools(id) {
       example.textContent = draft.samples.length ? t('清除示例','Clear example') : t('填入示例','Try example')
       $('#kit-undo').hidden = !undo
       output = withPreset(tool.build(draft), draft.preset, data.preset)
-      $('#kit-length').textContent = output.length + t(' 字符 · 复制后粘贴给 AI 编程助手',' characters · Paste into your coding assistant.')
+      $('#kit-length').textContent = output.length + t(' 字符 · 复制后粘贴给 AI 编程助手',' characters · Paste into your AI coding assistant.')
     }
     for (const button of root.querySelectorAll('[data-option]')) {
       const key = button.dataset.option
@@ -314,7 +314,7 @@ export function showTools(id) {
         draft.selected = current.includes(option) ? current.filter(x => x !== option) : [...current, option]
       } else draft.choice = option
     } else if (button.id === 'kit-copy' || button.id === 'kit-quick-copy') {
-      copy(output, t('已复制，请粘贴给 AI 编程助手','Copied. Paste into your coding assistant.'))
+      copy(output, t('已复制，请粘贴给 AI 编程助手','Copied. Paste into your AI coding assistant.'))
       return
     } else if (button.id === 'kit-jump') {
       $('.kit-output').scrollIntoView()
