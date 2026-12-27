@@ -1,5 +1,4 @@
 .starter { width: min(642px, 95vw) }
-.starter .panel-top .badge { display: none }
 #start-form { min-height: 0; display: flex; flex-direction: column }
 .start-body { padding: 24px 32px 30px; overflow: auto; overscroll-behavior: contain }
 .start-body > p { color: #525762; line-height: 1.8; text-wrap: pretty }

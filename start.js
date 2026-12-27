@@ -48,7 +48,6 @@ export function clearStart() {
 export function openStart(show,closeButton) {
   form ??= load()
   show('starter', `<header class="panel-top">
-    <div class="badge orange">${icon('rocket',22)}</div>
     <h2 id="panel-title">${t('从第一条提示词开始','Your first prompt')}</h2>${closeButton}</header>
     <form id="start-form">
       <div class="start-body">

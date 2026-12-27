@@ -15,6 +15,10 @@ const closeButton = `<button class="quiet locale" data-language aria-label="${t(
 function show(type, content) {
   panel.className = type
   panel.innerHTML = content
+  // Start at the title so the first toolbar action doesn't look selected.
+  const title = panel.querySelector('#panel-title')
+  title.tabIndex = -1
+  title.autofocus = true
   if (!panel.open) panel.showModal()
   panel.scrollTop = 0
   panel.querySelector('[data-action=close]').onclick = () => panel.close()
@@ -96,7 +100,7 @@ function editor(round, step, flow) {
   const prompt = round[editKey]?.[index] ?? step.prompt
   const extra = !!(round.notes || round.handoffs[index])
   return `<section class="editor">
-      ${flow ? `<h3><span class="step-number">${stepNumber(index)}</span>${step.title}</h3>` : ''}
+      ${flow ? `<h3><span class="step-number">${stepNumber(index)}</span> ${step.title}</h3>` : ''}
       <div class="tip">${icon('bulb',17)}<p>${step.tip}</p></div>
       <div class="field-head"><label for="task">${t('想让 AI 做什么？','What should the AI do?')} <small>${t('选填','Optional')}</small></label>
         <button data-action="example" ${round.task ? 'hidden' : ''}>${t('填入示例','Try example')}</button>
@@ -178,7 +182,7 @@ export function openWorkspace(item) {
     const remaining = flow && template.steps.length - round.done.length
     remember(item.id)
     show(flow ? 'workflow' : 'single', `<header class="panel-top">
-        <div class="panel-name"><h2 id="panel-title" tabindex="-1" autofocus>${item.title}</h2>
+        <div class="panel-name"><h2 id="panel-title">${item.title}</h2>
           ${item === template ? '' : `<p>${t('当前工作流 · ', 'Workflow · ') + template.title}</p>`}</div>
         ${bookmark(item)}
         <button class="quiet" aria-label="${t('分享模板链接','Share template')}" title="${t('分享模板链接，不含填写内容','Copy template link without your inputs')}" data-action="link">${icon('share',19)}</button>
