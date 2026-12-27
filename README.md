@@ -24,7 +24,7 @@
   <a href="docs/playbook.md">实战指南</a>
 </p>
 
-VibeCue 把你想做的事整理成可以复制给 AI 编程助手的提示词。网页免登录、无需 API Key，提供 **15 个开发工具、12 套工作流、49 个步骤和 33 条独立提示词**。
+VibeCue 把你想做的事整理成可以复制给 AI 编程助手的提示词。网页免登录、无需 API Key，提供 **15 个开发工具、16 套工作流、65 个步骤和 41 条独立提示词**。
 
 ## [第一次用？从一句话开始 ↗](https://iphsiibl.github.io/vibecue/#start)
 
@@ -39,6 +39,20 @@ VibeCue 把你想做的事整理成可以复制给 AI 编程助手的提示词�
 **已经有网站了？** [新手视角全站体验与改进](https://iphsiibl.github.io/vibecue/#single-first-visit)会请 AI 像新用户一样试用网站、修复卡点并复测。只想先听建议，可选[界面评审](https://iphsiibl.github.io/vibecue/#single-ui-review)。
 
 默认简体中文，可切换至 [English](https://iphsiibl.github.io/vibecue/?lang=en#start)。进度和手写内容保留，中英文正文修改分别保存。偏好离线使用？[下载双语 Markdown 提示词包](https://github.com/Iphsiibl/vibecue/releases/latest)。
+
+## 把一次开发经验用到下一个项目
+
+VibeCue 最初在 README 里放了整页截图。缩小后，读者很难看清要点。后来我们用两本同名书画出「收藏一本 → 只看收藏」的变化。这段经历变成了[把模糊截图换成清晰流程图](https://iphsiibl.github.io/vibecue/#single-diagram)。
+
+只有一句好用的要求？用[把刚才的需求变成常用提示词](https://iphsiibl.github.io/vibecue/#single-extract)。想从多轮开发里找出哪些要求值得留下？打开[从开发记录提炼提示词](https://iphsiibl.github.io/vibecue/#prompt-lab)，点 **填入示例**，按步骤找证据、写初稿、换个项目试用，最后再收录。
+
+| 项目里遇到的事 | 先做一件事 | 分步做完 |
+| --- | --- | --- |
+| 想开源，访客还不知道怎么试 | [给项目起名](https://iphsiibl.github.io/vibecue/#single-name) · [首次放上 GitHub](https://iphsiibl.github.io/vibecue/#single-github-start) | [让 GitHub 仓库更容易上手](https://iphsiibl.github.io/vibecue/#showcase) |
+| 点子太多，担心换会话就忘了 | [找出用户痛点](https://iphsiibl.github.io/vibecue/#single-pain-points) · [只存成 Markdown](https://iphsiibl.github.io/vibecue/#single-roadmap) | [从用户痛点到分批交付](https://iphsiibl.github.io/vibecue/#roadmap) |
+| 网站功能多了，还要服务两种语言的用户 | [整理功能入口](https://iphsiibl.github.io/vibecue/#single-navigation) · [调整文字留白](https://iphsiibl.github.io/vibecue/#single-spacing) | [网站与文档中英文适配](https://iphsiibl.github.io/vibecue/#bilingual) |
+
+开发周期比较长时，把[每做完一小步就提交](https://iphsiibl.github.io/vibecue/#single-checkpoints)放在任务前面，注明哪些改动只保存在本机、哪个分支可以推送。VibeCue 负责整理指令，实际操作由你选择的编程助手执行。
 
 ## 现在遇到了什么问题？
 
@@ -206,6 +220,7 @@ python tests/browser.py
 python tests/toolkit_browser.py
 python tests/roadmap_browser.py
 python tests/newcomer_browser.py
+python tests/lessons_browser.py
 ```
 
 浏览器测试使用独立会话及模拟剪贴板，检查中英文切换、草稿保留、复制内容、跨轮交接、刷新恢复、导出和清除记录。更多设计依据与示例见[实战指南](docs/playbook.md)。

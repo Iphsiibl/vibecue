@@ -24,7 +24,7 @@
   <a href="docs/playbook.en.md">Walkthrough</a>
 </p>
 
-VibeCue turns your idea into a prompt you can paste into an AI coding assistant. It runs in your browser without an account or API key. Choose from **15 tools, 12 workflows, 49 steps, and 33 standalone prompts**.
+VibeCue turns your idea into a prompt you can paste into an AI coding assistant. It runs in your browser without an account or API key. Choose from **15 tools, 16 workflows, 65 steps, and 41 standalone prompts**.
 
 ## [New here? Start with one sentence ↗](https://iphsiibl.github.io/vibecue/?lang=en#start)
 
@@ -39,6 +39,20 @@ VibeCue turns your idea into a prompt you can paste into an AI coding assistant.
 **Already have a site?** The [First-time user walkthrough](https://iphsiibl.github.io/vibecue/?lang=en#single-first-visit) asks your agent to try the site as a new visitor, fix issues, and retest. For feedback only, choose [Critique a page design](https://iphsiibl.github.io/vibecue/?lang=en#single-ui-review).
 
 The [default site](https://iphsiibl.github.io/vibecue/) opens in Simplified Chinese. Switch languages in the header or inside a prompt. Your progress and inputs carry over. Edits to the English and Chinese prompt text are saved separately. [Download the bilingual Markdown collection](https://github.com/Iphsiibl/vibecue/releases/latest) for offline use.
+
+## Reuse a lesson from your last project
+
+VibeCue’s first README used full-screen captures. At smaller sizes the important details were hard to read. We drew two books with the same title to show how favoriting one changes the filtered list. That experience became [Replace a blurry screenshot with a diagram](https://iphsiibl.github.io/vibecue/?lang=en#single-diagram).
+
+Have one instruction worth saving? Try [Turn my last request into a reusable prompt](https://iphsiibl.github.io/vibecue/?lang=en#single-extract). For several rounds of feedback, open [Turn project history into prompts](https://iphsiibl.github.io/vibecue/?lang=en#prompt-lab) and select **Try example**. Find the evidence, draft instructions, try another project, then save the result.
+
+| What happened | Start with one task | Work through the steps |
+| --- | --- | --- |
+| You want to open source a project people can try | [Pick a name](https://iphsiibl.github.io/vibecue/?lang=en#single-name) · [Put it on GitHub](https://iphsiibl.github.io/vibecue/?lang=en#single-github-start) | [Make a GitHub project easy to try](https://iphsiibl.github.io/vibecue/?lang=en#showcase) |
+| You have more ideas than one chat can hold | [Find user pain points](https://iphsiibl.github.io/vibecue/?lang=en#single-pain-points) · [Save ideas as Markdown](https://iphsiibl.github.io/vibecue/?lang=en#single-roadmap) | [From user pain points to delivery](https://iphsiibl.github.io/vibecue/?lang=en#roadmap) |
+| More features and another language are coming | [Simplify navigation](https://iphsiibl.github.io/vibecue/?lang=en#single-navigation) · [Give text room to breathe](https://iphsiibl.github.io/vibecue/?lang=en#single-spacing) | [Localize a site and its docs](https://iphsiibl.github.io/vibecue/?lang=en#bilingual) |
+
+For a longer build, put [Commit each verified change](https://iphsiibl.github.io/vibecue/?lang=en#single-checkpoints) before the task. Specify what stays local and which branch may receive pushes. VibeCue assembles the instructions. Your chosen coding assistant carries them out.
 
 ## Find the right tool for the task
 
@@ -210,6 +224,7 @@ python tests/browser.py
 python tests/toolkit_browser.py
 python tests/roadmap_browser.py
 python tests/newcomer_browser.py
+python tests/lessons_browser.py
 ```
 
 The tests use isolated sessions and a mock clipboard to check language switching, saved drafts, copied text, handoffs, persistence across reloads, exports, and clearing records. See the [playbook](docs/playbook.en.md) for more examples and the reasoning behind the prompts.
