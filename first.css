@@ -1,31 +1,32 @@
 .starter { width: min(642px, 95vw) }
+.starter .panel-top .badge { display: none }
 #start-form { min-height: 0; display: flex; flex-direction: column }
-.start-body { padding: 24px 34px 30px; overflow: auto; overscroll-behavior: contain }
-.start-body > p { color: #525762; line-height: 1.9; text-wrap: pretty }
+.start-body { padding: 24px 32px 30px; overflow: auto; overscroll-behavior: contain }
+.start-body > p { color: #525762; line-height: 1.8; text-wrap: pretty }
 .start-goals {
-  display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 10px;
-  margin: 24px 0 28px;
+  display: flex; gap: 28px; border-bottom: 1px solid var(--line);
+  margin: 18px 0 24px;
 }
 .start-goals button {
-  border-radius: 12px; padding: 11px 6px; border: 1px solid var(--line);
-  font-size: 14px; font-weight: 550; color: #555a65; line-height: 1.45;
+  padding: 11px 1px; margin-bottom: -1px; border-bottom: 2px solid transparent;
+  font-size: 15px; font-weight: 550; color: var(--muted); line-height: 1.45;
 }
-.start-goals button:hover { border-color: #ffab8e }
-.start-goals [aria-pressed=true] { background: var(--soft); border-color: #ffab8e; color: #b43709 }
+.start-goals button:hover { color: var(--strong) }
+.start-goals [aria-pressed=true] { border-color: var(--accent); color: var(--ink) }
 .start-body .field-head { align-items: baseline }
 .start-body .field-head label { line-height: 1.65; margin: 0 }
-#first-example { flex-shrink: 0; color: #be3a0b; padding-block: 4px }
+#first-example { flex-shrink: 0; padding-block: 4px }
 #first-task { min-height: 112px }
 .start-body .tip { margin: 14px 0 22px; text-wrap: pretty }
 .start-simple {
   display: flex; gap: 10px; font-size: 14px; font-weight: 500; cursor: pointer;
   align-items: flex-start; line-height: 1.75; margin: 0;
 }
-.start-simple input { accent-color: #d54009; flex-shrink: 0; width: 17px; height: 17px; margin: 4px 0 0 }
+.start-simple input { accent-color: var(--strong); flex-shrink: 0; width: 17px; height: 17px; margin: 4px 0 0 }
 @media (max-width: 600px) {
   .start-body { padding: 20px; font-size: 14px }
-  .start-goals { margin: 20px 0; gap: 7px }
-  .start-goals button { font-size: 13px }
+  .start-goals { margin: 14px 0 20px; gap: clamp(12px,5vw,24px) }
+  .start-goals button { font-size: 14px }
   .start-body .tip { margin: 12px 0 18px }
   .starter .panel-foot { padding: 15px 18px }
   #first-go { padding-inline: 15px }

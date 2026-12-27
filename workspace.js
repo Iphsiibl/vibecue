@@ -1,5 +1,5 @@
-import { t, siteLink, english } from './i18n.js'
-import { $, badge, bookmark, clearData, copy, data, escapeText as esc, notify, projectFor, remember, save, utility } from './common.js'
+import { t, siteLink } from './i18n.js'
+import { $, bookmark, clearData, copy, data, escapeText as esc, notify, projectFor, remember, save, utility } from './common.js'
 import { compose, editKey, exportRounds, findItem, finishStep, newRound } from './library.js'
 import { icon } from './icons.js'
 import { clearDesign } from './design.js'
@@ -26,7 +26,7 @@ export function openFirst() {
 
 export function openGuide() {
   show('guide', `<header class="panel-top">
-      <div class="badge orange">${icon('book',23)}</div><h2 id="panel-title">${t('使用指南','Guide')}</h2>${closeButton}
+      <h2 id="panel-title">${t('使用指南','Guide')}</h2>${closeButton}
     </header>
     ${guideBody()}`)
   panel.onclick = null
@@ -54,13 +54,16 @@ function roundName(round, i) {
   return t(`第 ${i+1} 轮`, `Round ${i+1}`) + ' · ' + label
 }
 
+const stepNumber = index => String(index + 1).padStart(2, '0')
+
 function stepMenu(project, round, template) {
   const rounds = project.rounds.map((r,i) =>
     `<option value="${i}" ${i === project.active ? 'selected' : ''}>${esc(roundName(r,i))}</option>`).join('')
   const list = template.steps.map((s,i) => {
     const done = round.done.includes(i)
-    return `<button data-step="${i}" ${i === round.index ? 'aria-current="step"' : ''}>
-      <span class="${done ? 'checked' : ''}">${done ? icon('check',15) : i+1}</span>${s.title}</button>`
+    const name = t(`第 ${i+1} 步，`, `Step ${i+1}, `) + s.title + (done ? t('，已完成', ', completed') : '')
+    return `<button data-step="${i}" aria-label="${esc(name)}" ${i === round.index ? 'aria-current="step"' : ''}>
+      <span class="${done ? 'checked' : ''}">${done ? icon('check',16) : stepNumber(i)}</span>${s.title}</button>`
   }).join('')
   return `<aside>
     <select id="rounds" aria-label="${t('切换任务轮次','Switch rounds')}">${rounds}</select>
@@ -92,9 +95,8 @@ function editor(round, step, flow) {
   const changed = round[editKey]?.[index] != null
   const prompt = round[editKey]?.[index] ?? step.prompt
   const extra = !!(round.notes || round.handoffs[index])
-  const title = flow ? `${t(`第 ${index + 1} 步`, `Step ${index + 1}`)} · ${step.title}` : t('使用提示', 'When to use this prompt')
   return `<section class="editor">
-      <h3>${title}</h3>
+      ${flow ? `<h3><span class="step-number">${stepNumber(index)}</span>${step.title}</h3>` : ''}
       <div class="tip">${icon('bulb',17)}<p>${step.tip}</p></div>
       <div class="field-head"><label for="task">${t('想让 AI 做什么？','What should the AI do?')} <small>${t('选填','Optional')}</small></label>
         <button data-action="example" ${round.task ? 'hidden' : ''}>${t('填入示例','Try example')}</button>
@@ -107,7 +109,7 @@ function editor(round, step, flow) {
         ${flow ? `<label for="handoff">${t('只在这一步补充的信息','Extra context for this step only')}</label>
         <textarea id="handoff" rows="2" placeholder="${t('换对话时，只贴关键决定、文件路径、实测结果和未完成项。','When switching chats, include key decisions, paths, test results, and unfinished work.')}">${esc(round.handoffs[index] || '')}</textarea>` : ''}
       </details>
-      <div class="field-head prompt-head"><h4 id="prompt-title">${t('提示词正文','Prompt')}</h4>
+      <div class="field-head prompt-head"><h3 id="prompt-title">${t('提示词正文','Prompt')}</h3>
         <button data-action="restore" ${changed ? '' : 'hidden'}>${t('恢复原文','Restore original')}</button>
         <button data-action="preview">${t('预览全文','Preview')}</button>
         <button data-action="edit" aria-expanded="false" aria-controls="body-text">${icon('edit',15)}${t('编辑','Edit')}</button>
@@ -121,7 +123,7 @@ function editor(round, step, flow) {
 
 function completed(round, template) {
   return `<section class="finished">
-      <span class="badge green">${icon('check',28)}</span>
+      ${icon('check',28)}
       <h3>${t(`本轮 ${template.steps.length} 个步骤已完成`, `All ${template.steps.length} steps complete`)}</h3>
       <p>${esc(round.task || template.title)}</p>
       <p>${t('保留这轮进度，接着描述想新增的行为和验收方式。','Keep your progress and describe the next feature and how to verify it.')}</p>
@@ -176,8 +178,8 @@ export function openWorkspace(item) {
     const remaining = flow && template.steps.length - round.done.length
     remember(item.id)
     show(flow ? 'workflow' : 'single', `<header class="panel-top">
-        ${badge(item)}<div class="panel-name"><h2 id="panel-title">${item.title}</h2>
-          <p>${item === template ? item.tags.join(' · ') : t('当前工作流 · ', 'Workflow · ') + template.title}</p></div>
+        <div class="panel-name"><h2 id="panel-title" tabindex="-1" autofocus>${item.title}</h2>
+          ${item === template ? '' : `<p>${t('当前工作流 · ', 'Workflow · ') + template.title}</p>`}</div>
         ${bookmark(item)}
         <button class="quiet" aria-label="${t('分享模板链接','Share template')}" title="${t('分享模板链接，不含填写内容','Copy template link without your inputs')}" data-action="link">${icon('share',19)}</button>
         <button class="quiet" aria-label="${t('导出 Markdown','Export Markdown')}" title="${t('导出全部轮次 Markdown','Export all rounds as Markdown')}" data-action="download">${icon('save',19)}</button>

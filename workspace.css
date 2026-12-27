@@ -1,80 +1,83 @@
 dialog {
-  color: var(--ink); padding: 0; border: 1px solid var(--line); border-radius: 20px;
+  color: var(--ink); background: white; padding: 0; border: none; border-radius: 14px;
   width: min(1100px, 95vw); max-height: 92dvh; max-width: none;
-  box-shadow: 0 24px 90px #15151c24; overscroll-behavior: contain;
+  box-shadow: 0 14px 52px #15151c1c; overscroll-behavior: contain;
 }
 dialog[open] { display: flex; flex-direction: column }
-dialog::backdrop { background: #15172057; backdrop-filter: blur(4px) }
+dialog::backdrop { background: #17191d45; backdrop-filter: blur(5px) }
 dialog header, .panel-foot, .buttons, .field-head, .meta, .guide-links, .step-caption, .side-actions {
   display: flex; align-items: center; gap: 10px;
 }
-.panel-top, .panel-foot { padding: 20px 32px; flex-shrink: 0 }
-.panel-top { border-bottom: 1px solid var(--line); gap: 9px }
-.panel-top .badge { margin-right: 9px }
+.panel-top, .panel-foot { padding: 18px 32px; flex-shrink: 0 }
+.panel-top { border-bottom: 1px solid var(--line); gap: 6px }
 .panel-name, .panel-top > h2 { margin-right: auto }
+.panel-name h2 { overflow-wrap: anywhere; outline: none }
 .panel-name p { color: var(--muted); font-size: 13px; margin-top: 5px }
-dialog h2 { font-size: 21px; font-weight: 650; line-height: 1.4 }
-dialog h3 { font-size: 18px }
-dialog:lang(zh-CN) { letter-spacing: .035em }
-dialog:lang(zh-CN) :is(textarea, button, select) { letter-spacing: .035em }
+dialog h2 { font-size: 20px; font-weight: 650; line-height: 1.4 }
+dialog h3 { font-size: 18px; font-weight: 650 }
+dialog:lang(zh-CN) { letter-spacing: .02em }
+dialog:lang(zh-CN) :is(textarea, button, select) { letter-spacing: inherit }
 .panel-top [data-action=close] { margin-left: 9px }
 .panel-top .locale { font-size: 13px; font-weight: 600 }
-:lang(en) .step-menu button { text-align: left; line-height: 1.34; padding-inline: 8px }
-:lang(en) .step-menu span { flex-shrink: 0 }
 .work-area { display: flex; min-height: 0; overflow: hidden }
 aside {
-  background: #fafafb; border-right: 1px solid var(--line); padding: 30px 21px 26px;
+  border-right: 1px solid var(--line); padding: 26px 21px;
   flex: 0 0 clamp(222px, 22vw, 252px); width: 252px; display: flex; flex-direction: column; overflow: auto;
 }
 aside select {
-  width: 100%; background: white; border: 1px solid var(--line); border-radius: 10px; padding: 10px;
-  font-size: 14px; text-overflow: ellipsis;
+  width: 100%; min-width: 0; padding: 8px 6px; font-size: 14px; font-weight: 550; text-overflow: ellipsis;
 }
-.step-caption { font-size: 13px; color: var(--muted); margin: 32px 12px 15px; justify-content: space-between }
-.step-menu { display: grid; gap: 10px }
+.step-caption { font-size: 13px; color: var(--muted); margin: 30px 10px 12px; justify-content: space-between }
+.step-menu { display: grid; gap: 6px }
 .step-menu button {
-  justify-content: start; padding: 12px 13px; font-weight: 550; font-size: 15px;
-  color: #555a65; gap: 14px; border-radius: 10px;
+  justify-content: start; text-align: left; padding: 12px 10px; font-weight: 450; font-size: 14px;
+  color: #50545d; gap: 12px; line-height: 1.45; position: relative;
 }
-.step-menu button:hover { background: #f0f1f3 }
-.step-menu button[aria-current] { color: #da420e; background: #ffede5 }
-.step-menu span {
-  display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 8px;
-  font: 600 13px/1 "Segoe UI",sans-serif; background: white; border: 1px solid #e0e2e6;
+.step-menu button:focus-visible { outline-offset: -2px }
+.step-menu button:hover, aside select:hover { color: var(--strong) }
+.step-menu button[aria-current] { color: var(--ink); font-weight: 650 }
+.step-menu button[aria-current]::before {
+  content: ""; position: absolute; inset: 11px auto 11px 0; width: 2px; background: var(--accent);
 }
-.step-menu button[aria-current] span { background: var(--accent); border-color: transparent; color: white }
-.step-menu span.checked { color: #128961; background: #dcf6eb; border-color: transparent }
+.step-menu span, .step-number {
+  font: 500 13px/1.5 ui-monospace, Consolas, monospace; color: var(--muted); letter-spacing: 0;
+}
+.step-menu span { display: inline-grid; place-items: center; flex: none; width: 18px }
+.step-menu [aria-current] span { color: var(--strong) }
+.step-number { font-size: 16px; margin-right: 12px }
 .side-actions { margin-top: auto; padding: 24px 5px 2px; justify-content: space-between }
-.side-actions button { font-size: 13px; color: #52555e; gap: 5px }
+.side-actions button { font-size: 13px; color: var(--muted); gap: 5px; min-height: 32px }
 .side-actions button:hover, .text-btn:hover { color: var(--strong) }
 .editor, .finished, .guide-body { padding: 30px clamp(30px, 4vw, 52px) 34px; min-width: 0; flex: 1; overflow: auto; overscroll-behavior: contain }
 .tip {
-  display: flex; align-items: flex-start; gap: 9px; font-size: 14px; color: #626673;
-  margin: 9px 0 26px; line-height: 1.85;
+  display: flex; align-items: flex-start; gap: 7px; font-size: 14px; color: var(--muted);
+  margin: 7px 0 24px; line-height: 1.8;
 }
-.tip svg { color: var(--accent); margin-top: 4px }
+.tip svg { margin-top: 4px }
+.single .tip { margin-top: 0 }
 .field-head, .meta, .guide-links { justify-content: space-between }
 .field-head { margin: 20px 0 10px }
-dialog label, .prompt-head h4 { display: block; font-weight: 600; font-size: 15px; margin: 0 }
+dialog label { display: block; font-weight: 600; font-size: 15px; margin: 0 }
 dialog small { font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 5px }
-.field-head button, .guide-links a { font-size: 14px; color: var(--strong) }
+.field-head button, .guide-links a { font-size: 14px; color: var(--strong); min-height: 26px }
+.prompt-head button[data-action=preview] { color: #52555e }
+.field-head button:hover, details summary:hover, .undo-step:hover { text-decoration: underline; text-underline-offset: 4px }
 dialog textarea {
   display: block; width: 100%; resize: vertical; min-height: 68px; padding: 12px 16px;
-  border-radius: 11px; border: 1px solid #dfe1e6; background: white; outline: none; font-size: 15px; line-height: 1.85;
+  border-radius: 7px; border: 1px solid #d5d7db; background: white; outline: none; font-size: 15px; line-height: 1.85;
 }
-dialog textarea:focus { border-color: #ff956d; box-shadow: 0 0 0 3px var(--soft) }
-dialog textarea::placeholder { color: #8b8e98 }
+dialog textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--soft) }
+dialog textarea::placeholder { color: var(--muted) }
 .editor textarea { field-sizing: content; max-height: 38rem }
 #task { min-height: 54px }
-.prompt-head { border-top: 1px solid var(--line); padding-top: 23px; margin: 23px 0 15px; gap: 18px }
-.prompt-head h4 { margin-right: auto; font-size: 16px }
-.prompt-head { flex-wrap: wrap; row-gap: 12px }
+.prompt-head { border-top: 1px solid var(--line); padding-top: 22px; margin: 22px 0 14px; flex-wrap: wrap; gap: 12px 18px }
+.prompt-head h3 { margin-right: auto; font-size: 16px }
 .field-head button { flex: none }
 .editor h3:has(+ .undo-step) { display: inline; vertical-align: middle }
-.undo-step { margin-left: 16px; color: #b1350b; font-size: 14px; vertical-align: middle }
+.undo-step { margin-left: 16px; color: var(--muted); font-size: 14px; vertical-align: middle }
 .finished .undo-step { margin: 0 0 16px }
 #after-copy {
-  flex-shrink: 0; background: #eef9f4; color: #116446; padding: 12px 32px;
+  flex-shrink: 0; background: #f7f7f8; color: #42464e; padding: 12px 32px;
   font-size: 14px; line-height: 1.75; text-wrap: pretty;
 }
 #utility:has(.full-preview) { width: min(720px, 94vw); padding: 24px 30px }
@@ -83,10 +86,10 @@ dialog textarea::placeholder { color: #8b8e98 }
   color: #343944; line-height: 1.95; padding: 16px 6px 16px 0; border-block: 1px solid var(--line);
 }
 .prompt-head button[data-action=restore] { color: var(--muted); font-size: 13px }
-.body-text, #reading { font-size: 16px; color: #363943; line-height: 1.85; overflow-wrap: anywhere }
-:lang(zh-CN) #reading, dialog:lang(zh-CN) .body-text { letter-spacing: .055em; line-height: 2.05 }
+.body-text, #reading { font-size: 16px; color: #33363c; line-height: 1.8; overflow-wrap: anywhere }
+:lang(zh-CN) #reading, dialog:lang(zh-CN) .body-text { letter-spacing: .035em; line-height: 1.95 }
 #reading { white-space: pre-wrap }
-#reading p + p { margin-top: 1em }
+#reading p + p { margin-top: .85em }
 .body-text { padding: 15px 18px; min-height: 180px }
 details summary { cursor: pointer; list-style: none; color: var(--muted); font-size: 13px; margin: 14px 0 }
 details summary::-webkit-details-marker { display: none }
@@ -99,9 +102,10 @@ details label, form label { margin: 14px 0 7px }
 }
 .preset-picker span { position: relative; max-width: 69%; margin-left: auto }
 .preset-picker select {
-  width: 100%; max-width: 100%; text-overflow: ellipsis; appearance: none; background: #f6f7f9;
-  border-radius: 8px; padding: 8px 30px 8px 12px; color: #444853;
+  width: 100%; max-width: 100%; text-overflow: ellipsis; appearance: none;
+  padding: 8px 30px 8px 12px; color: #444853;
 }
+.preset-picker select:hover { color: var(--strong) }
 .preset-picker span svg { position: absolute; right: 10px; top: calc(50% - 7px); pointer-events: none }
 #round-instruction { font-size: 14px; white-space: pre-line; line-height: 1.9; color: #585d67; text-align: left; margin: 14px 0 0 }
 #round-instruction:empty { display: none }
@@ -110,24 +114,24 @@ details label, form label { margin: 14px 0 7px }
   .preset-picker span { max-width: 62% }
 }
 .panel-foot { border-top: 1px solid var(--line); justify-content: flex-end; gap: 15px; padding-block: 18px }
-.text-btn { color: #5b5e69; margin-right: auto; font-size: 14px }
-.outline, .primary { padding: 9px 16px; border-radius: 10px; font-size: 14px; font-weight: 550; border: 1px solid #dedfe3 }
+.text-btn { color: var(--muted); margin-right: auto; font-size: 14px }
+.panel-foot .text-btn { padding-block: 8px }
+.outline, .primary { padding: 9px 16px; border-radius: 7px; font-size: 14px; font-weight: 550; border: 1px solid #dedfe3 }
 .outline:hover { background: #f6f7f9; border-color: #d0d2d7 }
-.primary { color: white; background: #ed4a11; border-color: transparent }
-.primary:hover { background: #d8400a }
+.primary { color: white; background: var(--primary-bg, #c84312); border-color: transparent }
+.primary:hover { background: #ac360f }
 .single, .guide { width: min(800px, 95vw) }
-.single h3 { font-size: 16px }
 .finished { margin: auto; text-align: center; padding: 50px 34px; max-width: 100% }
+.finished > svg { color: var(--strong) }
 .finished h3 { margin: 16px 0 }
 .finished p { color: var(--muted); margin: 5px 0; overflow-wrap: anywhere }
 .finished button { margin-top: 20px }
 .guide-body h3 { font-size: 16px; margin: 0 0 5px }
 .guide-body p, #utility p { color: #626672; font-size: 15px; line-height: 1.9; margin-bottom: 25px }
-.privacy { padding: 14px 18px; border-radius: 12px; background: #f6f7f9; font-size: 14px }
-.privacy p { margin: 3px 0 0 }
+.privacy { font-size: 14px }
 .guide-links { margin-top: 20px }
 .guide-links button { color: var(--muted); font-size: 13px }
-#utility { width: min(510px, 94vw); padding: 20px 24px 24px; box-shadow: 0 15px 70px #19192522 }
+#utility { width: min(510px, 94vw); padding: 20px 24px 24px }
 #utility header { justify-content: space-between; margin: 0 0 10px }
 #utility h2 { font-size: 18px }
 #utility p { margin-bottom: 14px }
@@ -139,11 +143,9 @@ details label, form label { margin: 14px 0 7px }
 }
 @media (min-width: 741px) and (max-height: 800px) {
   .panel-top { padding-block: 14px }
-  .panel-name p { display: none }
   .panel-foot { padding-block: 13px }
   aside { padding: 22px 16px }
   .step-caption { margin-block: 22px 12px }
-  .step-menu { gap: 6px }
   .side-actions { padding-top: 18px }
   .editor { padding-block: 24px }
 }
@@ -157,26 +159,23 @@ details label, form label { margin: 14px 0 7px }
   .panel-name { min-width: 0 }
   .panel-name h2 { text-wrap: balance }
   .panel-top .quiet { flex-shrink: 0 }
-  :lang(en) .panel-name p { display: none }
-  :lang(en) .side-actions button { font-size: 11px }
-  :lang(en) .panel-top { padding-inline: 12px }
-  dialog, .single, .guide { border-radius: 16px; max-height: 95dvh }
-  dialog[open] { max-height: 94dvh }
+  dialog { border-radius: 12px; max-height: 94dvh }
   .panel-top { padding: 14px 13px 14px 17px; gap: 1px }
-  .panel-top .badge { display: none }
   .panel-top [data-action=close] { margin: 0 }
   .panel-top .quiet { width: 31px }
   dialog h2 { font-size: 16px }
   .panel-name p { font-size: 11px; margin-top: 4px }
   .work-area { flex-direction: column }
-  aside { flex: none; width: 100%; display: grid; gap: 10px; grid-template-columns: minmax(0,1fr) auto; padding: 11px 14px; border: 0; border-bottom: 1px solid var(--line) }
-  aside select { font-size: 12px; padding: 5px }
+  aside { flex: none; width: 100%; display: grid; gap: 4px 12px; grid-template-columns: minmax(0,1fr) auto; padding: 8px 15px 0; border: 0; border-bottom: 1px solid var(--line) }
+  aside select { font-size: 13px; padding: 4px 0 }
   .side-actions { grid-row: 1; grid-column: 2; margin: auto; padding: 0 }
   .side-actions button { font-size: 12px; gap: 2px }
   .step-caption { display:none }
-  .step-menu { grid-column: 1/-1; display: flex; overflow-x: auto; scrollbar-width: none; gap: 5px }
-  .step-menu button { flex-shrink:0; font-size: 13px; padding: 6px 8px; gap: 5px }
-  .step-menu span { width: 20px; height: 20px; font-size: 11px }
+  .step-menu { grid-column: 1/-1; display: flex; overflow-x: auto; scrollbar-width: none; gap: 16px }
+  .step-menu button { flex-shrink: 0; font-size: 13px; padding: 8px 2px 10px; gap: 6px }
+  .step-menu button[aria-current]::before { inset: auto 0 0; width: auto; height: 2px }
+  .step-menu span { width: 15px; font-size: 12px }
+  .step-number { font-size: 14px; margin-right: 9px }
   .editor, .finished, .guide-body { padding: 21px 20px 28px }
   .tip { margin-bottom: 20px; font-size: 13px }
   .prompt-head { padding-top: 18px; margin-top: 18px; gap: 12px }
@@ -192,7 +191,6 @@ details label, form label { margin: 14px 0 7px }
   .toast { bottom: 80px }
 }
 @media (max-width: 440px) {
-  .panel-name p { display: none }
   .editor .field-head { flex-wrap: wrap }
   .editor .field-head small { display: none }
   .panel-foot .outline svg, .panel-foot .text-btn svg { display:none }
