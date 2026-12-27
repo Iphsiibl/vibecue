@@ -2,6 +2,18 @@ import { t } from './i18n.js'
 
 // Ordinary questions rarely include the exact name of a tool. Keep this index local.
 const entries = [
+  ['prompt-lab','从开发记录提炼提示词','Turn project history into prompts','项目复盘|回顾项目|回顾开发过程|从对话提炼|提炼提示词|提示词工厂|整理提示词库|沉淀提示词|项目经验|project retrospective|project history|prompt library|prompt factory|extract prompts'],
+  ['roadmap','从用户痛点到分批交付','From user pain points to delivery','路线图|按计划做完|分批交付|分批实现|分批开发|一直做完|全部做完|roadmap|deliver in batches|finish the backlog|work through the list'],
+  ['bilingual','网站与文档中英文适配','Localize a site and its docs','中英文|中英双语|双语|国际化|适配英文|加英文版|切换语言|翻译网站|i18n|localization|localisation|bilingual|language switch|add english|translate my site'],
+  ['showcase','让 GitHub 仓库更容易上手','Make a GitHub project easy to try','高星仓库|高星项目|开源推广|美化仓库|推广仓库|推广项目|美化readme|仓库首页|readme|github showcase|promote my repo|improve my readme|open source launch'],
+  ['single-name','给项目起个好记的名字','Name a project people will remember','项目取名|命名|取名字|起名|取名|起一个名字|起个名字|项目名|name my project|project name|app name|naming'],
+  ['single-github-start','把本地项目首次放上 GitHub','Put a local project on GitHub','新建仓库|创建仓库|创建github仓库|上传到github|放到github|首次推送|create a repo|first push|upload to github|new repository'],
+  ['single-pain-points','从用户困难里找下一个功能','Find the next feature in user friction','头脑风暴|用户痛点|用户困难|还有哪些困难|下一步做什么|想新功能|brainstorm|pain points|feature ideas|what to build next'],
+  ['single-roadmap','把零散想法存成 Markdown','Save scattered ideas as Markdown','想法存档|创意归档|保存想法|记录想法|整理想法|沉淀到|写进文档|先记下来|防止丢失|save ideas|capture ideas|save my ideas|markdown roadmap'],
+  ['single-diagram','把模糊截图换成清晰流程图','Replace a blurry screenshot with a diagram','流程图|画个图|截图太糊|截图模糊|截图很糊|截图有的很糊|截图不清楚|readme配图|svg|diagram|blurry screenshot|flowchart|readme illustration'],
+  ['single-navigation','功能多了，帮用户找到入口','Make a growing feature set easier to navigate','功能太多|功能多了|找不到入口|优化导航|信息架构|too many features|navigation|hard to find|information architecture'],
+  ['single-extract','把刚才的需求变成常用提示词','Turn my last request into a reusable prompt','刚才的需求|这条提示词|变成提示词|上个需求|复用提示词|这句话不错|reusable prompt|last request|turn this into a prompt|reuse this prompt'],
+  ['single-checkpoints','每做完一小步就提交','Commit each verified change','小步提交|每步提交|及时提交|就提交|分批提交|随时提交|经常提交|commit often|commit each step|small commits|commit as you go'],
   ['single-first-visit','新手视角全站体验与改进','First-time user walkthrough','新手视角|全站体验|体验一遍|新手体验|全站走查|易用性|可用性测试|用户体验|第一次用网站|试用网站|体验网站|usability|first visit|walkthrough|first-time user|site review|review my site|try my site'],
   ['start','新手起步','Quick start','新手|小白|入门|不会编程|不懂代码|从哪开始|不知道怎么开始|新手教程|beginner|newbie|how to start|getting started|never coded'],
   ['interview','需求访谈助手','Product interview','想法|不知道做什么|小程序|做个应用|产品需求|需求分析|访谈|idea|requirements|interview|build an app'],
@@ -28,7 +40,7 @@ const entries = [
 
 const clean = value => value.normalize('NFKC').toLowerCase().replace(/[，,。！!？?]+/g,' ').trim().replace(/\s+/g,' ')
 const index = entries.map(([id,zh,en,aliases]) => ({
-  id, title:t(zh,en), labels:[clean(zh),clean(en)], aliases:aliases.split('|'),
+  id, title:t(zh,en), labels:[clean(zh),clean(en)], aliases:aliases.split('|').map(clean),
 }))
 
 export function suggestions(input) {
@@ -40,7 +52,7 @@ export function suggestions(input) {
     ? compact.includes(phrase.replaceAll(' ',''))
     : new RegExp('(?:^|[^a-z0-9])' + phrase.replaceAll('.','\\.') + '(?:$|[^a-z0-9])').test(query)
   return index.map(({id,title,labels,aliases}) => {
-    const score = labels.includes(query) ? 5 : aliases.includes(query) ? 4
+    const score = labels.includes(query) ? 5 : (aliases.includes(query) || aliases.includes(compact)) ? 4
       : query.length > 1 && labels.some(name=>words.every(w=>name.includes(w))) ? 3
       : [...aliases,...labels].some(matches) ? 2 : 0
     return { id,title,score }
