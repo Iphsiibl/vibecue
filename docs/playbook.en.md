@@ -6,6 +6,8 @@ Use a **standalone prompt** to add a test, explain an error, or review a change.
 
 This walkthrough adds favorites to a reading list. The file names and test results are examples. Replace them with evidence from your own project.
 
+![Use a workflow for dependent steps or a standalone prompt for a single task](images/en/choose.svg)
+
 ## 1. Describe something you can try
 
 Give the task a name you can find later, such as “Bookshelf · Keep favorites after a refresh.” Open the [MVP workflow](https://iphsiibl.github.io/vibecue/?lang=en#mvp) and add this to the first step.
@@ -41,6 +43,8 @@ Review the diff for changes to sorting, the storage format, or project dependenc
 Try **favorite → refresh → remove → refresh** yourself. If the favorite returns after the second refresh, paste that sequence into the [debugging workflow](https://iphsiibl.github.io/vibecue/?lang=en#debug). Keep the case as a regression test for future storage changes. See [how to give Claude Code a check to run](https://code.claude.com/docs/en/best-practices#give-claude-a-check-to-run).
 
 ## 4. Hand off a short summary
+
+![Keep the goal, constraints, files, decisions, checks, and next action. Leave out repeated logs.](images/en/handoff.svg)
 
 In the same conversation, continue with the next step. Before switching sessions or assistants, use the [handoff prompt](https://iphsiibl.github.io/vibecue/?lang=en#single-handoff) to summarize progress. Ask the next assistant to check the summary against the current code and test records before picking up the remaining work.
 
