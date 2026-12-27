@@ -31,7 +31,7 @@ VibeCue turns your idea into a prompt you can paste into an AI coding assistant.
 > I'd like a family chore tracker. When I check off “Take out the trash” and reload, it should stay checked. Tapping again should undo it.
 
 1. Open [Quick start](https://iphsiibl.github.io/vibecue/?lang=en#start), choose **Build**, and enter the request above or select **Try example**. For an existing project, choose **Add a feature** or **Fix a bug**.
-2. Select **Open first step**, then **Preview** to check the full prompt. Choose **Copy step** and send it in Codex, Claude Code, or Cursor. By default, the prompt asks for a plain-language explanation and a check you can try yourself.
+2. Select **Open first step**, then **Preview** to check the full prompt. Choose **Copy step**, paste the prompt into your preferred AI coding assistant, and send it. By default, the prompt asks for a plain-language explanation and a check you can try yourself.
 3. Check the proposed features for version one. Select **Mark done** and send the next step in the same chat. Coding starts at step 3 of **Build**. Open the preview your assistant gives you, check off a chore, reload, and uncheck it.
 
 [![Define a task and a test case, pick a prompt, build with AI, verify the result, and carry progress into the next round](docs/images/en/overview.svg)](https://iphsiibl.github.io/vibecue/?lang=en#start)
