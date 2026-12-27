@@ -159,7 +159,7 @@ def check_page(browser, base, width=1366, height=820, english=False):
     assert '增加月度视图' in md and '只评估本地方案' in md
     close()
     click('[data-kind=singles]')
-    expect(loc('.card')).to_have_count(41)
+    expect(loc('.card')).to_have_count(43)
     click('[href="#single-mvp"]')
     fits()
     loc('#task').fill('私有草稿')
@@ -284,7 +284,7 @@ def check_english(page, base, fits):
     assert whole in md and '- [x]' in md and '- [ ]' in md
     click('[data-action=close]')
     click('[data-kind=singles]')
-    expect(loc('.card')).to_have_count(41)
+    expect(loc('.card')).to_have_count(43)
     english_ui()
     original = copied('[data-copy=single-mvp]')
     click('[href="#single-mvp"]')

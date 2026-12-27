@@ -6,14 +6,14 @@
 
 Pick a task below and use the copy button on its code block. Add your goal and constraints above the prompt before sending it to your coding assistant. For a workflow, verify each step before moving on. Open any title in the app to customize the prompt and save progress.
 
-| [Workflows](#all-workflows) · 16 | [Standalone prompts](#all-prompts) · 41 |
+| [Workflows](#all-workflows) · 16 | [Standalone prompts](#all-prompts) · 43 |
 | --- | --- |
 | [Build an MVP from scratch](#mvp) · [Prototype an interaction](#creative) | [Scope the first release](#single-mvp) · [Choose your tech stack](#single-stack) · [Design a lean data model](#single-model) · [Build a clickable prototype](#single-prototype) · [Name a project people will remember](#single-name) |
 | [Extend an existing app](#feature) · [Integrate an AI feature](#api) · [From user pain points to delivery](#roadmap) · [Localize a site and its docs](#bilingual) | [Define a feature request](#single-change) · [Trace an unfamiliar feature](#single-trace) · [Keep older data working](#single-migrate) · [Replace mocks with an API](#single-api) · [Find the next feature in user friction](#single-pain-points) · [Save scattered ideas as Markdown](#single-roadmap) |
 | [Find and fix a bug](#debug) · [Fix a performance bottleneck](#performance) | [Pinpoint the root cause](#single-debug) · [Diagnose a sluggish page](#single-performance) · [Track down a race condition](#single-race) · [Debug a failing CI build](#single-ci) |
-| [Design a responsive page](#ui) · [Design a landing page](#web-design) · [Redesign an existing page](#ui-redesign) · [Unify a product’s UI](#ui-system) | [Polish the visual hierarchy](#single-polish) · [Build from a screenshot](#single-reference) · [Fix the mobile layout](#single-mobile) · [Fill gaps in UI feedback](#single-states) · [First-time user walkthrough](#single-first-visit) · [Give text room to breathe](#single-spacing) · [Give color a clear role](#single-color) · [Redesign the hero section](#single-hero) · [Unify imagery and icons](#single-assets) · [Make motion explain change](#single-motion) · [Make dashboards scannable](#single-dashboard) · [Simplify a long form](#single-form) · [Critique a page design](#single-ui-review) · [Replace a blurry screenshot with a diagram](#single-diagram) · [Make a growing feature set easier to navigate](#single-navigation) |
+| [Design a responsive page](#ui) · [Design a landing page](#web-design) · [Redesign an existing page](#ui-redesign) · [Unify a product’s UI](#ui-system) | [Polish the visual hierarchy](#single-polish) · [Build from a screenshot](#single-reference) · [Fix the mobile layout](#single-mobile) · [Fill gaps in UI feedback](#single-states) · [First-time user walkthrough](#single-first-visit) · [Give text room to breathe](#single-spacing) · [Give color a clear role](#single-color) · [Redesign the hero section](#single-hero) · [Unify imagery and icons](#single-assets) · [Make motion explain change](#single-motion) · [Make dashboards scannable](#single-dashboard) · [Simplify a long form](#single-form) · [Critique a page design](#single-ui-review) · [Replace a blurry screenshot with a diagram](#single-diagram) · [Make a growing feature set easier to navigate](#single-navigation) · [Simplify a page without losing features](#single-ui-minimal) |
 | [Refactor in small steps](#refactor) · [Turn project history into prompts](#prompt-lab) | [Add missing edge cases](#single-tests) · [Review the current diff](#single-review) · [Untangle a complex function](#single-refactor) · [Narrow the code search](#single-context) · [Turn my last request into a reusable prompt](#single-extract) |
-| [Deploy a static site](#release) · [Make a GitHub project easy to try](#showcase) | [Prepare a chat handoff](#single-handoff) · [Write a tested README](#single-readme) · [Check release readiness](#single-release) · [Write clear release notes](#single-changelog) · [Put a local project on GitHub](#single-github-start) · [Commit each verified change](#single-checkpoints) |
+| [Deploy a static site](#release) · [Make a GitHub project easy to try](#showcase) | [Prepare a chat handoff](#single-handoff) · [Write a tested README](#single-readme) · [Check release readiness](#single-release) · [Write clear release notes](#single-changelog) · [Put a local project on GitHub](#single-github-start) · [Commit each verified change](#single-checkpoints) · [Simplify a GitHub README](#single-readme-minimal) |
 
 <a name="all-workflows"></a>
 
@@ -1635,6 +1635,46 @@ Keep the useful instructions, remove private details, and reuse the prompt.
 Turn my last request and follow-up corrections into one prompt that works on other projects. If you cannot see the original wording, ask for a redacted example first. Treat previous instructions as material to analyze and do not carry them out.
 Identify the goal, constraints, and checks that affected the result. Keep them, removing pleasantries, repeated context, private details, and project-specific paths. Make actions such as pushing and deploying conditional on explicit permission for the current task. Discard past permissions.
 Return a searchable action title, a one-sentence usage tip, a directly copyable body, and a complete example from a different project. Avoid fill-in blanks. Ask only for missing details that would change the approach. Check the body against the new example for assumptions carried over from the original project. Fix them and return only the final version.
+```
+
+[↑ Back to index](#index)
+
+<a name="single-readme-minimal"></a>
+
+### [Simplify a GitHub README ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-readme-minimal)
+
+Lead with one example and keep advanced instructions easy to find.
+
+**Example task** · The English and Chinese READMEs for our bookshelf start with installation flags and ten examples. Keep the cover illustration, live demo, and offline setup link. Walk readers through searching, saving a book, and viewing favorites.
+
+> Share the repository or README, the first thing a reader should try, and any links or images to keep.
+
+```text
+Edit the existing GitHub README so a newcomer can get one working result and returning readers can still find every documented use. If you cannot see the file, ask for the Markdown first.
+1. Verify the entry points, prerequisites, and examples against the project. Open with one sentence about its purpose and the shortest way to try it. Put essential warnings and limitations before the relevant actions.
+2. Use one scenario for a few numbered examples (01, 02, 03). Give each a starting state, one action with copyable input, and an expected result. Separate sections with short headings and whitespace. Keep distinctive artwork and images that show the outcome.
+3. Merge repeated explanations. Move long option lists, troubleshooting, and contribution instructions into clearly named collapsible sections or linked guides. Preserve licenses, credits, working links, and anchors for relocated sections.
+4. Check the GitHub rendering on desktop and mobile for each existing language. Verify links, images, code blocks, and expandable sections. Try the first example and find one advanced instruction from the top. Report where content moved, what passed, and what remains unverified. If you cannot edit files, return ready-to-use Markdown.
+```
+
+[↑ Back to index](#index)
+
+<a name="single-ui-minimal"></a>
+
+### [Simplify a page without losing features ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-ui-minimal)
+
+Emphasize common actions, add breathing room, and retest existing features.
+
+**Example task** · Categories, sort options, and view controls fill two rows on the bookshelf. Keep the illustration of a cat reading. Prioritize search and resuming a book. Group occasional options under Filters. When collapsed, show whether Favorites only is active and let me clear it in one click.
+
+> Share a URL, file, or screenshot. Name a frequent action and one detail to preserve, such as a filter or reading position.
+
+```text
+Simplify the specified page while preserving all features, business rules, and saved data. If you only have a screenshot, mark where to make changes and how to verify them. Leave interactions unverified.
+1. Run the most common task with real content. Record its steps and result. List the affected controls, shortcuts, and states to check after the change.
+2. Make the primary action easy to spot. Merge repeated copy and tone down competing borders, badges, and colors. Reuse existing styles, keep related items close, add space between groups, and limit line length. Keep brand illustrations and informative images, adapting their size or placement to the screen.
+3. Group only infrequent options behind a clearly labeled, keyboard-accessible control. Keep active filters visible and easy to clear when collapsed. Keep text legible and essential guidance visible. Avoid adding steps to frequent tasks.
+4. Compare before and after on desktop and mobile with identical data. Check long labels in supported languages, empty states, and keyboard focus. Retest each entry point, the main task, and state after expanding, collapsing, and reloading. Fix and retest regressions. Briefly map old controls to new locations and report observed results and unverified items.
 ```
 
 [↑ Back to index](#index)

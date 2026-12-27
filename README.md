@@ -100,11 +100,13 @@
 - [从用户痛点到分批交付](https://iphsiibl.github.io/vibecue/#roadmap)
 - [每做完一小步就提交](https://iphsiibl.github.io/vibecue/#single-checkpoints)
 - [整理越来越多的功能入口](https://iphsiibl.github.io/vibecue/#single-navigation)
+- [精简网页，保留原有功能](https://iphsiibl.github.io/vibecue/#single-ui-minimal)
 - [网站与文档中英文适配](https://iphsiibl.github.io/vibecue/#bilingual)
 
 **开源**
 
 - [把本地项目首次放上 GitHub](https://iphsiibl.github.io/vibecue/#single-github-start)
+- [精简 GitHub README](https://iphsiibl.github.io/vibecue/#single-readme-minimal)
 - [把模糊截图换成清晰流程图](https://iphsiibl.github.io/vibecue/#single-diagram)
 - [让 GitHub 仓库更容易上手](https://iphsiibl.github.io/vibecue/#showcase)
 
@@ -119,7 +121,7 @@
 <details>
 <summary><strong>提示词库与进度</strong>　复制、保存与分享</summary>
 
-- 目前有 16 套工作流、65 个步骤和 41 条独立提示词。
+- 目前有 16 套工作流、65 个步骤和 43 条独立提示词。
 - **复制原文** 只取模板。编辑后用 **预览全文** 核对内容再复制。
 - 切换语言会保留进度和输入。中英文正文的修改分别保存。
 - [项目空间](https://iphsiibl.github.io/vibecue/#projects)可以恢复已保存的快照。换设备前请导出 JSON。

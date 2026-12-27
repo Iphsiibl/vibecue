@@ -559,4 +559,32 @@ Push only to the designated branch when authorized and when doing so cannot trig
 Identify the goal, constraints, and checks that affected the result. Keep them, removing pleasantries, repeated context, private details, and project-specific paths. Make actions such as pushing and deploying conditional on explicit permission for the current task. Discard past permissions.
 Return a searchable action title, a one-sentence usage tip, a directly copyable body, and a complete example from a different project. Avoid fill-in blanks. Ask only for missing details that would change the approach. Check the body against the new example for assumptions carried over from the original project. Fix them and return only the final version.`,
   },
+  {
+    id: 'single-readme-minimal',
+    title: 'Simplify a GitHub README',
+    desc: 'Lead with one example and keep advanced instructions easy to find.',
+    category: '部署交付',
+    tags: ['README layout', 'Minimal design', 'Numbered examples'],
+    example: 'The English and Chinese READMEs for our bookshelf start with installation flags and ten examples. Keep the cover illustration, live demo, and offline setup link. Walk readers through searching, saving a book, and viewing favorites.',
+    tip: 'Share the repository or README, the first thing a reader should try, and any links or images to keep.',
+    prompt: `Edit the existing GitHub README so a newcomer can get one working result and returning readers can still find every documented use. If you cannot see the file, ask for the Markdown first.
+1. Verify the entry points, prerequisites, and examples against the project. Open with one sentence about its purpose and the shortest way to try it. Put essential warnings and limitations before the relevant actions.
+2. Use one scenario for a few numbered examples (01, 02, 03). Give each a starting state, one action with copyable input, and an expected result. Separate sections with short headings and whitespace. Keep distinctive artwork and images that show the outcome.
+3. Merge repeated explanations. Move long option lists, troubleshooting, and contribution instructions into clearly named collapsible sections or linked guides. Preserve licenses, credits, working links, and anchors for relocated sections.
+4. Check the GitHub rendering on desktop and mobile for each existing language. Verify links, images, code blocks, and expandable sections. Try the first example and find one advanced instruction from the top. Report where content moved, what passed, and what remains unverified. If you cannot edit files, return ready-to-use Markdown.`,
+  },
+  {
+    id: 'single-ui-minimal',
+    title: 'Simplify a page without losing features',
+    desc: 'Emphasize common actions, add breathing room, and retest existing features.',
+    category: '界面设计',
+    tags: ['Minimal design', 'Reduce visual clutter', 'Whitespace'],
+    example: 'Categories, sort options, and view controls fill two rows on the bookshelf. Keep the illustration of a cat reading. Prioritize search and resuming a book. Group occasional options under Filters. When collapsed, show whether Favorites only is active and let me clear it in one click.',
+    tip: 'Share a URL, file, or screenshot. Name a frequent action and one detail to preserve, such as a filter or reading position.',
+    prompt: `Simplify the specified page while preserving all features, business rules, and saved data. If you only have a screenshot, mark where to make changes and how to verify them. Leave interactions unverified.
+1. Run the most common task with real content. Record its steps and result. List the affected controls, shortcuts, and states to check after the change.
+2. Make the primary action easy to spot. Merge repeated copy and tone down competing borders, badges, and colors. Reuse existing styles, keep related items close, add space between groups, and limit line length. Keep brand illustrations and informative images, adapting their size or placement to the screen.
+3. Group only infrequent options behind a clearly labeled, keyboard-accessible control. Keep active filters visible and easy to clear when collapsed. Keep text legible and essential guidance visible. Avoid adding steps to frequent tasks.
+4. Compare before and after on desktop and mobile with identical data. Check long labels in supported languages, empty states, and keyboard focus. Retest each entry point, the main task, and state after expanding, collapsing, and reloading. Fix and retest regressions. Briefly map old controls to new locations and report observed results and unverified items.`,
+  },
 ]

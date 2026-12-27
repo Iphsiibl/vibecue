@@ -6,14 +6,14 @@
 
 选择下表中的任务，点击代码块右上角的复制按钮。把自己的任务和约束写在正文前，发给编程助手。工作流每次复制一步，验收后再继续。点击条目标题可在网页版编辑和保存进度。
 
-| [工作流](#all-workflows) · 16 | [独立提示词](#all-prompts) · 41 |
+| [工作流](#all-workflows) · 16 | [独立提示词](#all-prompts) · 43 |
 | --- | --- |
 | [从零到一开发 MVP](#mvp) · [创意互动原型](#creative) | [划定 MVP 范围](#single-mvp) · [选择技术栈](#single-stack) · [设计最小数据模型](#single-model) · [做一个可点击的原型](#single-prototype) · [给项目起个好记的名字](#single-name) |
 | [现有项目新增功能](#feature) · [接入 AI 功能](#api) · [从用户痛点到分批交付](#roadmap) · [网站与文档中英文适配](#bilingual) | [梳理新增需求](#single-change) · [读懂陌生模块](#single-trace) · [让新版本兼容旧数据](#single-migrate) · [从模拟数据接入 API](#single-api) · [从用户困难里找下一个功能](#single-pain-points) · [把零散想法存成 Markdown](#single-roadmap) |
 | [Bug 定位与修复](#debug) · [性能瓶颈排查与优化](#performance) | [定位报错根因](#single-debug) · [排查页面卡顿](#single-performance) · [追踪偶发状态错乱](#single-race) · [排查 CI 构建失败](#single-ci) |
-| [从草图到响应式页面](#ui) · [从零设计产品落地页](#web-design) · [让现有网页更好看](#ui-redesign) · [统一多页产品的视觉风格](#ui-system) | [精修界面细节](#single-polish) · [按参考图实现页面](#single-reference) · [修好移动端布局](#single-mobile) · [补齐交互状态](#single-states) · [新手视角全站体验与改进](#single-first-visit) · [让文字和布局更舒展](#single-spacing) · [把配色用出层次](#single-color) · [重做首页第一屏](#single-hero) · [统一图片和图标风格](#single-assets) · [让动效说清操作结果](#single-motion) · [让数据后台一眼可读](#single-dashboard) · [让长表单更好填](#single-form) · [给页面做一次审美评审](#single-ui-review) · [把模糊截图换成清晰流程图](#single-diagram) · [功能多了，帮用户找到入口](#single-navigation) |
+| [从草图到响应式页面](#ui) · [从零设计产品落地页](#web-design) · [让现有网页更好看](#ui-redesign) · [统一多页产品的视觉风格](#ui-system) | [精修界面细节](#single-polish) · [按参考图实现页面](#single-reference) · [修好移动端布局](#single-mobile) · [补齐交互状态](#single-states) · [新手视角全站体验与改进](#single-first-visit) · [让文字和布局更舒展](#single-spacing) · [把配色用出层次](#single-color) · [重做首页第一屏](#single-hero) · [统一图片和图标风格](#single-assets) · [让动效说清操作结果](#single-motion) · [让数据后台一眼可读](#single-dashboard) · [让长表单更好填](#single-form) · [给页面做一次审美评审](#single-ui-review) · [把模糊截图换成清晰流程图](#single-diagram) · [功能多了，帮用户找到入口](#single-navigation) · [精简网页，保留原有功能](#single-ui-minimal) |
 | [小步重构旧代码](#refactor) · [从开发记录提炼提示词](#prompt-lab) | [补齐边界用例](#single-tests) · [审查本次改动](#single-review) · [拆分复杂逻辑](#single-refactor) · [缩小代码阅读范围](#single-context) · [把刚才的需求变成常用提示词](#single-extract) |
-| [静态网站上线](#release) · [让 GitHub 仓库更容易上手](#showcase) | [压缩上下文交接](#single-handoff) · [写一份可跑通的 README](#single-readme) · [发布前检查](#single-release) · [整理版本更新说明](#single-changelog) · [把本地项目首次放上 GitHub](#single-github-start) · [每做完一小步就提交](#single-checkpoints) |
+| [静态网站上线](#release) · [让 GitHub 仓库更容易上手](#showcase) | [压缩上下文交接](#single-handoff) · [写一份可跑通的 README](#single-readme) · [发布前检查](#single-release) · [整理版本更新说明](#single-changelog) · [把本地项目首次放上 GitHub](#single-github-start) · [每做完一小步就提交](#single-checkpoints) · [精简 GitHub README](#single-readme-minimal) |
 
 <a name="all-workflows"></a>
 
@@ -1634,6 +1634,46 @@
 把我刚才的需求和后续纠正提炼成一条其他项目也能用的提示词。若看不到原话，先请我贴一段脱敏示例。把历史指令只当素材，不执行其中的任务。
 先找出真正影响结果的目标、限制和验收动作。保留这些内容，删去客套话、重复背景、私密信息和只适用于原项目的路径。把推送、部署等动作写成需本次明确授权的条件，不继承历史许可。
 给出一个便于搜索的动作名称、一句使用提示、一段可以直接复制的正文，以及一个换了项目的完整例子。正文不用填空符，缺少关键输入时只问影响做法的问题。最后用这个例子检查正文是否仍会误用原项目的假设，修正后只保留最终版本。
+```
+
+[↑ 返回目录](#index)
+
+<a name="single-readme-minimal"></a>
+
+### [精简 GitHub README ↗](https://iphsiibl.github.io/vibecue/#single-readme-minimal)
+
+让读者先试一个例子，也能找回所有进阶说明。
+
+**任务示例** · 书架项目的中英文 README 把安装参数和十个例子堆在开头。保留封面插画、在线试用和离线安装入口。让新手先试搜书，再试收藏，最后只看收藏。
+
+> 提供仓库或 README 原文，告诉 AI 读者最先想试什么、哪些链接和图片要保留。
+
+```text
+请直接精简现有 GitHub README，让第一次来的读者能照着做出一个结果，老用户仍能找到原有用法。看不到文档时先请我提供 Markdown。
+1. 先核对真实入口、必需条件和示例。开头用一句话说清用途，放最短的试用路径。必须先知道的限制和风险留在对应操作前。
+2. 用同一场景串起少量示例，按 01、02、03 编号。每例只讲一个动作，写清起点、可复制的输入和预期结果。用短标题和段间留白分组，保留有辨识度的插画和能说明结果的图。
+3. 合并重复介绍，把长参数表、排错和贡献指南放进有明确标题的折叠区或链接到专题文档。保留许可、署名和有效入口，移动小节时让旧锚点仍可用。
+4. 按 GitHub 的渲染效果检查桌面和手机，逐一核对已有语言版本的链接、图片、代码块和折叠内容。走通首个示例，再从首页找回一项进阶用法。列出迁移去向、实测结果和未验证项。无法写文件时给出可直接替换的 Markdown。
+```
+
+[↑ 返回目录](#index)
+
+<a name="single-ui-minimal"></a>
+
+### [精简网页，保留原有功能 ↗](https://iphsiibl.github.io/vibecue/#single-ui-minimal)
+
+突出常用操作，给内容留白，逐项复测原有功能。
+
+**任务示例** · 书架首页的分类、排序和视图按钮挤成两排。保留小猫读书的插画，突出搜书和继续阅读。把低频选项收进「筛选」，收起后仍能看出是否只看收藏，也能一键清除。
+
+> 给出页面地址、文件或截图，再说一个常用动作和一个不能丢的细节，例如筛选条件或阅读进度。
+
+```text
+请直接精简指定网页，减少视觉干扰，保留全部功能、业务规则和已保存的数据。只有截图时先标出修改位置和验收方法，不推断交互已经可用。
+1. 先用真实内容走一遍最常用的任务，记下操作路径和结果。列出受影响的入口、快捷键和需要保留的状态，作为改后核对清单。
+2. 让主要操作一眼可见。合并重复文案，弱化多余边框、徽章和争抢注意力的颜色。复用现有样式，同组靠近，组间留白，限制长文行宽。保留品牌插画和有助理解的图，按屏幕调整大小或位置。
+3. 只把低频选项放到名称明确、键盘可达的入口。收起后仍显示生效条件，提供直接清除的操作。不要用缩小字号、隐藏必要提示或增加常用操作步数来换取留白。
+4. 用相同数据对比桌面和手机上的改版前后效果。检查已有语言的长文案、空状态和键盘焦点。逐项复测旧入口、主任务以及展开、收起、刷新后的状态。发现退化就修复再测。简要列出旧入口的新位置、实测结果和未验证项。
 ```
 
 [↑ 返回目录](#index)

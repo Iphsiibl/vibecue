@@ -103,11 +103,13 @@ that match the search.
 - [Turn feedback into a delivery plan](https://iphsiibl.github.io/vibecue/?lang=en#roadmap)
 - [Commit each verified change](https://iphsiibl.github.io/vibecue/?lang=en#single-checkpoints)
 - [Simplify navigation as features grow](https://iphsiibl.github.io/vibecue/?lang=en#single-navigation)
+- [Simplify a page without losing features](https://iphsiibl.github.io/vibecue/?lang=en#single-ui-minimal)
 - [Localize the site and its docs](https://iphsiibl.github.io/vibecue/?lang=en#bilingual)
 
 **Publish**
 
 - [Put a local project on GitHub](https://iphsiibl.github.io/vibecue/?lang=en#single-github-start)
+- [Simplify a GitHub README](https://iphsiibl.github.io/vibecue/?lang=en#single-readme-minimal)
 - [Replace a blurry screenshot with a diagram](https://iphsiibl.github.io/vibecue/?lang=en#single-diagram)
 - [Make a GitHub project easy to try](https://iphsiibl.github.io/vibecue/?lang=en#showcase)
 
@@ -122,7 +124,7 @@ that match the search.
 <details>
 <summary><strong>Library and progress</strong> · Save and share</summary>
 
-- The library includes 16 workflows, 65 steps, and 41 standalone prompts.
+- The library includes 16 workflows, 65 steps, and 43 standalone prompts.
 - **Copy original** copies the template. Use **Preview** to check your edits before copying.
 - Switching languages keeps your inputs and progress. Prompt edits are saved separately in each language.
 - Restore snapshots in [Projects](https://iphsiibl.github.io/vibecue/?lang=en#projects). Export JSON before switching devices.
