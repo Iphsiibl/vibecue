@@ -213,6 +213,7 @@ function route() {
     else el.removeAttribute('aria-current')
   }
   const design = page === 'design'
+  $('.hero').classList.toggle('library-hero', page === 'library')
   $('.hero').hidden = design || kit
   suggest.hidden = true
   search.placeholder = page === 'library'

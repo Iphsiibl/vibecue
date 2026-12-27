@@ -49,6 +49,8 @@ def check_page(browser, base, width=1366, height=820, english=False):
 
     # The initial list is distraction-free. A collapsed filter still shows
     # what is applied, and clearing it leaves the search and view intact.
+    expect(loc('.factory')).to_be_visible()
+    assert loc('.factory').evaluate('img => img.naturalWidth > 0')
     expect(loc('#results')).to_have_class('results list')
     expect(loc('.card .number').first).to_have_text('01')
     expect(loc('#filter-panel')).to_be_hidden()
@@ -78,10 +80,12 @@ def check_page(browser, base, width=1366, height=820, english=False):
     for collection in ('saved', 'recent'):
         click(f'[data-page="{collection}"]')
         expect(loc('.empty')).to_be_visible()
+        expect(loc('.factory')).to_be_hidden()
         expect(loc('#search')).to_be_hidden()
         expect(loc('#filter-toggle')).to_be_hidden()
         click('.empty button')
         expect(loc('#search')).to_be_visible()
+        expect(loc('.factory')).to_be_visible()
         expect(loc('#filter-toggle')).to_be_visible()
 
     if english:
