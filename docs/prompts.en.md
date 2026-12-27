@@ -6,14 +6,14 @@
 
 Pick a task below and use the copy button on its code block. Add your goal and constraints above the prompt before sending it to your coding assistant. For a workflow, verify each step before moving on. Open any title in the app to customize the prompt and save progress.
 
-| [Workflows](#all-workflows) · 16 | [Standalone prompts](#all-prompts) · 33 |
+| [Workflows](#all-workflows) · 16 | [Standalone prompts](#all-prompts) · 35 |
 | --- | --- |
-| [Build an MVP from scratch](#mvp) · [Prototype an interaction](#creative) | [Scope the first release](#single-mvp) · [Choose your tech stack](#single-stack) · [Design a lean data model](#single-model) · [Build a clickable prototype](#single-prototype) |
+| [Build an MVP from scratch](#mvp) · [Prototype an interaction](#creative) | [Scope the first release](#single-mvp) · [Choose your tech stack](#single-stack) · [Design a lean data model](#single-model) · [Build a clickable prototype](#single-prototype) · [Name a project people will remember](#single-name) |
 | [Extend an existing app](#feature) · [Integrate an AI feature](#api) · [From user pain points to delivery](#roadmap) · [Localize a site and its docs](#bilingual) | [Define a feature request](#single-change) · [Trace an unfamiliar feature](#single-trace) · [Keep older data working](#single-migrate) · [Replace mocks with an API](#single-api) |
 | [Find and fix a bug](#debug) · [Fix a performance bottleneck](#performance) | [Pinpoint the root cause](#single-debug) · [Diagnose a sluggish page](#single-performance) · [Track down a race condition](#single-race) · [Debug a failing CI build](#single-ci) |
 | [Design a responsive page](#ui) · [Design a landing page](#web-design) · [Redesign an existing page](#ui-redesign) · [Unify a product’s UI](#ui-system) | [Polish the visual hierarchy](#single-polish) · [Build from a screenshot](#single-reference) · [Fix the mobile layout](#single-mobile) · [Fill gaps in UI feedback](#single-states) · [First-time user walkthrough](#single-first-visit) · [Give text room to breathe](#single-spacing) · [Give color a clear role](#single-color) · [Redesign the hero section](#single-hero) · [Unify imagery and icons](#single-assets) · [Make motion explain change](#single-motion) · [Make dashboards scannable](#single-dashboard) · [Simplify a long form](#single-form) · [Critique a page design](#single-ui-review) |
 | [Refactor in small steps](#refactor) · [Turn project history into prompts](#prompt-lab) | [Add missing edge cases](#single-tests) · [Review the current diff](#single-review) · [Untangle a complex function](#single-refactor) · [Narrow the code search](#single-context) |
-| [Deploy a static site](#release) · [Make a GitHub project easy to try](#showcase) | [Prepare a chat handoff](#single-handoff) · [Write a tested README](#single-readme) · [Check release readiness](#single-release) · [Write clear release notes](#single-changelog) |
+| [Deploy a static site](#release) · [Make a GitHub project easy to try](#showcase) | [Prepare a chat handoff](#single-handoff) · [Write a tested README](#single-readme) · [Check release readiness](#single-release) · [Write clear release notes](#single-changelog) · [Put a local project on GitHub](#single-github-start) |
 
 <a name="all-workflows"></a>
 
@@ -1491,6 +1491,42 @@ Review the visuals only. Leave code and design files unchanged. Look at the scre
 Identify one distinctive detail worth keeping. Give up to five annotations in order of impact. Locate each by region and visible copy. Describe the evidence, the effect on understanding or use, a specific edit, and a way to check it. Name the edges that should align or the group that should recede. Separate observations, taste, and assumptions that need testing.
 
 Finish with the order you would choose if limited to three edits. Explain what comes first and what can wait. Flag interaction and performance questions a screenshot cannot answer.
+```
+
+[↑ Back to index](#index)
+
+<a name="single-name"></a>
+
+### [Name a project people will remember ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-name)
+
+Start from what users do. Compare pronunciation, spelling, and distinctiveness, then choose a repository name and a one-line pitch.
+
+**Example task** · Name an idea organizer. People jot down a sentence, then turn related notes into writing topics on the weekend. Make it easy to recommend aloud and type in English and Chinese.
+
+> Describe how a friend might recommend it. Include any former names, preferred tone, or words to avoid.
+
+```text
+Find a short, memorable name that reflects what this project does. If its purpose is unclear, ask only who uses it and what they can accomplish. Identify its most distinctive action in one sentence.
+Explore three directions: a direct description, an image from the user’s routine, and a combination of two short words. Keep at most five candidates. For each, give the pronunciation, meaning, short GitHub slug, and one likely mishearing, misspelling, or misunderstanding. Try each name in a natural recommendation in English and Chinese.
+Choose a winner and a backup. Explain what makes them memorable. If search is available, cite only actual name collisions you found. Label unchecked names and do not promise availability. Give the winner a one-line description in each language. Do not create or rename a repository.
+```
+
+[↑ Back to index](#index)
+
+<a name="single-github-start"></a>
+
+### [Put a local project on GitHub ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-github-start)
+
+Check what belongs online, keep local history, create or connect a repository, and verify your first remote backup.
+
+**Example task** · My website lives in this folder. Put its source in a private repository called weekend-notes under my designated personal GitHub account. Preserve local commits and keep the site offline.
+
+> Specify the owner, repository name, and who should have access. Request a local review only if you are not ready to upload.
+
+```text
+Help me put this local project on GitHub for the first time. Check the project root, existing Git history, current branch, remotes, signed-in account, and whether the target repository already exists. If access is missing, show where to sign in without asking for passwords or tokens.
+Review what would be uploaded, including outgoing history. Exclude private settings, credentials, personal data, and unnecessary build output. If history already contains sensitive material, block the push and report locations without revealing values or rewriting history. Preserve existing commits, unfinished work, and other people’s edits.
+Only when the destination, visibility, and permissions are clear, initialize Git if needed, commit selected changes, create or connect the repository, and push the intended branch. Pause if the destination is nonempty, ownership differs, or a push might trigger an unauthorized deployment. Never force-push. Verify the repository URL, actual visibility, and local and remote commit IDs. List anything still only on this machine. Leave site deployment for a separate task.
 ```
 
 [↑ Back to index](#index)

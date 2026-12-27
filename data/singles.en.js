@@ -463,4 +463,28 @@ Identify one distinctive detail worth keeping. Give up to five annotations in or
 
 Finish with the order you would choose if limited to three edits. Explain what comes first and what can wait. Flag interaction and performance questions a screenshot cannot answer.`,
   },
+  {
+    id: 'single-name',
+    title: 'Name a project people will remember',
+    desc: 'Start from what users do. Compare pronunciation, spelling, and distinctiveness, then choose a repository name and a one-line pitch.',
+    category: '新建项目',
+    tags: ['Naming', 'Branding', 'Repository name'],
+    example: 'Name an idea organizer. People jot down a sentence, then turn related notes into writing topics on the weekend. Make it easy to recommend aloud and type in English and Chinese.',
+    tip: 'Describe how a friend might recommend it. Include any former names, preferred tone, or words to avoid.',
+    prompt: `Find a short, memorable name that reflects what this project does. If its purpose is unclear, ask only who uses it and what they can accomplish. Identify its most distinctive action in one sentence.
+Explore three directions: a direct description, an image from the user’s routine, and a combination of two short words. Keep at most five candidates. For each, give the pronunciation, meaning, short GitHub slug, and one likely mishearing, misspelling, or misunderstanding. Try each name in a natural recommendation in English and Chinese.
+Choose a winner and a backup. Explain what makes them memorable. If search is available, cite only actual name collisions you found. Label unchecked names and do not promise availability. Give the winner a one-line description in each language. Do not create or rename a repository.`,
+  },
+  {
+    id: 'single-github-start',
+    title: 'Put a local project on GitHub',
+    desc: 'Check what belongs online, keep local history, create or connect a repository, and verify your first remote backup.',
+    category: '部署交付',
+    tags: ['New repository', 'GitHub', 'First push'],
+    example: 'My website lives in this folder. Put its source in a private repository called weekend-notes under my designated personal GitHub account. Preserve local commits and keep the site offline.',
+    tip: 'Specify the owner, repository name, and who should have access. Request a local review only if you are not ready to upload.',
+    prompt: `Help me put this local project on GitHub for the first time. Check the project root, existing Git history, current branch, remotes, signed-in account, and whether the target repository already exists. If access is missing, show where to sign in without asking for passwords or tokens.
+Review what would be uploaded, including outgoing history. Exclude private settings, credentials, personal data, and unnecessary build output. If history already contains sensitive material, block the push and report locations without revealing values or rewriting history. Preserve existing commits, unfinished work, and other people’s edits.
+Only when the destination, visibility, and permissions are clear, initialize Git if needed, commit selected changes, create or connect the repository, and push the intended branch. Pause if the destination is nonempty, ownership differs, or a push might trigger an unauthorized deployment. Never force-push. Verify the repository URL, actual visibility, and local and remote commit IDs. List anything still only on this machine. Leave site deployment for a separate task.`,
+  },
 ]

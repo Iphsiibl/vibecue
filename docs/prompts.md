@@ -6,14 +6,14 @@
 
 选择下表中的任务，点击代码块右上角的复制按钮。把自己的任务和约束写在正文前，发给编程助手。工作流每次复制一步，验收后再继续。点击条目标题可在网页版编辑和保存进度。
 
-| [工作流](#all-workflows) · 16 | [独立提示词](#all-prompts) · 33 |
+| [工作流](#all-workflows) · 16 | [独立提示词](#all-prompts) · 35 |
 | --- | --- |
-| [从零到一开发 MVP](#mvp) · [创意互动原型](#creative) | [划定 MVP 范围](#single-mvp) · [选择技术栈](#single-stack) · [设计最小数据模型](#single-model) · [做一个可点击的原型](#single-prototype) |
+| [从零到一开发 MVP](#mvp) · [创意互动原型](#creative) | [划定 MVP 范围](#single-mvp) · [选择技术栈](#single-stack) · [设计最小数据模型](#single-model) · [做一个可点击的原型](#single-prototype) · [给项目起个好记的名字](#single-name) |
 | [现有项目新增功能](#feature) · [接入 AI 功能](#api) · [从用户痛点到分批交付](#roadmap) · [网站与文档中英文适配](#bilingual) | [梳理新增需求](#single-change) · [读懂陌生模块](#single-trace) · [让新版本兼容旧数据](#single-migrate) · [从模拟数据接入 API](#single-api) |
 | [Bug 定位与修复](#debug) · [性能瓶颈排查与优化](#performance) | [定位报错根因](#single-debug) · [排查页面卡顿](#single-performance) · [追踪偶发状态错乱](#single-race) · [排查 CI 构建失败](#single-ci) |
 | [从草图到响应式页面](#ui) · [从零设计产品落地页](#web-design) · [让现有网页更好看](#ui-redesign) · [统一多页产品的视觉风格](#ui-system) | [精修界面细节](#single-polish) · [按参考图实现页面](#single-reference) · [修好移动端布局](#single-mobile) · [补齐交互状态](#single-states) · [新手视角全站体验与改进](#single-first-visit) · [让文字和布局更舒展](#single-spacing) · [把配色用出层次](#single-color) · [重做首页第一屏](#single-hero) · [统一图片和图标风格](#single-assets) · [让动效说清操作结果](#single-motion) · [让数据后台一眼可读](#single-dashboard) · [让长表单更好填](#single-form) · [给页面做一次审美评审](#single-ui-review) |
 | [小步重构旧代码](#refactor) · [从开发记录提炼提示词](#prompt-lab) | [补齐边界用例](#single-tests) · [审查本次改动](#single-review) · [拆分复杂逻辑](#single-refactor) · [缩小代码阅读范围](#single-context) |
-| [静态网站上线](#release) · [让 GitHub 仓库更容易上手](#showcase) | [压缩上下文交接](#single-handoff) · [写一份可跑通的 README](#single-readme) · [发布前检查](#single-release) · [整理版本更新说明](#single-changelog) |
+| [静态网站上线](#release) · [让 GitHub 仓库更容易上手](#showcase) | [压缩上下文交接](#single-handoff) · [写一份可跑通的 README](#single-readme) · [发布前检查](#single-release) · [整理版本更新说明](#single-changelog) · [把本地项目首次放上 GitHub](#single-github-start) |
 
 <a name="all-workflows"></a>
 
@@ -1490,6 +1490,42 @@
 选出最值得保留的一处特色，再给出至多五条按影响排序的批注。每条用区域和可见文案定位，写出观察到的细节、对理解或操作的影响、具体调整方法和复查标准。让建议可执行，例如指出哪两条边应对齐、哪一组内容应降低对比。区分可见事实、审美取舍和需要实测的猜测。
 
 最后给出只改三处时的优先顺序，说明哪一处应先做、哪一处可以等。静态截图无法证明的交互和性能留作待验项。
+```
+
+[↑ 返回目录](#index)
+
+<a name="single-name"></a>
+
+### [给项目起个好记的名字 ↗](https://iphsiibl.github.io/vibecue/#single-name)
+
+从用户会做的动作里找灵感，比较读音、拼写和辨识度，一起给出仓库名与一句话介绍。
+
+**任务示例** · 给一个整理灵感的小工具起名。用户随手记下一句话，周末把相关想法拼成选题。名字适合口头推荐，中英文用户都容易输入。
+
+> 说说别人会怎么向朋友介绍它。已有旧名字、喜欢的语气或想避开的词，也可以写上。
+
+```text
+为这个项目起一个简单好记、能体现用途的名字。如果用途不明确，只问「谁会用它做成什么事」。先用一句话概括最有辨识度的动作。
+分别从直接说用途、联想使用场景、组合两个短词三个方向想名字。最多留下五个。每个给出读法、含义、适合 GitHub 的短仓库名，以及最可能听错、拼错或误解的地方。用中英文各说一句推荐语，检查念起来是否自然。
+选出首选和备选，解释为什么容易记住。能检索时，只列实际查到的同名项目及出处。没有核实时明确标注，不承诺名称可注册。给出首选的一句话双语简介，本步不要创建或重命名仓库。
+```
+
+[↑ 返回目录](#index)
+
+<a name="single-github-start"></a>
+
+### [把本地项目首次放上 GitHub ↗](https://iphsiibl.github.io/vibecue/#single-github-start)
+
+确认哪些文件适合上传，保留本地历史，创建或连接目标仓库，再核对第一份远端备份。
+
+**任务示例** · 我的网页在当前文件夹里。把源代码放到我指定的个人 GitHub 账号下，仓库名为 weekend-notes，设为私有。保留本地提交，不发布网页。
+
+> 写清仓库归谁、叫什么、谁可以查看。先试用又不想公开，可以要求只做本地检查。
+
+```text
+请帮我把这个本地项目第一次放到 GitHub。先核对项目根目录、已有 Git 历史、当前分支、远端和登录账号，查明目标仓库是否已存在。缺少访问权限时说明该在哪里登录，不要索要密码或令牌。
+按目录检查要上传的内容和待推送历史，排除私密配置、凭据、个人数据和不必要的构建产物。发现历史中已有敏感内容时阻止推送，只报位置，不展示值或擅自改写历史。保留现有记录、未完成的工作和其他人的改动。
+只在目标、可见性和相应授权都明确时，按需初始化版本管理、提交本次选定内容、创建或连接仓库并推送指定分支。目标非空、来源不符或可能触发未授权上线时先说明差异，绝不强推。最后核对仓库地址、实际可见性、远端与本地提交号，说明还有哪些文件只在本机。网页部署另行处理。
 ```
 
 [↑ 返回目录](#index)
