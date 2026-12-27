@@ -6,10 +6,10 @@
 
 Pick a task below and use the copy button on its code block. Add your goal and constraints above the prompt before sending it to your coding assistant. For a workflow, verify each step before moving on. Open any title in the app to customize the prompt and save progress.
 
-| [Workflows](#all-workflows) · 16 | [Standalone prompts](#all-prompts) · 35 |
+| [Workflows](#all-workflows) · 16 | [Standalone prompts](#all-prompts) · 37 |
 | --- | --- |
 | [Build an MVP from scratch](#mvp) · [Prototype an interaction](#creative) | [Scope the first release](#single-mvp) · [Choose your tech stack](#single-stack) · [Design a lean data model](#single-model) · [Build a clickable prototype](#single-prototype) · [Name a project people will remember](#single-name) |
-| [Extend an existing app](#feature) · [Integrate an AI feature](#api) · [From user pain points to delivery](#roadmap) · [Localize a site and its docs](#bilingual) | [Define a feature request](#single-change) · [Trace an unfamiliar feature](#single-trace) · [Keep older data working](#single-migrate) · [Replace mocks with an API](#single-api) |
+| [Extend an existing app](#feature) · [Integrate an AI feature](#api) · [From user pain points to delivery](#roadmap) · [Localize a site and its docs](#bilingual) | [Define a feature request](#single-change) · [Trace an unfamiliar feature](#single-trace) · [Keep older data working](#single-migrate) · [Replace mocks with an API](#single-api) · [Find the next feature in user friction](#single-pain-points) · [Save scattered ideas as Markdown](#single-roadmap) |
 | [Find and fix a bug](#debug) · [Fix a performance bottleneck](#performance) | [Pinpoint the root cause](#single-debug) · [Diagnose a sluggish page](#single-performance) · [Track down a race condition](#single-race) · [Debug a failing CI build](#single-ci) |
 | [Design a responsive page](#ui) · [Design a landing page](#web-design) · [Redesign an existing page](#ui-redesign) · [Unify a product’s UI](#ui-system) | [Polish the visual hierarchy](#single-polish) · [Build from a screenshot](#single-reference) · [Fix the mobile layout](#single-mobile) · [Fill gaps in UI feedback](#single-states) · [First-time user walkthrough](#single-first-visit) · [Give text room to breathe](#single-spacing) · [Give color a clear role](#single-color) · [Redesign the hero section](#single-hero) · [Unify imagery and icons](#single-assets) · [Make motion explain change](#single-motion) · [Make dashboards scannable](#single-dashboard) · [Simplify a long form](#single-form) · [Critique a page design](#single-ui-review) |
 | [Refactor in small steps](#refactor) · [Turn project history into prompts](#prompt-lab) | [Add missing edge cases](#single-tests) · [Review the current diff](#single-review) · [Untangle a complex function](#single-refactor) · [Narrow the code search](#single-context) |
@@ -1527,6 +1527,42 @@ Check what belongs online, keep local history, create or connect a repository, a
 Help me put this local project on GitHub for the first time. Check the project root, existing Git history, current branch, remotes, signed-in account, and whether the target repository already exists. If access is missing, show where to sign in without asking for passwords or tokens.
 Review what would be uploaded, including outgoing history. Exclude private settings, credentials, personal data, and unnecessary build output. If history already contains sensitive material, block the push and report locations without revealing values or rewriting history. Preserve existing commits, unfinished work, and other people’s edits.
 Only when the destination, visibility, and permissions are clear, initialize Git if needed, commit selected changes, create or connect the repository, and push the intended branch. Pause if the destination is nonempty, ownership differs, or a push might trigger an unauthorized deployment. Never force-push. Verify the repository URL, actual visibility, and local and remote commit IDs. List anything still only on this machine. Leave site deployment for a separate task.
+```
+
+[↑ Back to index](#index)
+
+<a name="single-pain-points"></a>
+
+### [Find the next feature in user friction ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-pain-points)
+
+Find where people give up on a real task, then turn assumptions into inexpensive ways to test an idea.
+
+**Example task** · My library has dozens of prompts. Beginners cannot tell which one to use. Beyond adding search, what could help them go from an idea to copying their first prompt?
+
+> Describe the goal and the point where someone stopped. Without interviews, start with hypotheses and check them later.
+
+```text
+Brainstorm obstacles around one real task in this product. If the audience and goal are unclear, ask what I was trying to accomplish on my last visit. Consider a first visit, recovery after a mistake, and returning several days later. Include people with no technical background.
+Describe up to six distinct problems using “When I … I want to … but …”. Label each as feedback, observation, or hypothesis. Do not invent quotes, counts, or frequencies. Merge common causes and discard issues that an existing, discoverable feature already solves.
+Choose the two biggest obstacles to finishing the task. For each, compare an improvement that adds no feature with the smallest useful feature. Suggest a trial that could disprove the diagnosis and an observable sign of success. Recommend what to check first and why, then list what can wait. Keep this analysis read-only.
+```
+
+[↑ Back to index](#index)
+
+<a name="single-roadmap"></a>
+
+### [Save scattered ideas as Markdown ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-roadmap)
+
+Keep decisions, open questions, and ideas for later in one file so the next chat has a clear starting point.
+
+**Example task** · Save our ideas for the budgeting app. Duplicate entry warnings come first. Receipt recognition needs research. Shared accounts can wait. Only update the notes today.
+
+> Use this when you want to keep ideas without starting development. Share the existing plan’s path to avoid competing lists.
+
+```text
+While the context is fresh, turn this conversation and available project records into Markdown that another session can pick up. Find the existing roadmap first. Merge in place, preserving IDs, decisions, rationale, and completion history. Otherwise use ROADMAP.md. If you cannot see prior discussions, ask for a short excerpt instead of inventing one.
+Group items into decided, needs evidence, deferred, and completed. Give each a short ID, user problem, source, next action, and one example of success. Note when to revisit deferred ideas. Merge duplicates, keep both sides of unresolved disagreements, and distinguish assistant suggestions from user decisions.
+Start with a short note on where to resume. Check that every original idea has a destination. Remove private details, save, then report the path and changes. If writing files is unavailable, return complete Markdown. Update only this document and leave implementation for later.
 ```
 
 [↑ Back to index](#index)

@@ -487,4 +487,28 @@ Choose a winner and a backup. Explain what makes them memorable. If search is av
 Review what would be uploaded, including outgoing history. Exclude private settings, credentials, personal data, and unnecessary build output. If history already contains sensitive material, block the push and report locations without revealing values or rewriting history. Preserve existing commits, unfinished work, and other people’s edits.
 Only when the destination, visibility, and permissions are clear, initialize Git if needed, commit selected changes, create or connect the repository, and push the intended branch. Pause if the destination is nonempty, ownership differs, or a push might trigger an unauthorized deployment. Never force-push. Verify the repository URL, actual visibility, and local and remote commit IDs. List anything still only on this machine. Leave site deployment for a separate task.`,
   },
+  {
+    id: 'single-pain-points',
+    title: 'Find the next feature in user friction',
+    desc: 'Find where people give up on a real task, then turn assumptions into inexpensive ways to test an idea.',
+    category: '功能迭代',
+    tags: ['Brainstorming', 'User pain points', 'Prioritization'],
+    example: 'My library has dozens of prompts. Beginners cannot tell which one to use. Beyond adding search, what could help them go from an idea to copying their first prompt?',
+    tip: 'Describe the goal and the point where someone stopped. Without interviews, start with hypotheses and check them later.',
+    prompt: `Brainstorm obstacles around one real task in this product. If the audience and goal are unclear, ask what I was trying to accomplish on my last visit. Consider a first visit, recovery after a mistake, and returning several days later. Include people with no technical background.
+Describe up to six distinct problems using “When I … I want to … but …”. Label each as feedback, observation, or hypothesis. Do not invent quotes, counts, or frequencies. Merge common causes and discard issues that an existing, discoverable feature already solves.
+Choose the two biggest obstacles to finishing the task. For each, compare an improvement that adds no feature with the smallest useful feature. Suggest a trial that could disprove the diagnosis and an observable sign of success. Recommend what to check first and why, then list what can wait. Keep this analysis read-only.`,
+  },
+  {
+    id: 'single-roadmap',
+    title: 'Save scattered ideas as Markdown',
+    desc: 'Keep decisions, open questions, and ideas for later in one file so the next chat has a clear starting point.',
+    category: '功能迭代',
+    tags: ['Idea archive', 'Roadmap', 'Context recovery'],
+    example: 'Save our ideas for the budgeting app. Duplicate entry warnings come first. Receipt recognition needs research. Shared accounts can wait. Only update the notes today.',
+    tip: 'Use this when you want to keep ideas without starting development. Share the existing plan’s path to avoid competing lists.',
+    prompt: `While the context is fresh, turn this conversation and available project records into Markdown that another session can pick up. Find the existing roadmap first. Merge in place, preserving IDs, decisions, rationale, and completion history. Otherwise use ROADMAP.md. If you cannot see prior discussions, ask for a short excerpt instead of inventing one.
+Group items into decided, needs evidence, deferred, and completed. Give each a short ID, user problem, source, next action, and one example of success. Note when to revisit deferred ideas. Merge duplicates, keep both sides of unresolved disagreements, and distinguish assistant suggestions from user decisions.
+Start with a short note on where to resume. Check that every original idea has a destination. Remove private details, save, then report the path and changes. If writing files is unavailable, return complete Markdown. Update only this document and leave implementation for later.`,
+  },
 ]
