@@ -6,14 +6,14 @@
 
 Pick a task below and use the copy button on its code block. Add your goal and constraints above the prompt before sending it to your coding assistant. For a workflow, verify each step before moving on. Open any title in the app to customize the prompt and save progress.
 
-| [Workflows](#all-workflows) · 15 | [Standalone prompts](#all-prompts) · 33 |
+| [Workflows](#all-workflows) · 16 | [Standalone prompts](#all-prompts) · 33 |
 | --- | --- |
 | [Build an MVP from scratch](#mvp) · [Prototype an interaction](#creative) | [Scope the first release](#single-mvp) · [Choose your tech stack](#single-stack) · [Design a lean data model](#single-model) · [Build a clickable prototype](#single-prototype) |
 | [Extend an existing app](#feature) · [Integrate an AI feature](#api) · [From user pain points to delivery](#roadmap) · [Localize a site and its docs](#bilingual) | [Define a feature request](#single-change) · [Trace an unfamiliar feature](#single-trace) · [Keep older data working](#single-migrate) · [Replace mocks with an API](#single-api) |
 | [Find and fix a bug](#debug) · [Fix a performance bottleneck](#performance) | [Pinpoint the root cause](#single-debug) · [Diagnose a sluggish page](#single-performance) · [Track down a race condition](#single-race) · [Debug a failing CI build](#single-ci) |
 | [Design a responsive page](#ui) · [Design a landing page](#web-design) · [Redesign an existing page](#ui-redesign) · [Unify a product’s UI](#ui-system) | [Polish the visual hierarchy](#single-polish) · [Build from a screenshot](#single-reference) · [Fix the mobile layout](#single-mobile) · [Fill gaps in UI feedback](#single-states) · [First-time user walkthrough](#single-first-visit) · [Give text room to breathe](#single-spacing) · [Give color a clear role](#single-color) · [Redesign the hero section](#single-hero) · [Unify imagery and icons](#single-assets) · [Make motion explain change](#single-motion) · [Make dashboards scannable](#single-dashboard) · [Simplify a long form](#single-form) · [Critique a page design](#single-ui-review) |
 | [Refactor in small steps](#refactor) · [Turn project history into prompts](#prompt-lab) | [Add missing edge cases](#single-tests) · [Review the current diff](#single-review) · [Untangle a complex function](#single-refactor) · [Narrow the code search](#single-context) |
-| [Deploy a static site](#release) | [Prepare a chat handoff](#single-handoff) · [Write a tested README](#single-readme) · [Check release readiness](#single-release) · [Write clear release notes](#single-changelog) |
+| [Deploy a static site](#release) · [Make a GitHub project easy to try](#showcase) | [Prepare a chat handoff](#single-handoff) · [Write a tested README](#single-readme) · [Check release readiness](#single-release) · [Write clear release notes](#single-changelog) |
 
 <a name="all-workflows"></a>
 
@@ -775,6 +775,56 @@ Follow both paths and fix broken links. List the starting points, expected desti
 Start from each guide on desktop and at phone width with identical test data. Check the default language and old links. Make and correct a mistake, then switch languages mid-task and back. Inspect drafts, progress, and actual clipboard or export output. Distinguish missing translations from intentionally preserved user text.
 Check long headings, buttons, and messages for crowding, clipping, and blocked controls. Adjust wrapping, spacing, and layout while keeping text comfortably sized. Fix issues from this work and repeat the same checks.
 Use the existing test approach to catch a missing translation or state loss during switching. Report passed, failed, and untested cases. Give me a short way to repeat the key check myself.
+```
+
+[↑ Back to index](#index)
+
+<a name="showcase"></a>
+
+### [Make a GitHub project easy to try ↗](https://iphsiibl.github.io/vibecue/?lang=en#showcase)
+
+Help first-time visitors understand the project, find a starting point, and reproduce the result in your illustration.
+
+**Example task** · My tool turns a pasted spreadsheet into a Markdown table. Help GitHub visitors try it with a two-row reading list. Show Chinese by default and give English readers a direct route to the example.
+
+#### 1 · Find the first hurdle
+
+> Say who you want to reach and what they would try first. Include links to any open source projects you admire.
+
+```text
+Read just the repository description and first screen of the README as a new visitor. Say who you think this helps, what you expect to do, and where you would click first. Check the actual product and identify the mismatch most likely to lose a reader. If you lack access, ask for the repository link or opening section.
+If you can browse, link to two popular GitHub projects with similar audiences or use my references. Identify one way each makes it easier to get started and explain which fits here. Avoid copying their wording or treating stars as proof of impact. Skip this comparison if unavailable.
+Propose one verifiable benefit, a primary action, a safe sample, and its expected result. Leave files unchanged for now.
+```
+
+#### 2 · Offer a quick trial
+
+> Picture what readers should see after the first click. If there is no live demo, use an example already in the repository.
+
+```text
+Rewrite the repository introduction around the chosen trial. Use Chinese in README.md by default and link both ways to an English edition. Preserve existing filenames and working links. Lead with one purpose, one action, and one visible result. Move detailed setup and secondary options lower. Retain necessary prerequisites, licensing, and contribution notes.
+Give both editions the same short path. Include a copyable sample, where to paste it, what to click, and how to recognize success. Try it through the real entry point. Offer a local path if no live demo exists. Label unverified outcomes as expected and never invent URLs.
+Pass both entry points, the sample input, and the observed or expected output to the illustration step.
+```
+
+#### 3 · Illustrate the result
+
+> Show one change. For example, put two book entries on the left, the conversion in the middle, and the formatted table on the right.
+
+```text
+Use the README example to draw an original diagram of the input, action, and result. Check that each input maps to the right output. Use short labels and white space to highlight the change. Leave out unrelated controls. Label the image as an illustration so readers can distinguish it from a screenshot.
+Store editable SVG in the repository and embed it with relative paths in both READMEs. Localize any text inside the graphic. Write alt text in each language that explains the change even when the image fails to load. Use system fonts and avoid external assets.
+Preview at mobile and desktop reading widths. Check label size, clipping, and contrast on light and dark backgrounds. Fix visible issues, then list asset paths and any checks still needed.
+```
+
+#### 4 · Test the visitor journey
+
+> Imagine arriving from a shared repository link. Can you find the example, get the result, and see where to report a problem?
+
+```text
+Think like someone searching for this tool. Draft a short GitHub description, a few accurate topics, and a verified starting link. Keep only substantiated version, build, and usage claims. Suggest repository settings to update. Only change remote settings or promote the project externally with authorization.
+Start signed out in each language. Check language links, diagrams, and the trial link. Copy the sample, compare the result, and locate a working feedback channel without posting. For private or unpublished changes, use an authorized preview and state what it covers.
+Fix and recheck issues in the edited docs and diagrams. Deliver the ready-to-use description and links. Identify where visitors could succeed, where they got stuck, and what remains untested.
 ```
 
 [↑ Back to index](#index)

@@ -577,4 +577,42 @@ Use the existing test approach to catch a missing translation or state loss duri
       },
     ],
   },
+  {
+    id: 'showcase',
+    title: 'Make a GitHub project easy to try',
+    desc: 'Help first-time visitors understand the project, find a starting point, and reproduce the result in your illustration.',
+    category: '部署交付',
+    tags: ['GitHub', 'README diagrams', 'Open source discovery'],
+    example: 'My tool turns a pasted spreadsheet into a Markdown table. Help GitHub visitors try it with a two-row reading list. Show Chinese by default and give English readers a direct route to the example.',
+    steps: [
+      {
+        title: 'Find the first hurdle',
+        tip: 'Say who you want to reach and what they would try first. Include links to any open source projects you admire.',
+        prompt: `Read just the repository description and first screen of the README as a new visitor. Say who you think this helps, what you expect to do, and where you would click first. Check the actual product and identify the mismatch most likely to lose a reader. If you lack access, ask for the repository link or opening section.
+If you can browse, link to two popular GitHub projects with similar audiences or use my references. Identify one way each makes it easier to get started and explain which fits here. Avoid copying their wording or treating stars as proof of impact. Skip this comparison if unavailable.
+Propose one verifiable benefit, a primary action, a safe sample, and its expected result. Leave files unchanged for now.`,
+      },
+      {
+        title: 'Offer a quick trial',
+        tip: 'Picture what readers should see after the first click. If there is no live demo, use an example already in the repository.',
+        prompt: `Rewrite the repository introduction around the chosen trial. Use Chinese in README.md by default and link both ways to an English edition. Preserve existing filenames and working links. Lead with one purpose, one action, and one visible result. Move detailed setup and secondary options lower. Retain necessary prerequisites, licensing, and contribution notes.
+Give both editions the same short path. Include a copyable sample, where to paste it, what to click, and how to recognize success. Try it through the real entry point. Offer a local path if no live demo exists. Label unverified outcomes as expected and never invent URLs.
+Pass both entry points, the sample input, and the observed or expected output to the illustration step.`,
+      },
+      {
+        title: 'Illustrate the result',
+        tip: 'Show one change. For example, put two book entries on the left, the conversion in the middle, and the formatted table on the right.',
+        prompt: `Use the README example to draw an original diagram of the input, action, and result. Check that each input maps to the right output. Use short labels and white space to highlight the change. Leave out unrelated controls. Label the image as an illustration so readers can distinguish it from a screenshot.
+Store editable SVG in the repository and embed it with relative paths in both READMEs. Localize any text inside the graphic. Write alt text in each language that explains the change even when the image fails to load. Use system fonts and avoid external assets.
+Preview at mobile and desktop reading widths. Check label size, clipping, and contrast on light and dark backgrounds. Fix visible issues, then list asset paths and any checks still needed.`,
+      },
+      {
+        title: 'Test the visitor journey',
+        tip: 'Imagine arriving from a shared repository link. Can you find the example, get the result, and see where to report a problem?',
+        prompt: `Think like someone searching for this tool. Draft a short GitHub description, a few accurate topics, and a verified starting link. Keep only substantiated version, build, and usage claims. Suggest repository settings to update. Only change remote settings or promote the project externally with authorization.
+Start signed out in each language. Check language links, diagrams, and the trial link. Copy the sample, compare the result, and locate a working feedback channel without posting. For private or unpublished changes, use an authorized preview and state what it covers.
+Fix and recheck issues in the edited docs and diagrams. Deliver the ready-to-use description and links. Identify where visitors could succeed, where they got stuck, and what remains untested.`,
+      },
+    ],
+  },
 ]
