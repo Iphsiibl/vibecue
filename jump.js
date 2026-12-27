@@ -11,6 +11,8 @@ const situations = [
     ['prompt-lab', t('想把开发经验变成可复用的提示词', 'Turn project history into reusable prompts')],
   ]],
   [t('界面与文档', 'Design and documentation'), [
+    ['single-ui-minimal', t('网页太挤，想精简但保留所有功能', 'Simplify a busy page and keep every feature')],
+    ['single-readme-minimal', t('README 字太多，想让示例更好读', 'Make a dense README easier to scan')],
     ['polish', t('网页看起来像套了模板', 'My page looks generic')],
     ['single-first-visit', t('想让 AI 像新手一样试用并改进网站', 'I want AI to try my site as a newcomer and fix issues')],
     ['bilingual', t('想让网站和文档支持中英文', 'Add Chinese and English to the site and docs')],

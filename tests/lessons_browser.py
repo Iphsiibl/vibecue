@@ -53,7 +53,11 @@ def check_lessons(browser, base, width, height, english):
     loc('#search').fill('blurry screenshot' if english else '截图太糊')
     expect(loc('#suggest a').first).to_have_attribute('href', '#single-diagram')
     click('#clear')
-    for kind, entries in [('flows', FLOWS), ('singles', SINGLES)]:
+    searches = {
+        'single-readme-minimal': 'declutter my README' if english else 'README 太挤',
+        'single-ui-minimal': 'reduce visual clutter' if english else '减少视觉干扰',
+    }
+    for kind, entries in [('flows', FLOWS), ('singles', (*SINGLES, *searches))]:
         click(f'[data-kind="{kind}"]')
         for key in entries:
             card = loc(f'#results a[href="#{key}"]')
@@ -91,6 +95,17 @@ def check_lessons(browser, base, width, height, english):
 
             click('[data-action=close]')
             expect(page).to_have_url(url + '#library')
+
+            if key in searches:
+                loc('#search').fill(searches[key])
+                loc('#search').press('Enter')
+                expect(page).to_have_url(url + '#' + key)
+                click('[data-action=preview]')
+                assert loc('.full-preview').text_content() == result, key
+                click('#back-to-edit')
+                click('[data-action=close]')
+                expect(page).to_have_url(url + '#library')
+                click('#clear')
 
     assert not errors, errors
     page.close()

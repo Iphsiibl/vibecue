@@ -2,6 +2,8 @@ import { t } from './i18n.js'
 
 // Ordinary questions rarely include the exact name of a tool. Keep this index local.
 const entries = [
+  ['single-readme-minimal','精简 GitHub README','Simplify a GitHub README','精简readme|简化readme|极简readme|readme极简|readme排版|readme太挤|readme字太多|readme太长|readme太乱|readme太密|精简文档|示例编号|declutter my readme|declutter readme|simplify my readme|simplify readme|minimal readme|readme is too long|readme layout|crowded readme'],
+  ['single-ui-minimal','精简网页，保留原有功能','Simplify a page without losing features','极简|精简网页|简化界面|保留原有功能|保留功能|减少视觉干扰|减少干扰|减少分心|呼吸感|页面留白|页面太挤|网页太挤|太拥挤|界面拥挤|网页太乱|reduce visual clutter|declutter my page|declutter the ui|busy page|too busy|breathing room|more whitespace|minimalism|minimalist redesign|keep all features'],
   ['prompt-lab','从开发记录提炼提示词','Turn project history into prompts','项目复盘|回顾项目|回顾开发过程|从对话提炼|提炼提示词|提示词工厂|整理提示词库|沉淀提示词|项目经验|project retrospective|project history|prompt library|prompt factory|extract prompts'],
   ['roadmap','从用户痛点到分批交付','From user pain points to delivery','路线图|按计划做完|分批交付|分批实现|分批开发|一直做完|全部做完|roadmap|deliver in batches|finish the backlog|work through the list'],
   ['bilingual','网站与文档中英文适配','Localize a site and its docs','中英文|中英双语|双语|国际化|适配英文|加英文版|切换语言|翻译网站|i18n|localization|localisation|bilingual|language switch|add english|translate my site'],
@@ -51,8 +53,11 @@ export function suggestions(input) {
   const matches = phrase => /[\u3400-\u9fff]/.test(phrase)
     ? compact.includes(phrase.replaceAll(' ',''))
     : new RegExp('(?:^|[^a-z0-9])' + phrase.replaceAll('.','\\.') + '(?:$|[^a-z0-9])').test(query)
+  // Match the document and the problem even when a sentence separates them.
+  const denseReadme = matches('readme') && /极简|精简|简化|太多|太长|太密|密度|太挤|拥挤|呼吸感|declutter|simplify|minimal|too long|too much text|crowded|dense/.test(query)
   return index.map(({id,title,labels,aliases}) => {
-    const score = labels.includes(query) ? 5 : (aliases.includes(query) || aliases.includes(compact)) ? 4
+    const score = labels.includes(query) ? 5 : denseReadme && id === 'single-readme-minimal' ? 4
+      : (aliases.includes(query) || aliases.includes(compact)) ? 4
       : query.length > 1 && labels.some(name=>words.every(w=>name.includes(w))) ? 3
       : [...aliases,...labels].some(matches) ? 2 : 0
     return { id,title,score }

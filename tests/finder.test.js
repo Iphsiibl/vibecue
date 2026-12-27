@@ -15,6 +15,8 @@ test('common requests lead to actionable destinations across both languages', ()
     ['single-name','起名','name my project'], ['single-pain-points','头脑风暴','pain points'],
     ['single-diagram','截图太糊','blurry screenshot'], ['single-navigation','功能太多','navigation'],
     ['single-github-start','创建 GitHub 仓库','first push'],
+    ['single-readme-minimal','README 太挤','精简 README','README 感觉字太多了','帮我把 GitHub README 做成极简风格','declutter my README','crowded README','my README has too much text'],
+    ['single-ui-minimal','减少视觉干扰','网页太挤','增加页面的呼吸感','reduce visual clutter','more breathing room'],
   ]) {
     for (const q of queries) assert.equal(suggestions(q)[0]?.id,id,q)
   }
