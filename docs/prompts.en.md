@@ -6,10 +6,10 @@
 
 Pick a task below and use the copy button on its code block. Add your goal and constraints above the prompt before sending it to your coding assistant. For a workflow, verify each step before moving on. Open any title in the app to customize the prompt and save progress.
 
-| [Workflows](#all-workflows) · 13 | [Standalone prompts](#all-prompts) · 33 |
+| [Workflows](#all-workflows) · 14 | [Standalone prompts](#all-prompts) · 33 |
 | --- | --- |
 | [Build an MVP from scratch](#mvp) · [Prototype an interaction](#creative) | [Scope the first release](#single-mvp) · [Choose your tech stack](#single-stack) · [Design a lean data model](#single-model) · [Build a clickable prototype](#single-prototype) |
-| [Extend an existing app](#feature) · [Integrate an AI feature](#api) | [Define a feature request](#single-change) · [Trace an unfamiliar feature](#single-trace) · [Keep older data working](#single-migrate) · [Replace mocks with an API](#single-api) |
+| [Extend an existing app](#feature) · [Integrate an AI feature](#api) · [From user pain points to delivery](#roadmap) | [Define a feature request](#single-change) · [Trace an unfamiliar feature](#single-trace) · [Keep older data working](#single-migrate) · [Replace mocks with an API](#single-api) |
 | [Find and fix a bug](#debug) · [Fix a performance bottleneck](#performance) | [Pinpoint the root cause](#single-debug) · [Diagnose a sluggish page](#single-performance) · [Track down a race condition](#single-race) · [Debug a failing CI build](#single-ci) |
 | [Design a responsive page](#ui) · [Design a landing page](#web-design) · [Redesign an existing page](#ui-redesign) · [Unify a product’s UI](#ui-system) | [Polish the visual hierarchy](#single-polish) · [Build from a screenshot](#single-reference) · [Fix the mobile layout](#single-mobile) · [Fill gaps in UI feedback](#single-states) · [First-time user walkthrough](#single-first-visit) · [Give text room to breathe](#single-spacing) · [Give color a clear role](#single-color) · [Redesign the hero section](#single-hero) · [Unify imagery and icons](#single-assets) · [Make motion explain change](#single-motion) · [Make dashboards scannable](#single-dashboard) · [Simplify a long form](#single-form) · [Critique a page design](#single-ui-review) |
 | [Refactor in small steps](#refactor) · [Turn project history into prompts](#prompt-lab) | [Add missing edge cases](#single-tests) · [Review the current diff](#single-review) · [Untangle a complex function](#single-refactor) · [Narrow the code search](#single-context) |
@@ -675,6 +675,56 @@ Show a specific failure if found, revise only the lines that caused it, and chec
 Prepare the checked version for the target library. Improve an existing prompt with the same purpose where possible and preserve links and saved progress. Follow the current categories, naming, and format for new entries. If there is no library, deliver ready-to-save Markdown with instructions, an example, copyable text, and a counterexample.
 For multilingual projects, adapt examples, tips, and instructions in each language. Keep the same step order and limits on actions. Update the index and usage docs. Search in everyday words, fill the example, and check preview, clipboard text, and export. The task should appear once, without teaching notes or private information in the copied text.
 Report the actual location, how to use it, what passed, and any gaps. Commit, push, or publish only as authorized for this task. Permissions from previous conversations do not carry over.
+```
+
+[↑ Back to index](#index)
+
+<a name="roadmap"></a>
+
+### [From user pain points to delivery ↗](https://iphsiibl.github.io/vibecue/?lang=en#roadmap)
+
+Turn scattered feedback into a Markdown roadmap. Deliver changes in small batches and leave a clear place to resume in a new chat.
+
+**Example task** · Our family recipe site misses “aubergine” when I search for “eggplant”. Favorites also disappear on refresh. Fix both issues and keep existing favorites. Save menu sharing for later. Do not publish yet.
+
+#### 1 · Find where users get stuck
+
+> Share feedback with personal details removed, or describe where you gave up last time. You can try the task yourself before you have users.
+
+```text
+Review available feedback, this conversation, and any product you can try. If the purpose is unclear, ask only who wants to do what. Leave the code unchanged.
+Follow one task from the first action to a result and a return visit. Brainstorm where people might give up. Separate user quotes, behavior you reproduced, and hypotheses. Without feedback, propose a trial task. Never invent counts or frequency.
+Merge duplicate reports while keeping their sources and existing IDs. For each issue, record the trigger, obstacle, desired outcome, and cheapest useful check. Rank by impact on the main task and strength of evidence. Explain what deserves attention first.
+```
+
+#### 2 · Save a roadmap
+
+> Say what to tackle now and what to keep for later. In a new chat, share the issue list or the location of the roadmap.
+
+```text
+Use the issue list or current request to update the existing project roadmap. Create ROADMAP.md if none exists. If both inputs are missing, ask for one problem to solve. If you cannot write files, return Markdown I can save.
+Keep existing IDs, decisions, and completed work. Assign stable IDs to new items. Group them into this round, needs validation, and later. Record each problem, evidence, reason for priority, dependencies, status, and one repeatable acceptance check. Keep hypotheses out of the committed scope unless explicitly selected.
+Order this round by dependency in small batches that can be tried separately. At the top, record the starting ID, behavior to preserve, and next action. Account for every original request. Return the roadmap location and first batch IDs. Hold off on implementation.
+```
+
+#### 3 · Work through the batches
+
+> Open the project in your assistant and point it to the roadmap. This step edits the project within the current round.
+
+```text
+Read the roadmap or supplied batch list. Check actual changes and tests to resume work. If the project or scope is missing, ask only for its location or the relevant IDs. Preserve other edits. Skip work that has evidence and passes a recheck.
+Complete all feasible batches in this round in dependency order. Make routine, reversible decisions independently. For each batch, reproduce the issue, make a focused change, and check both the acceptance example and related existing behavior. Record the ID, observed result, and changed files. In Git projects, commit each passing batch separately following project conventions and note the commit ID.
+Investigate and retry failures. For a genuine blocker, record the cause and what would unblock it, then continue independent work. Stay within scope. Require authorization for destructive changes, costs, pushes, or publication. Report passed, blocked, and untested items by ID.
+```
+
+#### 4 · Verify and hand off
+
+> Retry the original task across all the changes. Without deployment permission, ask for local instructions you can follow.
+
+```text
+Check the project against this round’s roadmap IDs or delivery list. Ask for the list if the scope is missing. Use test data to repeat the original task across the changed features. Check recovery from a mistake and verify that existing records survive.
+Fix gaps within this round and retest. Mark anything you could not check as untested. Push or deploy only when the target is known, release checks pass, and the action is authorized. After deployment, repeat the task at the live URL. Report local checks, remote pushes, and live availability separately.
+Write results and evidence back to the roadmap and update usage instructions. End with a short handoff I can paste into a new chat. Include the file location, latest verified IDs, open issues, and next action. If this round is complete, say so and leave the next round for later.
 ```
 
 [↑ Back to index](#index)

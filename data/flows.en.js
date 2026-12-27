@@ -501,4 +501,42 @@ Report the actual location, how to use it, what passed, and any gaps. Commit, pu
       },
     ],
   },
+  {
+    id: 'roadmap',
+    title: 'From user pain points to delivery',
+    desc: 'Turn scattered feedback into a Markdown roadmap. Deliver changes in small batches and leave a clear place to resume in a new chat.',
+    category: '功能迭代',
+    tags: ['Brainstorming', 'Roadmap', 'Incremental delivery'],
+    example: 'Our family recipe site misses “aubergine” when I search for “eggplant”. Favorites also disappear on refresh. Fix both issues and keep existing favorites. Save menu sharing for later. Do not publish yet.',
+    steps: [
+      {
+        title: 'Find where users get stuck',
+        tip: 'Share feedback with personal details removed, or describe where you gave up last time. You can try the task yourself before you have users.',
+        prompt: `Review available feedback, this conversation, and any product you can try. If the purpose is unclear, ask only who wants to do what. Leave the code unchanged.
+Follow one task from the first action to a result and a return visit. Brainstorm where people might give up. Separate user quotes, behavior you reproduced, and hypotheses. Without feedback, propose a trial task. Never invent counts or frequency.
+Merge duplicate reports while keeping their sources and existing IDs. For each issue, record the trigger, obstacle, desired outcome, and cheapest useful check. Rank by impact on the main task and strength of evidence. Explain what deserves attention first.`,
+      },
+      {
+        title: 'Save a roadmap',
+        tip: 'Say what to tackle now and what to keep for later. In a new chat, share the issue list or the location of the roadmap.',
+        prompt: `Use the issue list or current request to update the existing project roadmap. Create ROADMAP.md if none exists. If both inputs are missing, ask for one problem to solve. If you cannot write files, return Markdown I can save.
+Keep existing IDs, decisions, and completed work. Assign stable IDs to new items. Group them into this round, needs validation, and later. Record each problem, evidence, reason for priority, dependencies, status, and one repeatable acceptance check. Keep hypotheses out of the committed scope unless explicitly selected.
+Order this round by dependency in small batches that can be tried separately. At the top, record the starting ID, behavior to preserve, and next action. Account for every original request. Return the roadmap location and first batch IDs. Hold off on implementation.`,
+      },
+      {
+        title: 'Work through the batches',
+        tip: 'Open the project in your assistant and point it to the roadmap. This step edits the project within the current round.',
+        prompt: `Read the roadmap or supplied batch list. Check actual changes and tests to resume work. If the project or scope is missing, ask only for its location or the relevant IDs. Preserve other edits. Skip work that has evidence and passes a recheck.
+Complete all feasible batches in this round in dependency order. Make routine, reversible decisions independently. For each batch, reproduce the issue, make a focused change, and check both the acceptance example and related existing behavior. Record the ID, observed result, and changed files. In Git projects, commit each passing batch separately following project conventions and note the commit ID.
+Investigate and retry failures. For a genuine blocker, record the cause and what would unblock it, then continue independent work. Stay within scope. Require authorization for destructive changes, costs, pushes, or publication. Report passed, blocked, and untested items by ID.`,
+      },
+      {
+        title: 'Verify and hand off',
+        tip: 'Retry the original task across all the changes. Without deployment permission, ask for local instructions you can follow.',
+        prompt: `Check the project against this round’s roadmap IDs or delivery list. Ask for the list if the scope is missing. Use test data to repeat the original task across the changed features. Check recovery from a mistake and verify that existing records survive.
+Fix gaps within this round and retest. Mark anything you could not check as untested. Push or deploy only when the target is known, release checks pass, and the action is authorized. After deployment, repeat the task at the live URL. Report local checks, remote pushes, and live availability separately.
+Write results and evidence back to the roadmap and update usage instructions. End with a short handoff I can paste into a new chat. Include the file location, latest verified IDs, open issues, and next action. If this round is complete, say so and leave the next round for later.`,
+      },
+    ],
+  },
 ]
