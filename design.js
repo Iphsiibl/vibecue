@@ -6,6 +6,12 @@ import { newRound } from './library.js'
 import { designBrief, designDefaults, directions, focusAreas, modes, pages, readDesign } from './design-brief.js'
 
 const key = 'vibecue.design.v1'
+const taskPrompts = {
+  improve: t('哪个页面不好用？你希望用户更容易完成什么？', 'Which page feels difficult to use? What should be easier?'),
+  create: t('要做什么网页？访客来这里想做什么？', 'What are you building? What should visitors be able to do?'),
+  review: t('想评审哪个页面？用户需要在这里完成什么？', 'Which page should we review, and what is the user trying to do?'),
+  refine: t('上一版还有哪里需要调整？', 'What still needs work in the last version?'),
+}
 const examples = {
   improve: t('提示词弹窗里的字挤成一片，读到一半就找不到上一步。希望用户一眼看懂每段在讲什么，复制时不用来回滚动。', 'My prompt dialog feels cramped. Readers lose their place. Make each instruction easy to scan and keep the copy action within reach.'),
   create: t('为周末木工体验课做一个官网。第一次来的人要看懂能做出什么、需要多久，并找到可预约的时间。', 'Build a site for weekend woodworking classes. Help first-time visitors see what they can make, how long it takes, and when they can book.'),
@@ -67,9 +73,9 @@ export function showDesigner() {
   })
   root.innerHTML = `
     <header class="design-title">
-      <div><h1>${t('前端设计助手','Frontend design studio')}</h1>
-      <p>${t('选一个视觉方向，说说哪里不满意，生成一段可以直接交给 Agent 的提示词。','Choose a look and describe what needs work. Get a prompt you can give your coding agent.')}</p></div>
-      <a href="https://github.com/Iphsiibl/vibecue/blob/main/docs/frontend${english ? '.en' : ''}.md" target="_blank" rel="noopener noreferrer">${icon('book',17)}${t('看改写示例','See examples')}${icon('upRight',14)}</a>
+      <h1>${t('前端设计助手','Frontend design studio')}</h1>
+      <a href="https://github.com/Iphsiibl/vibecue/blob/main/docs/frontend${english ? '.en' : ''}.md" target="_blank" rel="noopener noreferrer">${t('看改写示例','See examples')}${icon('upRight',14)}</a>
+      <p>${t('写下页面目标，选择风格，再把提示词发给 AI 编程助手。','Describe the page, choose a style, then send the prompt to your coding assistant.')}</p>
     </header>
     <div class="design-columns">
       <div class="design-options">
@@ -77,38 +83,38 @@ export function showDesigner() {
           <div class="design-modes" role="group" aria-label="${t('本轮操作','Design task')}">
             ${Object.entries(modes).map(([id,label])=>`<button data-mode="${id}">${label}</button>`).join('')}
           </div>
-          <label class="design-select">${icon('layout',17)}
+          <label class="design-select">
             <select aria-label="${t('页面类型','Page type')}" id="design-page">${Object.entries(pages).map(([id,[name]])=>
               `<option value="${id}">${id==='general' ? t('页面类型 · 自动','Page type · Auto') : name}</option>`).join('')}</select>${icon('down',15)}
           </label>
         </div>
-        <div class="design-label">
-          <h2>${t('视觉方向','Visual direction')}</h2>
-          <button data-style="auto" class="design-auto"></button>
-        </div>
-        <div class="direction-grid">
-          ${Object.entries(directions).map(([id,[name,rule]])=>`
-            <button class="direction" data-style="${id}" title="${rule}">
-              <span aria-hidden="true" class="sample ${id}">${visuals[id]}</span>
-              <span class="direction-name">${name}<span class="pick">${icon('check',13)}</span></span>
-            </button>`).join('')}
-        </div>
-        <div class="design-label"><h2>${t('想改善什么？','What needs attention?')}</h2><small>${t('可多选','Choose any')}</small></div>
-        <div class="design-focus">${Object.entries(focusAreas).map(([id,[name]])=>
-          `<button data-focus="${id}">${icon('plus',14)}${name}</button>`).join('')}</div>
         <div class="design-label"><label for="design-task">${t('页面与目标','Page and goal')}</label>
           <button class="try-example">${t('填入示例','Try example')}</button></div>
         <textarea rows="3" id="design-task"></textarea>
+        <div class="design-label">
+          <h2 id="direction-heading">${t('视觉方向','Visual direction')}</h2>
+          <button data-style="auto" class="design-auto">${icon('check',15)}<span></span></button>
+        </div>
+        <div class="direction-grid" role="group" aria-labelledby="direction-heading">
+          ${Object.entries(directions).map(([id,[name,rule]])=>`
+            <button class="direction" data-style="${id}" title="${rule}">
+              <span aria-hidden="true" class="sample ${id}">${visuals[id]}</span>
+              <span class="direction-name">${name}${icon('check',14)}</span>
+            </button>`).join('')}
+        </div>
+        <div class="design-label"><h2 id="focus-heading">${t('想改善什么？','What needs attention?')}</h2><small>${t('可多选','Choose any')}</small></div>
+        <div class="design-focus" role="group" aria-labelledby="focus-heading">${Object.entries(focusAreas).map(([id,[name]])=>
+          `<button data-focus="${id}">${icon('check',16)}${name}</button>`).join('')}</div>
         <div class="design-label"><label for="design-keep">${t('必须保留的内容','What must stay the same')}</label><small>${t('选填','Optional')}</small></div>
         <textarea rows="2" id="design-keep" placeholder="${t('例如保留品牌色、现有组件和结算流程。','For example, keep brand colors, shared components, and checkout behavior.')}" ></textarea>
         ${presetPicker('design-preset', form.preset)}
         <div class="design-quick">
-          <button class="outline" data-preview>${t('查看预览','Preview')}${icon('down',15)}</button>
+          <button data-preview>${t('查看预览','Preview')}${icon('down',15)}</button>
           <button class="primary" data-quick-copy>${icon('copy',17)}${t('复制提示词','Copy prompt')}</button>
         </div>
       </div>
       <section class="design-output" aria-labelledby="design-preview">
-        <header><h2 id="design-preview">${icon('terminal',20)}${t('提示词预览','Prompt preview')}</h2>
+        <header><h2 id="design-preview">${t('提示词预览','Prompt preview')}</h2>
           <button class="design-reset">${t('重置','Reset')}</button>
         </header>
         <div class="design-body" tabindex="0" role="region" aria-labelledby="design-preview"></div>
@@ -134,16 +140,13 @@ export function showDesigner() {
   }
   function update(rule) {
     brief = designBrief(form, data.preset)
-    task.placeholder = examples[form.mode]
-    const auto = form.mode === 'create' ? t('由 Agent 选择','Let the agent choose') : t('保留原风格','Keep current style')
-    $('.design-auto').innerHTML = icon(form.style === 'auto' ? 'check' : 'magic', 15) + auto
+    task.placeholder = taskPrompts[form.mode]
+    const auto = form.mode === 'create' ? t('让 AI 选择','Let AI choose') : t('保留原风格','Keep current style')
+    $('.design-auto span').textContent = auto
     $('.try-example').hidden = !!form.task
     press('mode', id => form.mode === id)
     press('style', id => form.style === id)
     press('focus', id => form.focus.includes(id))
-    for (const btn of root.querySelectorAll('[data-focus]')) {
-      btn.querySelector('svg').outerHTML = icon(btn.getAttribute('aria-pressed') === 'true' ? 'check' : 'plus',14)
-    }
     preview.innerHTML = brief.text.split(/\n+/).map(line=>`<p>${esc(line)}</p>`).join('')
     // Show the selected instruction without moving the form or scrolling the mobile page.
     if (rule && preview.scrollHeight > preview.clientHeight) {
@@ -154,8 +157,8 @@ export function showDesigner() {
       }
     }
     $('.design-hint').textContent = form.mode === 'create'
-      ? t('有品牌素材时，请和提示词一起发给 Agent。','Send brand assets to your agent alongside the prompt.')
-      : t('请把当前页面的截图或路径一起发给 Agent。','Send a screenshot or page path with the prompt.')
+      ? t('有品牌素材的话，也一并发给 AI。','Include brand assets if you have them.')
+      : t('发送时请附上页面截图或路径。','Include a screenshot or page path.')
     $('.design-next').innerHTML = (form.mode === 'review'
       ? t('根据反馈继续精修','Refine after review')
       : t('带入分步工作流','Use in a workflow')) + icon('arrow',16)
