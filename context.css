@@ -1,22 +1,10 @@
-/* Navigation groups for the larger toolkit. Keep the first four illustrations prominent. */
-#toolkit .kit-intro { margin: 46px 0 28px }
-.kit-filters, .ctx-modes, .ctx-files { display: flex; gap: 10px; flex-wrap: wrap }
-.kit-filters { margin-bottom: 28px }
-.kit-filters button, .ctx-modes button {
-  padding: 7px 15px; color: #565a65; border-radius: 22px; border: 1px solid #e0e2e7; font-size: 14px;
+.ctx-modes, .ctx-files { display: flex; gap: 10px; flex-wrap: wrap }
+.ctx-modes button {
+  padding: 8px 14px; color: var(--muted); border-radius: 8px; border: 1px solid var(--line); font-size: 14px;
 }
-.kit-filters button:hover, .ctx-modes button:hover { border-color: #b9bcc6 }
-.kit-filters [aria-pressed=true] { color: white; background: var(--ink); border-color: var(--ink) }
-.kit-filters small { opacity: .85; font-size: 12px }
+.ctx-modes button:hover { border-color: #b9bcc6 }
 .kit-section { margin-top: 44px }
-.kit-section h2 { font-size: 22px; margin-bottom: 16px }
-.kit-section .kit-grid { gap: 16px 24px }
-.kit-row { display: flex; gap: 18px; padding: 23px; align-items: center; border: 1px solid var(--line); border-radius: 16px }
-.kit-row:hover { border-color: #c7ccd4; background: #fdfdfd }
-.kit-row h3 { font-weight: 640; font-size: 18px }
-.kit-row p { font-size: 14px; line-height: 1.75; margin-top: 4px; color: var(--muted) }
-.kit-row > svg { margin-left: auto; color: var(--muted) }
-.kit-row:hover > svg { color: var(--accent) }
+.kit-section h2 { font-size: 20px; margin-bottom: 16px }
 .kit-selects { display: flex; gap: 16px; margin: 0 0 26px }
 .kit-options + .kit-selects { margin-top: 26px }
 .ctx-select, .ctx-field { display: block; font-size: 15px; font-weight: 600; min-width: 0; flex: 1 }
@@ -39,7 +27,7 @@
 .ctx-form .kit-head button:not(#ctx-reset), .ctx-link { color: var(--strong) }
 .ctx-form .kit-head + .kit-head { margin-top: 19px }
 .ctx-form .kit-head + .kit-head h2 { font-size: 15px }
-.ctx-modes [aria-pressed=true] { color: #b83d12; background: var(--soft); border-color: #ffb392 }
+.ctx-modes [aria-pressed=true] { color: #b83d12; border-color: var(--accent) }
 .ctx-dials { display: grid; gap: 16px; border-block: 1px solid var(--line); margin: 26px 0; padding: 22px 0 }
 .ctx-dials label { display: grid; grid-template-columns: 7em 1fr 8em; align-items: center; gap: 12px; font-size: 14px }
 .ctx-dials span { text-align: right; color: var(--muted) }
@@ -48,24 +36,16 @@
 .ctx-box input { width: 17px; height: 17px }
 .ctx-link { display: inline-flex; gap: 8px; align-items: center; margin-top: 13px; font-size: 14px }
 @media (max-width: 920px) {
-  .kit-row { gap: 12px; padding: 18px }
-  .kit-section .kit-grid { gap: 14px }
   .ctx-dials label { grid-template-columns: 5.6em 1fr 6.5em; gap: 6px; font-size: 13px }
   .kit-selects { flex-direction: column }
 }
 @media (max-width: 740px) {
-  #toolkit .kit-intro { margin: 30px 0 20px }
-  .kit-filters { gap: 8px; margin-bottom: 22px }
-  .kit-filters button, .ctx-modes button { padding: 7px 12px; font-size: 13px }
+  .ctx-modes button { padding: 10px 12px; font-size: 13px }
   .kit-section { margin-top: 30px }
   .kit-section h2 { font-size: 19px; margin-bottom: 12px }
-  .kit-row h3 { font-size: 16px }
-  .kit-row p { font-size: 13px }
   .ctx-dials input { height: 28px }
-  .ctx-form .kit-head { flex-wrap: wrap }
+  .ctx-select select, #ctx-view { font-size: 16px }
 }
 @media (max-width: 360px) {
-  .kit-row .badge { width: 32px; height: 32px; border-radius: 9px }
-  .kit-row { padding: 14px; gap: 10px }
   .ctx-dials label { grid-template-columns: 5em 1fr 5em }
 }

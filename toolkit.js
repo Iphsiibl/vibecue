@@ -22,43 +22,30 @@ const tools = {
     title: t('AI 卡死急救箱', 'AI rescue kit'),
     summary: t('反复修不好？换一种排查思路，找到能验证的下一步。', 'Stuck in a loop? Give your agent a different way to diagnose the problem.'),
     heading: t('卡在哪一步？', 'Where are you stuck?'),
-    action: t('开始排查', 'Get unstuck'),
     ...rescue,
   },
   enhance: {
     title: t('提示词增强器', 'Prompt enhancer'),
     summary: t('从一句原始需求出发，补充目标、执行方式和验收条件。', 'Turn a rough request into clear goals, steps, and acceptance checks.'),
     heading: t('想加强哪些方面？', 'What should be clearer?'),
-    action: t('增强提示词', 'Improve a prompt'),
     ...enhance,
   },
   scope: {
     title: t('精准修改助手', 'Precision edits'),
     summary: t('写清这次改哪里、哪些地方不能动，以及如何复查。', 'Define what can change, what must stay intact, and how to verify both.'),
     heading: t('给本次修改划定边界', 'Set the limits for this change'),
-    action: t('限定修改范围', 'Set edit limits'),
     ...scope,
   },
   presets: {
     title: t('Agent 行为预设', 'Agent presets'),
     summary: t('选好喜欢的协作方式，下一次就不用重复交代。', 'Choose how your agent should work and reuse that preference across tasks.'),
     heading: t('希望 Agent 怎么配合？', 'How should your agent work?'),
-    action: t('选择预设', 'Choose a preset'),
     choices: presets,
   },
   interview, decision, team, polish, audit, acceptance, checkpoint, deploy,
-  memory: {
-    title: t('项目长期记忆','Project memory'),
-    summary: t('整理决定、验证和下一步，生成交接记录与项目文档。','Save decisions, checks and next steps as a handoff or project file.'),
-  },
-  tokens: {
-    title: t('Token 优化中心','Token optimizer'),
-    summary: t('控制上下文与回复篇幅，合并重复日志。','Control context and reply length, and fold repeated logs.'),
-  },
-  cost: {
-    title: t('开发成本规划','Cost planner'),
-    summary: t('估算一次性开销和三种用量下的月费，检查预算。','Estimate upfront and monthly costs against your budget.'),
-  },
+  memory: { title: t('项目长期记忆','Project memory') },
+  tokens: { title: t('Token 优化中心','Token optimizer') },
+  cost: { title: t('开发成本规划','Cost planner') },
 }
 
 const groups = [
@@ -67,9 +54,22 @@ const groups = [
   [t('协作与记忆','Collaboration'), ['memory','tokens','team','checkpoint']],
   [t('检查与交付','Quality & release'), ['audit','acceptance','deploy']],
 ]
-const symbols = {
-  interview:'bulb', decision:'steps', polish:'magic', cost:'gauge', memory:'book', tokens:'terminal',
-  team:'flow', checkpoint:'save', audit:'search', acceptance:'check', deploy:'rocket',
+const hints = {
+  rescue: t('反复修不好时，换个排查思路','Try a new approach when fixes keep failing.'),
+  enhance: t('把一句需求写成可执行的提示词','Turn a rough idea into a clear prompt.'),
+  scope: t('限定改动范围，保护已有功能','Limit edits and protect existing features.'),
+  presets: t('保存你喜欢的协作方式','Save how you want your agent to work.'),
+  interview: t('用几个问题明确首版要做什么','Define the first release in a few questions.'),
+  decision: t('看懂技术方案，比较利弊','Compare technical options in plain language.'),
+  polish: t('找出页面里显得千篇一律的地方','Spot and refine generic design choices.'),
+  cost: t('估算启动成本和每月开销','Estimate setup costs and monthly bills.'),
+  memory: t('让新对话接上之前的进度','Pick up where you left off in a new chat.'),
+  tokens: t('精简对话和日志，控制回复长度','Trim logs and set a reply length.'),
+  team: t('分配并行任务，避免重复改动','Divide work and avoid conflicting edits.'),
+  checkpoint: t('保存当前进度，留好回退点','Save progress before trying a change.'),
+  audit: t('找出项目中最该先解决的问题','Find the most important issues to fix.'),
+  acceptance: t('按用户的操作步骤验收功能','Test a feature as a user would.'),
+  deploy: t('选择部署平台，排查上线问题','Choose a host and troubleshoot releases.'),
 }
 
 const title = t('开发工具箱', 'Coding toolkit')
@@ -115,27 +115,24 @@ export function clearTools() {
 }
 
 function landing() {
-  return `<header class="kit-intro"><div><h1>${title}</h1>
-      <p>${t('从眼前的问题开始，生成一段可以直接交给编程助手的提示词。', 'Start with the problem at hand. Get a prompt you can give your coding agent.')}</p></div>
-      <a href="https://github.com/Iphsiibl/vibecue/blob/main/docs/tools${english ? '.en' : ''}.md" target="_blank" rel="noopener noreferrer">${icon('book',17)}${t('看使用示例', 'View examples')}${icon('upRight',14)}</a></header>
+  let number = 0
+  return `<header class="kit-intro"><h1>${title}</h1>
+      <a href="https://github.com/Iphsiibl/vibecue/blob/main/docs/tools${english ? '.en' : ''}.md" target="_blank" rel="noopener noreferrer">${t('使用示例', 'Examples')}${icon('upRight',14)}</a></header>
     <div class="kit-filters" role="group" aria-label="${t('按任务筛选','Filter by task')}">
       <button data-group="all" aria-pressed="true">${t('全部工具','All tools')}<small>${Object.keys(tools).length}</small></button>
       ${groups.map(([name],i)=>`<button data-group="${i}" aria-pressed="false">${name}</button>`).join('')}
     </div>
-    <div class="kit-grid" data-section="0">${groups[0][1].map(id => {
-      const tool = tools[id]
-      return `
-      <a class="kit-link" href="#${id}">
-        <div><h2>${tool.title}</h2><p>${tool.summary}</p>
-          <span>${tool.action}${icon('arrow',17)}</span></div>
-        <img src="assets/tools/${id}.svg" alt="" width="160" height="144">
-      </a>`}).join('')}</div>
-    ${groups.slice(1).map(([name,ids],i)=>`<section class="kit-section" data-section="${i + 1}">
-      <h2>${name}</h2><div class="kit-grid">${ids.map(id=>`
-        <a href="#${id}" class="kit-row"><span class="badge ${['purple','blue','green'][i]}">${icon(symbols[id],21)}</span>
-          <div><h3>${tools[id].title}</h3><p>${tools[id].summary}</p></div>${icon('arrow',17)}
-        </a>`).join('')}</div>
-    </section>`).join('')}
+    <div class="kit-directory">${groups.map(([name,ids],i)=>`
+      <section data-section="${i}">
+        <h2>${name}</h2>
+        ${ids.map(id=>`
+          <a href="#${id}" class="kit-row">
+            <span aria-hidden="true">${String(++number).padStart(2,'0')}</span>
+            <div><h3>${tools[id].title}</h3><p>${hints[id]}</p></div>
+            ${icon('arrow',16)}
+          </a>`).join('')}
+      </section>`).join('')}
+    </div>
     <p class="kit-info">${t('提示词在本地生成。任务只保留在当前标签页，请先移除日志中的敏感信息。', 'Prompts are built locally. Drafts stay in this tab. Remove sensitive details from logs before pasting.')}</p>`
 }
 
