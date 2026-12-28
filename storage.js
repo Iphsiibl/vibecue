@@ -1,6 +1,7 @@
 import { t } from './i18n.js'
 import { findItem, newRound } from './library.js'
 import { isPreset } from './data/presets.js'
+import { readBug, canAccept } from './bug-state.js'
 
 const key = 'vibecue.local.v1'
 const empty = () => ({ version: 2, saved: [], recent: [], view: 'list', work: {}, generation: 0, preset: '', records: [] })
@@ -8,7 +9,8 @@ const empty = () => ({ version: 2, saved: [], recent: [], view: 'list', work: {}
 function canResume(round, step) {
   const steps = findItem(round.template)?.steps
   if (!Number.isInteger(step) || !steps?.[step] || round.done.length >= steps.length) return false
-  return round.done.length || round.task.trim() || round.notes.trim() ||
+  return round.done.length || round.task.trim() || round.notes.trim() || round.bug?.answers.length ||
+    round.bug?.review || round.bug?.draft.answer.trim() || round.bug?.checks.some(c=>c.actual.trim()) ||
     [round.handoffs, round.edits, round.editsEn].some(fields =>
       Object.values(fields ?? {}).some(text => typeof text === 'string' && text.trim()))
 }
@@ -53,7 +55,19 @@ function read(raw) {
         typeof round.task === 'string' && typeof round.notes === 'string' &&
         Array.isArray(round.done) && Number.isInteger(round.index) && round.index >= 0 &&
         round.index <= (item.steps?.length ?? 0) && round.edits && round.handoffs
-    })) data.work[id] = project
+    })) {
+      for (const round of project.rounds) {
+        if (round.template !== 'debug') continue
+        if (round.bug) round.bug = readBug(round.bug)
+        // Earlier versions recorded step progress only. Preserve the first three
+        // steps and make the missing verification visible when the round reopens.
+        if ((round.done.includes(3) || round.index === 4) && !canAccept(round)) {
+          round.done = round.done.filter(n => n !== 3)
+          if (round.index === 4) round.index = 3
+        }
+      }
+      data.work[id] = project
+    }
   }
   // Older versions stored visit order only. Freeze that estimate before the next visit.
   if (!value.version) {

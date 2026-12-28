@@ -9,6 +9,7 @@ import { setupJump, refreshJump } from './jump.js'
 import { isTaskQuery, suggestions } from './finder.js'
 import { caseButton, showPicks, startRequest } from './discovery.js'
 import { openCase } from './case-view.js'
+import { verdict } from './bug-state.js'
 
 setupLanguage()
 setupJump()
@@ -39,7 +40,13 @@ function card(item, index) {
   const round = project?.rounds[project.active]
   const count = round?.done.length
   const total = round ? findItem(round.template).steps?.length : item.steps?.length
-  const progress = count ? (count === total ? t('已完成', 'Completed') : t(`已完成 ${count}/${total}`, `${count}/${total} done`)) : ''
+  let progress = count ? (count === total ? t('已完成', 'Completed') : t(`已完成 ${count}/${total}`, `${count}/${total} done`)) : ''
+  if (round?.template === 'debug') {
+    const status = verdict(round.bug?.checks)
+    if (status === 'fail') progress = t('验收失败','Check failed')
+    else if (status === 'pass') progress = t('已验收','Verified')
+    else if (count === total - 1 || round.bug?.checks.length) progress = t('待验收','Needs review')
+  }
   // Give short Chinese descriptions a natural break at the comma on narrow screens.
   const description = english ? item.desc : `<span>${item.desc.replaceAll('，', '，</span><span>')}</span>`
   return `<article class="card${item.steps ? ' flow-card' : ''}">

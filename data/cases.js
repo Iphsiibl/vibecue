@@ -63,9 +63,9 @@ export const cases = {
         '给 17 加星，记录 42 的状态。再把 42 临时改成另一个书名作对照。',
         '跟踪点击时传入的编号、保存的值和显示星标的条件，找出第一个混淆两本书的位置。',
         '先写出旧代码会失败的同名用例。若证实按书名判断，就在出错处改用唯一编号。',
-        '分别收藏、取消和刷新，再用不同书名复查原有行为。',
+        '只收藏 17，交换顺序再刷新，检查星标是否跟着编号走。再试取消收藏和搜索。',
       ],
-      check: '只给 17 加星并刷新，42 应保持未选。再给 42 加星，取消 17 后应只剩 42 亮着。',
+      check: '只给 17 加星，换序和刷新后仍应只有 17 亮着。再给 42 加星，取消 17 后应只剩 42 亮着。',
     },
     en: {
       title: 'Two copies of the same book',
@@ -75,9 +75,9 @@ export const cases = {
         'Star 17 and note what happens to 42. Repeat with a different title for 42 as a control.',
         'Trace the clicked ID, the stored value and the display rule to find the first point where the copies become indistinguishable.',
         'Write a failing duplicate-title test. If a title comparison is the cause, use the unique ID at that point.',
-        'Retry starring, unstarring and refreshing. Recheck the different-title case.',
+        'Star 17, swap the books and reload. Check the star follows the ID, then try unstarring and searching.',
       ],
-      check: 'Star only 17 and refresh. Copy 42 should stay unstarred. Star 42 and unstar 17. Only 42 should remain starred.',
+      check: 'Star only 17, reorder and reload. Only 17 should be starred. Star 42 and unstar 17. Only 42 should remain starred.',
     },
   },
   ui: {

@@ -8,7 +8,7 @@ let timer
 const toast = $('#toast')
 export function notify(message) {
   // Keep feedback within the topmost modal's top layer.
-  const owner = document.querySelector('#utility[open]') || document.querySelector('#panel[open]') || document.body
+  const owner = document.querySelector('#utility[open]') || document.querySelector('#case-view[open], #panel[open]') || document.body
   owner.append(toast)
   toast.textContent = message
   toast.hidden = false

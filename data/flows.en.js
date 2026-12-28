@@ -87,7 +87,7 @@ Deliver a short acceptance report with passed, failed, and skipped checks. Turn 
   {
     id: 'debug',
     title: 'Find and fix a bug',
-    desc: 'Retrace your steps to find the cause, fix the bug, and test it again.',
+    desc: 'Narrow down symptoms, review the evidence in an AI reply, and check the fix yourself.',
     category: '调试修复',
     tags: ['Debugging', 'Root cause', 'Regression tests'],
     example: 'On a slow network, tapping Save twice quickly creates duplicate entries. A single action should create just one record.',
