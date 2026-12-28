@@ -36,8 +36,9 @@ function card(item, index) {
   const progress = count ? (count === total ? t('已完成', 'Completed') : t(`继续 · ${count}/${total}`, `Resume · ${count}/${total}`)) : ''
   // Give short Chinese descriptions a natural break at the comma on narrow screens.
   const description = english ? item.desc : `<span>${item.desc.replaceAll('，', '，</span><span>')}</span>`
-  return `<article class="card">
+  return `<article class="card${item.steps ? ' flow-card' : ''}">
     <span class="number" aria-hidden="true">${String(index + 1).padStart(2,'0')}</span>
+    ${item.steps ? `<img class="flow-art" src="assets/flows/${item.id}.svg" width="144" height="108" alt="">` : ''}
     <div class="summary">
       <h2><a href="#${item.id}">${item.title}</a></h2>
       <p>${description}</p>

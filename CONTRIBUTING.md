@@ -24,6 +24,8 @@ python -m http.server 5173 --bind 127.0.0.1
 
 3. **写一个能验证的例子。** 用 `example` 示范任务，用 `tip` 说明何时使用，在 `prompt` 里写清动作和可检查的结果。独立提示词直接写在条目中。工作流在 `steps` 中为每一步填写 `title`、`tip` 和 `prompt`，说明下一步要用到的结果。
 
+4. **给新工作流配图。** 将插画保存为 `assets/flows/<id>.svg`，使用 `viewBox="0 0 144 108"`。中英文共用一张图。可以参考[定位 Bug 的插画](assets/flows/debug.svg)，用一两个物件表现任务。
+
 <details>
 <summary>其他源码位置</summary>
 
@@ -93,6 +95,8 @@ Open the local site in [English](http://127.0.0.1:5173/?lang=en) or [Simplified 
 2. **Match both languages.** Add entries at the same position, sharing an `id` and a Chinese `category` key. Match the fields, tag count, and step order. Use lowercase letters, numbers, and hyphens for new IDs, such as `single-handoff`. Keep existing IDs, entry types, and step order stable to preserve links, bookmarks, and progress.
 
 3. **Give a testable example.** Use `example` for a realistic task, `tip` for when to use it, and `prompt` for the action and a result readers can check. Put these directly on a standalone entry. For workflows, give each item in `steps` a `title`, `tip`, and `prompt`. Specify what the next step will need.
+
+4. **Illustrate new workflows.** Save one illustration for both languages at `assets/flows/<id>.svg` with `viewBox="0 0 144 108"`. Use one or two objects to show the task, as in the [debugging illustration](assets/flows/debug.svg).
 
 <details>
 <summary>Other source files</summary>

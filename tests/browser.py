@@ -11,6 +11,11 @@ BASE = os.environ.get('VIBECUE_URL')
 CHANNEL = os.environ.get('BROWSER_CHANNEL', 'msedge' if os.name == 'nt' else 'chromium')
 
 
+class TestServer(ThreadingHTTPServer):
+    # Accept parallel requests for the catalog modules and workflow illustrations.
+    request_queue_size = 64
+
+
 class LocalSite(SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT), **kwargs)
@@ -41,6 +46,14 @@ def check_page(browser, base, width=1366, height=820, english=False):
     def copied():
         return page.evaluate('window.copied')
 
+    def check_workflow_art():
+        assert loc('.card').evaluate_all("""cards => cards.length > 0 && cards.every(card => {
+            const img = card.querySelector('.flow-art')
+            const id = card.querySelector('h2 a').hash.slice(1)
+            return img && img.naturalWidth > 0 && img.clientWidth > 0 &&
+                img.getAttribute('src') === 'assets/flows/' + id + '.svg'
+        })""")
+
     def fits():
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
         for el in loc('dialog[open], .panel-foot, .work-area, .panel-top').all():
@@ -53,6 +66,7 @@ def check_page(browser, base, width=1366, height=820, english=False):
     assert loc('.factory').evaluate('img => img.naturalWidth > 0')
     expect(loc('#results')).to_have_class('results list')
     expect(loc('.card .number').first).to_have_text('01')
+    check_workflow_art()
     expect(loc('#filter-panel')).to_be_hidden()
     loc('#search').fill('MVP')
     click('#filter-toggle')
@@ -72,6 +86,7 @@ def check_page(browser, base, width=1366, height=820, english=False):
     expect(loc('#sort')).to_have_value('default')
     page.reload(wait_until='networkidle')
     expect(loc('#results')).to_have_class('results grid')
+    check_workflow_art()
     click('#filter-toggle')
     click('[data-view=list]')
     click('#filter-toggle')
@@ -164,6 +179,7 @@ def check_page(browser, base, width=1366, height=820, english=False):
     close()
     click('[data-kind=singles]')
     expect(loc('.card')).to_have_count(43)
+    expect(loc('.card .flow-art')).to_have_count(0)
     click('[href="#single-mvp"]')
     fits()
     loc('#task').fill('私有草稿')
@@ -419,7 +435,7 @@ def check_design(browser, base, width, height, english):
 
 if __name__ == '__main__':
     if not BASE:
-        server = ThreadingHTTPServer(('127.0.0.1',0), LocalSite)
+        server = TestServer(('127.0.0.1',0), LocalSite)
         threading.Thread(target=server.serve_forever,daemon=True).start()
         BASE = f'http://127.0.0.1:{server.server_port}/'
     with sync_playwright() as pw:

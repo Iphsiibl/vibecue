@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { flows } from '../data/flows.js'
 import { singles } from '../data/singles.js'
@@ -17,6 +18,13 @@ test('所有条目使用可直接放入链接的唯一标识', () => {
     assert.match(id, /^[a-z0-9]+(?:-[a-z0-9]+)*$/, `${title} 的 id 无效`)
     assert.ok(!seen.has(id), `重复 id：${id}`)
     seen.add(id)
+  }
+})
+
+test('每套工作流都有对应的 SVG 插画', () => {
+  for (const { id } of flows) {
+    const art = readFileSync(new URL(`../assets/flows/${id}.svg`, import.meta.url), 'utf8')
+    assert.match(art, /<svg\b[^>]*viewBox="0 0 144 108"/, id)
   }
 })
 

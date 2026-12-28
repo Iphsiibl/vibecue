@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 108" fill="none" stroke="#1c1d21" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">
+  <ellipse cx="72" cy="98" rx="48" ry="4" fill="#f6e8e0" stroke="none"/>
+  <g transform="rotate(-7 55 52)">
+    <rect x="20" y="23" width="78" height="64" rx="8" fill="#1c1d21"/>
+    <rect x="15" y="18" width="78" height="64" rx="8" fill="#fff"/>
+    <path d="M15 33h78M24 26h.3m7 0h.3m7 0h.3" stroke-width="3.5"/>
+    <path d="M31 49l-7 7 7 7m20-14 7 7-7 7m-6-18-8 22" stroke-width="4"/>
+    <path d="M25 74h22m7 0h8" stroke="#ff591f" stroke-width="4"/>
+  </g>
+  <g transform="translate(103 49) rotate(36)">
+    <defs>
+      <path id="wrench" d="M-10-12c-16-9-14-31 0-37v17l10 6 10-6v-17c14 6 16 28 0 37l2 56a12 12 0 0 1-24 0Z"/>
+    </defs>
+    <use href="#wrench" fill="#1c1d21" x="4" y="2"/>
+    <use href="#wrench" fill="#ff591f"/>
+    <circle cy="44" r="5" fill="#fff"/>
+    <path d="M-4-8v24m0 7v2" stroke="#fff" stroke-width="3"/>
+  </g>
+  <path d="M109 66q1 9 10 11-9 2-10 11-2-9-10-11 8-2 10-11Z" fill="#ff591f"/>
+  <path d="M19 13l-5-5m16 7-1-8m94 51 8 2"/>
+</svg>

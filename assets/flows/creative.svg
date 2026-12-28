@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 108" fill="none" stroke="#1c1d21" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">
+  <ellipse cx="72" cy="98" rx="48" ry="4" fill="#f6e8e0" stroke="none"/>
+  <path d="M12 23l6 5m6-16 3 8m40-8-4 6m10 7-6 2M111 61l7-3m-6 11 8 2"/>
+  <path d="M70 43q9-18 23-18c21 0 28 29 38 11" stroke-width="2.2" stroke-dasharray="4 6"/>
+  <circle cx="97" cy="26" r="15" fill="#1c1d21"/>
+  <circle cx="95" cy="23" r="15" fill="#ff591f"/>
+  <path d="M85 21q1-7 9-8" stroke="#fff" stroke-width="3.2"/>
+  <path d="M102 29l-3 4m-2-3-2 3" stroke-width="1.6"/>
+  <g transform="rotate(-12 26 48)">
+    <path d="M12 39l14-8 14 8v16l-14 8-14-8Z" fill="#fff"/>
+    <path d="M12 39l14 8 14-8v16l-14 8-14-8Z" fill="#ffe1cf"/>
+    <path d="M26 47l14-8v16l-14 8Z" fill="#ff591f"/>
+    <path d="M16 53l2-4m2 7 2-4" stroke-width="1.7"/>
+  </g>
+  <path d="M50 10q2 15 15 17-13 2-15 17-2-15-15-17 13-2 15-17Z" fill="#ff591f"/>
+  <path d="M28 73q2 9 10 10-8 1-10 10-1-9-9-10 8-1 9-10Z" fill="#ff591f" stroke-width="2.2"/>
+  <g transform="rotate(-19 73 67)">
+    <defs>
+      <path id="hand" d="M61 85q-2-4-7-8L40 64c-6-6 1-13 8-9l8 6V35a6 6 0 0 1 12 0v16c2-6 12-5 12 2v2c3-6 11-4 11 3v2c4-5 11-2 11 4v8q0 7-7 13Z"/>
+    </defs>
+    <use href="#hand" x="2.5" y="3.5" fill="#1c1d21"/>
+    <use href="#hand" fill="#fff"/>
+    <path d="M68 51v9m12-5v7m11-2v5M56 61v4"/>
+    <path d="M65 80l3-5m2 5 3-5m2 5 3-5" stroke-width="1.7"/>
+    <rect x="59" y="83" width="39" height="11" rx="4" fill="#ff591f"/>
+    <path d="M66 88.5h7" stroke="#fff"/>
+  </g>
+</svg>
