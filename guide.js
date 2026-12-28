@@ -28,8 +28,8 @@ export function guideBody() {
     ],
   ]
   return `<div class="guide-body guide-manual">
-    <p class="guide-intro">${t('提示词就是你发给 AI 的指令。VibeCue 默认在浏览器里整理文字、分析回复。请在自己的项目里运行代码并验证结果。',
-      'A prompt is an instruction you give to AI. By default, VibeCue prepares prompts and reviews replies in your browser. Run the code and check the results in your own project.')}</p>
+    <p class="guide-intro">${t('提示词就是你发给 AI 的指令。VibeCue 在浏览器里帮你整理文字，不调用模型或运行代码。',
+      'A prompt is an instruction you give to AI. VibeCue prepares the text in your browser. It does not call a model or run your code.')}</p>
     <ol class="guide-steps">
       ${steps.map(([title, text]) => `<li><h3>${title}</h3><p>${text}</p></li>`).join('')}
     </ol>
@@ -42,14 +42,6 @@ export function guideBody() {
       ${topic(t('什么时候用工作流？', 'When should I use a workflow?'), t(
         '新建项目、修 Bug、加功能时，工作流会把任务拆成几步。目标已经明确，也可以「复制整套」。只想检查一段代码或补测试，选独立提示词。在<a href="#library">提示词库</a>按 <kbd>/</kbd> 搜索，点书签收藏常用条目。步骤里的灯泡提示仅供参考，不会一起复制。',
         'Workflows break building an app, fixing a bug, or adding a feature into steps. Use Copy all if the goal is clear. For a single review or test, choose a standalone prompt. In the <a href="#library">library</a>, press <kbd>/</kbd> to search and bookmark favorites. Lightbulb tips stay here when you copy.'
-      ))}
-      ${topic(t('AI 说修好了，我怎么验证？', 'How can I check a fix the assistant claims worked?'), t(
-        '打开<a href="#debug">Bug 定位与修复</a>，描述故障。在「补充线索」回答追问，不确定可以跳过。把编程助手的回复脱敏，粘贴到「分析回复」，点「本地分析」查看依据和遗漏。在「实际验收」逐项试，写下实测结果再判断。只收藏 17 号书，换序后星标跑到 42 号？选「失败」并点「复制失败追问」。没试的保留「未验证」。点「新版本重测」可沿用验收条件，已判定的记录会移入「此前实测」。同名书练习不计入项目验收。',
-        'Open <a href="#debug">Find and fix a bug</a> and describe the issue. In Details, answer the questions or skip any you’re unsure about. Paste a sanitized reply into Review reply and select Analyze locally to see evidence and gaps. In Verify, run each check and record what happened. If you star book 17 and the star moves to 42 after sorting, choose Failed and Copy follow-up. Leave untried checks Untested. Retest a new build keeps the checks and moves rated results to Previous observations. The bookshelf exercise is separate from project checks.'
-      ))}
-      ${topic(t('什么情况下会把内容发给 DeepSeek？', 'When does VibeCue send data to DeepSeek?'), t(
-        'GitHub Pages 版只用本地规则。本机 Node 服务配置好 DeepSeek 后，可在「分析回复」里单独填写可公开的脱敏摘要。只有点「同意并发送摘要」才会把这段摘要、语言和步骤编号发给 DeepSeek，可能产生费用。请移除个人信息、密钥、链接和私有代码。',
-        'The GitHub Pages site uses local rules only. If you configure DeepSeek on the local Node server, you can write a separate, shareable summary in Review reply. Only when you select Agree and send summary will VibeCue send that summary, language, and step number to DeepSeek. Charges may apply. Remove personal data, secrets, links, and private code.'
       ))}
       ${topic(t('怎么写清任务，之后再加功能？', 'How do I define a task and add a feature later?'), t(
         '在「想让 AI 做什么？」写下项目名、谁要做什么，以及怎样算成功。例如「书架 · 读者收藏一本书，刷新后还能在收藏夹找到它」。下一轮点「追加需求」，写明要新增的操作、要保留的旧功能和检查方法。可切换轮次查看旧进度，或导出 Markdown 文本。',
@@ -68,11 +60,9 @@ export function guideBody() {
         'Avoid repeating logs in the same chat. For a new chat, include key decisions, file paths, verified results, and unfinished work in the handoff. In <a href="#projects">Projects</a>, bring a round into project memory and add rejected ideas and next steps. Save a local snapshot, or use Save project record to download a JSON file. On another device, choose Load record in <a href="#memory">Project memory</a>.'
       ))}
     </div>
-    <div class="privacy"><b>${t('哪些内容保存在本机？', 'What stays on this device?')}</b>
+    <div class="privacy"><b>${t('数据留在本机', 'Stored on this device')}</b>
       <p>${t('设计和工具草稿保留在当前标签页。工作流、收藏、预设和主动保存的项目快照留在当前浏览器。分享模板链接只含语言和模板编号。请勿填写密钥或真实用户资料。',
         'Design and tool drafts stay in this tab. Workflows, bookmarks, presets, and saved project snapshots stay in this browser. Shared template links contain only the language and template ID. Keep secrets and personal data out of prompts.')}</p>
-      <p>${t('Bug 工作流中粘贴的回复原文只在当前步骤临时显示。本轮问答、分析结果、引用片段和验收记录保存在当前浏览器。清空原文后如需移除分析，请点「清除分析」。',
-        'In the bug workflow, the pasted reply appears only in the current step. The browser saves your questions and answers, analysis, quoted excerpts, and check results. After clearing the original text, use Clear review to remove the analysis too.')}</p>
     </div>
     <div class="guide-links">
       <a href="https://github.com/Iphsiibl/vibecue/blob/main/docs/tools${english ? '.en' : ''}.md" target="_blank" rel="noopener noreferrer">${t('阅读实战案例', 'Read the walkthrough')}${icon('upRight', 15)}</a>

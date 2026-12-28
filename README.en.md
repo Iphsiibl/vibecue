@@ -34,7 +34,7 @@
 
 3. Check the result. When it matches your goal, select **Mark done**.
 
-No sign-in or API key is required for everyday use. Search suggestions run locally and your progress stays in this browser.
+No sign-in or API key required. Search suggestions run locally and your progress stays in this browser.
 
 ## Start with your own request
 
@@ -44,7 +44,7 @@ No sign-in or API key is required for everyday use. Search suggestions run local
 
 ## One app, three examples
 
-Choose a title and paste the example into the task field. You can also send it directly to your assistant.
+Choose a title and paste the example under “What should the AI do?” You can also send it directly to your assistant.
 
 ### 01　[Build a bookshelf](https://iphsiibl.github.io/vibecue/?lang=en#mvp)
 
@@ -58,27 +58,11 @@ Keep stars after a refresh.
 ### 02　[Fix the extra star](https://iphsiibl.github.io/vibecue/?lang=en#debug)
 
 ```text
-Two copies of The Little Prince have IDs 17 and 42.
-I star 17 and both stars light up.
-Only 17 should stay starred, even after reordering and refreshing.
+Two books share a title.
+They have different IDs.
+I star one. Both light up.
+Fix it so only one lights up.
 ```
-
-**v1.7 · How do I know the fix works?**
-
-1. In **Details**, answer the current question with a clue such as “It only happens after a title search.” Select **Save answer** to include it in this round's prompts, or skip it if unsure.
-2. In **Review reply**, paste a sanitized assistant reply and select **Analyze locally**. If all it says is “Fixed. All tests passed,” check the missing evidence and send the assistant the suggested question with **Copy follow-up**.
-3. In **Verify**, review the three checks and expected results. Try each one in your project and record what happened before rating it. If you star 17 and the star moves to 42 after sorting, choose **Failed** and **Copy follow-up**. Leave anything you haven't tried **Untested**.
-
-Select **Retest a new build** when the next fix arrives. Rated checks move to **Previous observations**. You can also compare two fixes in the bookshelf exercise. Practice results stay separate from project checks.
-
-<details>
-<summary>Local analysis and optional DeepSeek review</summary>
-
-On GitHub Pages, follow-up questions, reply analysis, and checks run in the browser. Pasted replies are temporary and only appear in the current step. The browser saves questions and answers, analysis, quoted excerpts, and check results. Remove sensitive information before pasting.
-
-To use DeepSeek, [start the local Node server](CONTRIBUTING.md#run-locally). Write a separate summary suitable for sharing and remove sensitive details. Only when you select **Agree and send summary** will VibeCue send that summary, language, and step number to DeepSeek. Charges may apply.
-
-</details>
 
 ### 03　[Add a favorites filter](https://iphsiibl.github.io/vibecue/?lang=en#feature)
 
@@ -148,7 +132,7 @@ that match the search.
 
 - The library includes 16 workflows, 65 steps, and 43 standalone prompts.
 - **Copy original** copies the template. Use **Preview** to check your edits before copying.
-- Switching languages keeps your saved inputs and progress. Prompt edits are saved separately in each language.
+- Switching languages keeps your inputs and progress. Prompt edits are saved separately in each language.
 - Restore snapshots in [Projects](https://iphsiibl.github.io/vibecue/?lang=en#projects). Export JSON before switching devices.
 - Tool drafts stay in this tab. Shared links omit your inputs. Exported files may include private information.
 

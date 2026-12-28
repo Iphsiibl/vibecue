@@ -5,7 +5,6 @@ import { startFlow } from './discovery.js'
 import { cases } from './data/cases.js'
 import { designDemos } from './demos-design.js'
 import { deliveryDemos } from './demos-delivery.js'
-import { mountBugDemo } from './bug-demo.js'
 
 function ledger(root) {
   const months = [t('7 月', 'July'), t('8 月', 'August')]
@@ -30,15 +29,18 @@ function ledger(root) {
   update(0)
 }
 
-function shelf(root) {
-  const books = [t('小王子','The Little Prince'), t('小岛', 'Little Island'), t('月亮与六便士', 'The Moon and Sixpence')]
-  root.innerHTML = `<div class="demo-row shelf-filter"><input type="search" aria-label="${t('搜书名','Search books')}" placeholder="${t('搜书名','Search books')}" value="${t('小','Little')}">
+function shelf(root, sameTitle) {
+  const prince = t('小王子', 'The Little Prince')
+  const books = sameTitle ? [prince, prince] : [prince, t('小岛', 'Little Island'), t('月亮与六便士', 'The Moon and Sixpence')]
+  root.innerHTML = sameTitle
+    ? `<p>${t('试试只给 17 号书加星。', 'Try starring only book 17.')}</p>`
+    : `<div class="demo-row shelf-filter"><input type="search" aria-label="${t('搜书名','Search books')}" placeholder="${t('搜书名','Search books')}" value="${t('小','Little')}">
       <label><input type="checkbox">${t('只看收藏','Favorites only')}</label></div>`
   const rows = books.map((book, i) => {
     const row = document.createElement('button')
     row.className = 'demo-row shelf-book'
-    row.innerHTML = `<span>${book}</span><span aria-hidden="true"></span>`
-    row.setAttribute('aria-pressed', i === 0)
+    row.innerHTML = `<span>${sameTitle ? `<small>#${[17,42][i]}</small> ` : ''}${book}</span><span aria-hidden="true"></span>`
+    row.setAttribute('aria-pressed', !sameTitle && i === 0)
     row.onclick = () => {
       row.setAttribute('aria-pressed', row.getAttribute('aria-pressed') !== 'true')
       update()
@@ -67,7 +69,7 @@ function shelf(root) {
 }
 
 const demos = {
-  mvp: ledger, feature: shelf, debug: mountBugDemo,
+  mvp: ledger, feature: root => shelf(root, false), debug: root => shelf(root, true),
   ...deliveryDemos, ...designDemos,
 }
 
@@ -99,9 +101,7 @@ export function openCase(item, request) {
       <button class="text-btn" data-case-open>${request ? t('用我的需求','Use my request') : t('打开工作流','Open workflow')}</button>
       <button class="primary" data-case-start>${t('带入案例','Use example')}${icon('arrow',16)}</button>
     </footer>`
-  const demo = dialog.querySelector('.case-demo')
-  if (item.id === 'debug') demo.className = 'case-trial'
-  demos[item.id](demo)
+  demos[item.id](dialog.querySelector('.case-demo'))
   dialog.querySelector('[data-case-close]').onclick = () => dialog.close()
   dialog.querySelector('[data-case-start]').onclick = () => {
     dialog.close()

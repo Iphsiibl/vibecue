@@ -4,9 +4,6 @@ import { flows as enFlows } from './data/flows.en.js'
 import { singles as enSingles } from './data/singles.en.js'
 import { t, categoryLabel, locale } from './i18n.js'
 import { withPreset } from './data/presets.js'
-import { bugContext, bugReport, canAccept, planFrom } from './bug-state.js'
-import { reviewInput } from './bug-model.js'
-import { localReview } from './data/bug-rules.js'
 
 export const library = t([...flows, ...singles], [...enFlows, ...enSingles])
 export const findItem = id => library.find(item => item.id === id)
@@ -67,7 +64,6 @@ export function activateRound(project, next) {
 export function finishStep(round) {
   const steps = findItem(round.template)?.steps
   if (!steps?.[round.index]) return
-  if (round.template === 'debug' && round.index === steps.length - 1 && !canAccept(round)) return
   if (!round.done.includes(round.index)) round.done.push(round.index)
   const next = steps.findIndex((_, i) => i > round.index && !round.done.includes(i))
   round.index = next >= 0 ? next : steps.findIndex((_, i) => !round.done.includes(i))
@@ -79,12 +75,9 @@ export const editKey = t('edits', 'editsEn')
 
 export function compose(round, whole = false, defaultPreset = '') {
   const item = findItem(round.template)
-  const draftPlan = round.template === 'debug' && round.task.trim() && round.bug && !round.bug.checks.length
-    ? planFrom(localReview(reviewInput(round,'').input).checks) : []
   const parts = [
     round.task.trim() && t('本轮任务：', 'Task: ') + round.task.trim(),
     round.notes.trim() && t('约束与验收：', 'Constraints and acceptance criteria: ') + round.notes.trim(),
-    bugContext(round, draftPlan),
   ]
   const stepText = (step, i) => [
     round.handoffs[i]?.trim() && t('交接摘要：', 'Handoff: ') + round.handoffs[i].trim(),
@@ -106,7 +99,7 @@ export function exportRounds(item, rounds, defaultPreset = '') {
   return ['# ' + item.title, ...rounds.map((round, i) => {
     const template = findItem(round.template)
     const progress = template.steps?.map((s, j) => `- [${round.done.includes(j) ? 'x' : ' '}] ${s.title}`).join('\n')
-    return [`## ${t('第 ' + (i+1) + ' 轮', 'Round ' + (i+1))} · ${template.title}`, progress, bugReport(round), compose(round, true, defaultPreset)]
+    return [`## ${t('第 ' + (i+1) + ' 轮', 'Round ' + (i+1))} · ${template.title}`, progress, compose(round, true, defaultPreset)]
       .filter(Boolean).join('\n\n')
   })].join('\n\n')
 }

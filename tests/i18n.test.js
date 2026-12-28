@@ -75,10 +75,7 @@ test('英文单条和逐步复制省略使用说明，保留本步交接与用�
       ].join('\n\n'))
       finishStep(round)
     }
-    if (item.id === 'debug') {
-      assert.equal(round.index, 3, 'a missing acceptance record keeps step four open')
-      assert.match(compose(round,true),/Verify the fix/)
-    } else assert.equal(compose(round), compose(round, true))
+    assert.equal(compose(round), compose(round, true))
   }
 })
 

@@ -134,7 +134,7 @@ Deliver a short acceptance report with passed, failed, and skipped checks. Turn 
 
 ### [Find and fix a bug ↗](https://iphsiibl.github.io/vibecue/?lang=en#debug)
 
-Narrow down symptoms, review the evidence in an AI reply, and check the fix yourself.
+Retrace your steps to find the cause, fix the bug, and test it again.
 
 **Example task** · On a slow network, tapping Save twice quickly creates duplicate entries. A single action should create just one record.
 

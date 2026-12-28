@@ -8,21 +8,11 @@ import { presetText } from './data/presets.js'
 import { clearTools } from './toolkit.js'
 import { openStart, clearStart } from './start.js'
 import { guideBody } from './guide.js'
-import { mountBug } from './bug-ui.js'
-import { bugFinished } from './bug-checks.js'
-import { canAccept, readBug } from './bug-state.js'
 
 const panel = $('#panel')
-let bugDesk
-function clearBugDesk() {
-  bugDesk?.dispose()
-  bugDesk = null
-}
-panel.addEventListener('close', () => { if (!panel.open) clearBugDesk() })
 const closeButton = `<button class="quiet locale" data-language aria-label="${t('Switch to English','切换到简体中文')}">${t('EN','中')}</button><button class="quiet" data-action="close" aria-label="${t('关闭','Close')}">${icon('close', 22)}</button>`
 
 function show(type, content) {
-  clearBugDesk()
   panel.className = type
   panel.innerHTML = content
   // Start at the title so the first toolbar action doesn't look selected.
@@ -107,26 +97,23 @@ function roundPicker(round) {
 
 function editor(round, step, flow) {
   const index = round.index
-  const debugging = round.template === 'debug'
   const changed = round[editKey]?.[index] != null
   const prompt = round[editKey]?.[index] ?? step.prompt
   const extra = !!(round.notes || round.handoffs[index])
-  return `<section class="editor${debugging ? ' bug-editor' : ''}">
+  return `<section class="editor">
       ${flow ? `<h3><span class="step-number">${stepNumber(index)}</span> ${step.title}</h3>` : ''}
       <div class="tip">${icon('bulb',17)}<p>${step.tip}</p></div>
-      <div class="field-head"><label for="task">${debugging ? t('遇到了什么问题？','What went wrong?') : t('想让 AI 做什么？','What should the AI do?') + ' <small>' + t('选填','Optional') + '</small>'}</label>
+      <div class="field-head"><label for="task">${t('想让 AI 做什么？','What should the AI do?')} <small>${t('选填','Optional')}</small></label>
         <button data-action="example" ${round.task ? 'hidden' : ''}>${t('填入示例','Try example')}</button>
       </div>
-      <textarea id="task" rows="1" placeholder="${debugging ? t('例如，刷新后刚收藏的书不见了','For example, favorites disappear on refresh') : t('描述你想做的事，以及怎样算完成…','Describe your goal and how to verify it…')}">${esc(round.task)}</textarea>
-      <details ${extra && !debugging ? 'open' : ''}>
-        <summary>${icon('down',15)} ${debugging ? t('约束与本步补充','Constraints and step notes') + (extra ? t(' · 已填写',' · Added') : '') : flow ? t('哪些不能改？上一步确认了什么？','What must stay the same? What’s settled?') : t('哪些不能改？怎么检查结果？','What should stay the same? How can I check?')}</summary>
+      <textarea id="task" rows="1" placeholder="${t('描述你想做的事，以及怎样算完成…','Describe your goal and how to verify it…')}">${esc(round.task)}</textarea>
+      <details ${extra ? 'open' : ''}>
+        <summary>${icon('down',15)} ${flow ? t('哪些不能改？上一步确认了什么？','What must stay the same? What’s settled?') : t('哪些不能改？怎么检查结果？','What should stay the same? How can I check?')}</summary>
         <label for="notes">${t('要保留的功能和检查方法','What to keep and how to check it')}</label>
         <textarea id="notes" rows="2" placeholder="${t('哪些行为必须保留？用什么例子验收？','What must keep working? Give one way to verify it.')}">${esc(round.notes)}</textarea>
         ${flow ? `<label for="handoff">${t('只在这一步补充的信息','Extra context for this step only')}</label>
         <textarea id="handoff" rows="2" placeholder="${t('换对话时，只贴关键决定、文件路径、实测结果和未完成项。','When switching chats, include key decisions, paths, test results, and unfinished work.')}">${esc(round.handoffs[index] || '')}</textarea>` : ''}
       </details>
-      ${debugging ? `<div class="bug-desk"></div>
-        <details class="bug-prompt"><summary>${icon('down',15)}${t('查看和编辑本步提示词','View and edit the step prompt')}</summary>` : ''}
       <div class="field-head prompt-head"><h3 id="prompt-title">${t('提示词正文','Prompt')}</h3>
         <button data-action="restore" ${changed ? '' : 'hidden'}>${t('恢复原文','Restore original')}</button>
         <button data-action="preview">${t('预览全文','Preview')}</button>
@@ -135,13 +122,11 @@ function editor(round, step, flow) {
       <div id="reading" aria-labelledby="prompt-title">${paragraphs(prompt.trim() || step.prompt)}</div>
       <textarea hidden aria-labelledby="prompt-title" id="body-text" class="body-text" rows="7" spellcheck="false" placeholder="${t('留空将使用原文','Leave blank to use the original prompt')}">${esc(prompt)}</textarea>
       ${roundPicker(round)}
-      ${debugging ? '</details>' : ''}
       <div class="meta">${t('仅保存在此浏览器','Saved in this browser')}<span id="length">${lengthLabel(round)}</span></div>
     </section>`
 }
 
 function completed(round, template) {
-  if (template.id === 'debug') return `<section class="finished">${bugFinished(round)}</section>`
   return `<section class="finished">
       ${icon('check',28)}
       <h3>${t(`本轮 ${template.steps.length} 个步骤已完成`, `All ${template.steps.length} steps complete`)}</h3>
@@ -196,9 +181,6 @@ export function openWorkspace(item) {
     if (round !== undoStep?.round) undoStep = null
     const template = findItem(round.template)
     const step = flow ? template.steps[round.index] : template
-    const debug = template.id === 'debug'
-    if (debug && round.task.trim()) round.bug ??= readBug()
-    const needsVerification = () => debug && round.index === 3 && !canAccept(round)
     const remaining = flow && template.steps.length - round.done.length
     remember(item.id)
     show(flow ? 'workflow' : 'single', `<header class="panel-top">
@@ -227,38 +209,11 @@ export function openWorkspace(item) {
     panel.querySelector('[aria-current=step]')?.scrollIntoView({block:'nearest',inline:'nearest'})
 
     const status = $('#after-copy')
-    if (debug && step) {
-      const next = $('[data-action=next]')
-      let count = round.done.length
-      function updateAction() {
-        next.textContent = needsVerification() ? t('检查验收','Check results')
-          : count === 4 ? t('查看总结','Summary')
-          : count === 3 && !round.done.includes(round.index) ? t('完成本轮','Finish round')
-          : t('下一步','Next')
-      }
-      updateAction()
-      function updateProgress() {
-        if (count !== round.done.length) {
-          undoStep = null
-          panel.querySelector('.undo-step')?.remove()
-          panel.querySelector('aside').outerHTML = stepMenu(project,round,template)
-          count = round.done.length
-        }
-        updateAction()
-      }
-      bugDesk = mountBug($('.bug-desk'),round,()=>{
-        status.hidden = true
-        updateProgress()
-        $('#length').textContent = lengthLabel(round)
-        markActivity(item.id)
-        save()
-      },()=>{undoStep = null; refresh()},updateProgress)
-    }
     function copyPrompt(whole) {
       copy(compose(round,whole,data.preset), '', () => {
         const copied = t('已复制。请粘贴到你的 AI 编程助手中并发送。','Copied. Paste the prompt into your AI coding assistant and send it.')
         const next = !whole && panel.querySelector('[data-action=next]')?.textContent.trim()
-        status.textContent = debug && !whole ? copied + t('收到回复后可点「分析回复」。', ' Use Review reply when your assistant responds.') : next
+        status.textContent = next
           ? copied + t(`确认结果后，点击「${next}」。`, ` Check the result, then select ${next}.`)
           : copied
         status.hidden = false
@@ -286,7 +241,6 @@ export function openWorkspace(item) {
         $('[data-action=example]').hidden = !!value
       }
       if (id === 'notes') round.notes = value
-      if (id === 'task' || id === 'notes') bugDesk?.onContextChange()
       if (id === 'handoff') round.handoffs[round.index] = value
       if (id === 'body-text') {
         round[editKey] ??= {}
@@ -345,17 +299,6 @@ export function openWorkspace(item) {
           refresh()
           break
         case 'next':
-          if (debug && !round.task.trim()) {
-            status.textContent = t('先写下故障现象，例如「刷新后收藏消失」。','Describe the issue first, e.g. “Favorites disappear after refresh.”')
-            status.hidden = false
-            $('#task').focus()
-            break
-          }
-          if (needsVerification()) {
-            status.textContent = bugDesk.requireChecks()
-            status.hidden = false
-            break
-          }
           undoStep = {round, done: [...round.done], index: round.index}
           finishStep(round)
           markActivity(item.id)

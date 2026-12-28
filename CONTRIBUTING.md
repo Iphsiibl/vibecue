@@ -6,23 +6,15 @@
 
 ## 本地运行
 
-安装 Git 和 Node.js 24.2 或更高版本。网页使用原生 HTML、CSS 和 JavaScript 模块，无需构建或安装依赖。
+安装 Git 和 Python 3 后运行以下命令。网页使用原生 HTML、CSS 和 JavaScript 模块，无需构建或安装前端依赖。
 
 ```sh
 git clone https://github.com/Iphsiibl/vibecue.git
 cd vibecue
-npm start
+python -m http.server 5173 --bind 127.0.0.1
 ```
 
-也可在仓库根目录运行 `node server/index.mjs`。打开本地[中文版](http://127.0.0.1:5173/)或[英文版](http://127.0.0.1:5173/?lang=en)，或直接进入 [Bug 定位与修复](http://127.0.0.1:5173/#debug)。GitHub Pages 从 `main` 分支根目录发布静态站点。追问、回复分析和验收默认在浏览器中运行，无需密钥。
-
-### 可选的 DeepSeek 复核
-
-1. 在仓库根目录的 `.env` 设置 `DEEPSEEK_API_KEY` 和 `DEEPSEEK_MODEL`，然后重启服务。密钥仅供本机服务读取，请勿提交 `.env` 或将密钥写进前端。
-2. 在本机 Bug 工作流的 **分析回复** 中展开 **用 DeepSeek 复核脱敏摘要**。单独填写可公开的摘要，移除个人信息、密钥、链接、私有路径和代码。
-3. 点 **同意并发送摘要** 后，本机服务才会把这段摘要、语言和步骤编号发给 DeepSeek，可能产生费用。GitHub Pages 版只提供本地规则。
-
-粘贴的助手回复原文只在当前步骤临时显示。本轮问答、分析结果、引用片段和验收记录会保存在当前浏览器。清空原文后，已保存的分析仍在，可点 **清除分析**。导出或分享前请检查内容。
+打开本地[中文版](http://127.0.0.1:5173/)或[英文版](http://127.0.0.1:5173/?lang=en)。正式站点由 GitHub Pages 从 `main` 分支根目录发布。
 
 ## 修改提示词
 
@@ -42,7 +34,6 @@ npm start
 - 语言与分类 · [i18n.js](i18n.js)
 - 新手起步、需求匹配与带入 · [start.js](start.js) · [finder.js](finder.js) · [discovery.js](discovery.js)
 - 继续任务与进度恢复 · [jump.js](jump.js) · [storage.js](storage.js)
-- Bug 追问、回复分析与验收 · [bug-rules.js](data/bug-rules.js) · [bug-review.js](bug-review.js) · [bug-checks.js](bug-checks.js) · [本机服务](server/index.mjs)
 - 搜索、拼接、进度与导出 · [library.js](library.js)
 - 目录、工作区与存储 · [app.js](app.js) · [workspace.js](workspace.js) · [storage.js](storage.js)
 - 工具箱与预设 · [toolkit.js](toolkit.js) · [toolkit.css](toolkit.css) · [presets.js](data/presets.js)
@@ -52,7 +43,7 @@ npm start
 
 ## 同步与验证
 
-修改提示词后，在仓库根目录运行 `node scripts/catalog.js`，将生成的两版文档一起提交。用 Node.js 24.2 或更高版本检查目录、内容、交互逻辑和存储。
+修改提示词后，在仓库根目录运行 `node scripts/catalog.js`，将生成的两版文档一起提交。用 Node.js 22 或更新版本检查目录、内容、交互逻辑和存储。
 
 ```sh
 node scripts/catalog.js --check
@@ -62,9 +53,9 @@ node --test
 <details>
 <summary>可选的浏览器测试</summary>
 
-测试默认启动临时本地站点，用独立会话和模拟剪贴板检查中英文切换、复制、草稿与进度、跨轮交接、导出和清除记录。修改 Bug 工作流时，运行最后三项检查同名书练习、追问、回复分析和实际验收。最后一项使用模拟模型服务，无需真实密钥。
+测试默认启动临时本地站点，用独立会话和模拟剪贴板检查中英文切换、复制、草稿与进度、跨轮交接、导出和清除记录。修改搜索或案例时，另跑下方最后两项，检查需求带入、案例预览和继续任务。
 
-1. 安装 Python 3，运行 `python -m pip install playwright` 安装 Playwright。Windows 默认使用已安装的 Edge。其他平台请运行 `python -m playwright install chromium` 安装默认浏览器。
+1. 运行 `python -m pip install playwright` 安装 Playwright。Windows 默认使用已安装的 Edge。其他平台请运行 `python -m playwright install chromium` 安装默认浏览器。
 2. 如需更换浏览器，设置 `BROWSER_CHANNEL`。如需测试已部署的站点，将 `VIBECUE_URL` 设为以斜杠结尾的站点地址。
 3. 从仓库根目录运行需要的测试。
 
@@ -76,9 +67,6 @@ python tests/newcomer_browser.py
 python tests/lessons_browser.py
 python tests/discovery_browser.py
 python tests/cases_browser.py
-python tests/bug_demo_browser.py
-python tests/bug_browser.py
-python tests/bug_model_browser.py
 ```
 
 </details>
@@ -95,23 +83,15 @@ python tests/bug_model_browser.py
 
 ## Run locally
 
-Install Git and Node.js 24.2 or later. The site uses HTML, CSS, and JavaScript modules with no build step or dependencies to install.
+With Git and Python 3 installed, run the commands below. The site uses HTML, CSS, and JavaScript modules with no build step or front-end dependencies.
 
 ```sh
 git clone https://github.com/Iphsiibl/vibecue.git
 cd vibecue
-npm start
+python -m http.server 5173 --bind 127.0.0.1
 ```
 
-You can also run `node server/index.mjs` from the repository root. Open the local site in [English](http://127.0.0.1:5173/?lang=en) or [Simplified Chinese](http://127.0.0.1:5173/), or go straight to [Find and fix a bug](http://127.0.0.1:5173/?lang=en#debug). GitHub Pages publishes the static site from the root of the `main` branch. Follow-up questions, reply analysis, and checks run in the browser by default without an API key.
-
-### Optional DeepSeek review
-
-1. Set `DEEPSEEK_API_KEY` and `DEEPSEEK_MODEL` in `.env` at the repository root, then restart the server. The key belongs on the local server. Keep it out of front-end code and never commit `.env`.
-2. In the local bug workflow, expand **Review a sanitized summary with DeepSeek**. Write a separate summary suitable for sharing. Remove personal data, secrets, URLs, private paths, and code.
-3. When you select **Agree and send summary**, the local server sends only that summary, the language, and the step number to DeepSeek. Charges may apply. The GitHub Pages site uses local rules only.
-
-The pasted reply is temporary and appears only in the current step. The browser saves the round's questions and answers, analysis, quoted excerpts, and check results. Clearing the original text leaves the analysis in place. Select **Clear review** to remove it. Check contents before exporting or sharing.
+Open the local site in [English](http://127.0.0.1:5173/?lang=en) or [Simplified Chinese](http://127.0.0.1:5173/). GitHub Pages publishes the live site from the root of the `main` branch.
 
 ## Editing prompts
 
@@ -131,7 +111,6 @@ The pasted reply is temporary and appears only in the current step. The browser 
 - Language and categories · [i18n.js](i18n.js)
 - Quick start, suggestions and request entry · [start.js](start.js) · [finder.js](finder.js) · [discovery.js](discovery.js)
 - Resuming tasks · [jump.js](jump.js) · [storage.js](storage.js)
-- Bug follow-ups, reply analysis, and verification · [bug-rules.js](data/bug-rules.js) · [bug-review.js](bug-review.js) · [bug-checks.js](bug-checks.js) · [Local server](server/index.mjs)
 - Search, prompt assembly, progress, and exports · [library.js](library.js)
 - Catalog, workspace, and storage · [app.js](app.js) · [workspace.js](workspace.js) · [storage.js](storage.js)
 - Toolkit and presets · [toolkit.js](toolkit.js) · [toolkit.css](toolkit.css) · [presets.js](data/presets.js)
@@ -141,7 +120,7 @@ The pasted reply is temporary and appears only in the current step. The browser 
 
 ## Syncing and testing
 
-After editing prompts, run `node scripts/catalog.js` from the repository root and commit both generated catalogs. Use Node.js 24.2 or later to check the catalogs, content, behavior, and storage.
+After editing prompts, run `node scripts/catalog.js` from the repository root and commit both generated catalogs. Use Node.js 22 or later to check the catalogs, content, behavior, and storage.
 
 ```sh
 node scripts/catalog.js --check
@@ -151,9 +130,9 @@ node --test
 <details>
 <summary>Optional browser tests</summary>
 
-The tests start a temporary local site by default. They use isolated sessions and a mock clipboard to check language switching, copied text, drafts, saved progress, handoffs, exports, and clearing records. For changes to the bug workflow, run the last three scripts below to check the bookshelf exercise, follow-up questions, reply analysis, and verification. The final test uses a mock provider and needs no API key.
+The tests start a temporary local site by default. They use isolated sessions and a mock clipboard to check language switching, copied text, drafts, saved progress, handoffs, exports, and clearing records. For changes to search or examples, run the last two scripts below to check request entry, previews and resuming tasks.
 
-1. Install Python 3 and run `python -m pip install playwright`. Windows uses installed Edge by default. On other platforms, run `python -m playwright install chromium` for the default browser.
+1. Run `python -m pip install playwright`. Windows uses installed Edge by default. On other platforms, run `python -m playwright install chromium` for the default browser.
 2. Set `BROWSER_CHANNEL` to select another browser. To test a deployed site, set `VIBECUE_URL` to the site URL with a trailing slash.
 3. Run the relevant tests from the repository root.
 
@@ -165,9 +144,6 @@ python tests/newcomer_browser.py
 python tests/lessons_browser.py
 python tests/discovery_browser.py
 python tests/cases_browser.py
-python tests/bug_demo_browser.py
-python tests/bug_browser.py
-python tests/bug_model_browser.py
 ```
 
 </details>
