@@ -7,7 +7,7 @@
 <h1 align="center">VibeCue</h1>
 
 <p align="center"><strong>Vibe Coding 提示词工厂</strong></p>
-<p align="center">把一句需求拆成可以逐步验证的任务。</p>
+<p align="center">找到你遇到的问题，复制提示词，带回原来的 AI 编程对话。</p>
 
 <p align="center">
   <a href="https://github.com/Iphsiibl/vibecue/actions/workflows/check.yml"><img alt="双语内容与逻辑测试" src="https://github.com/Iphsiibl/vibecue/actions/workflows/check.yml/badge.svg?branch=main"></a>
@@ -15,9 +15,9 @@
 </p>
 
 <p align="center">
-  <a href="https://iphsiibl.github.io/vibecue/#start"><strong>新手起步</strong></a>
+  <a href="https://iphsiibl.github.io/vibecue/"><strong>浏览提示词库</strong></a>
   &nbsp; · &nbsp;
-  <a href="https://iphsiibl.github.io/vibecue/">浏览提示词库</a>
+  <a href="https://iphsiibl.github.io/vibecue/#start">新手起步</a>
   &nbsp; · &nbsp;
   <a href="https://github.com/Iphsiibl/vibecue/releases/latest">离线下载</a>
 </p>
@@ -28,11 +28,11 @@
 
 ## 第一次使用
 
-1. 打开[新手起步](https://iphsiibl.github.io/vibecue/#start)，写需求或点 **填入示例**。
+打开[提示词库](https://iphsiibl.github.io/vibecue/)，找到符合当前问题的独立提示词，点 **复制原文**，粘贴到正在讨论这个问题的 AI 对话中。
 
-2. 点 **打开第一步** → **复制当前步骤**，发给你的 AI 编程助手。
+也可以输入「点一次保存，列表多了两条记录」，在推荐中点 **带上需求复制**。这会把你的原话和模板正文一起复制，不会混入以前的草稿。想先看全文或编辑，点标题。
 
-3. 检查结果，符合预期后点 **完成并继续**。
+想先核对 AI 有没有修好，用[只读复查](https://iphsiibl.github.io/vibecue/#single-review)。需要逐步操作时，切换到 **工作流** 或打开[新手起步](https://iphsiibl.github.io/vibecue/#start)。
 
 免登录，无需密钥。搜索推荐在本地完成，进度保存在浏览器。
 

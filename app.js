@@ -7,13 +7,14 @@ import { showDesigner } from './design.js'
 import { isToolPage, showTools } from './toolkit.js'
 import { setupJump, refreshJump } from './jump.js'
 import { isTaskQuery, suggestions } from './finder.js'
-import { caseButton, showPicks, startRequest } from './discovery.js'
+import { caseButton, copyButton, copySuggestion, showPicks, startRequest } from './discovery.js'
 import { openCase } from './case-view.js'
 
 setupLanguage()
 setupJump()
 const all = selector => document.querySelectorAll(selector)
-const state = { page: 'library', kind: 'flows', category: '全部', query: '', sort: 'default' }
+const state = { page: 'library', kind: 'singles', category: '全部', query: '', sort: 'default' }
+const featured = ['single-debug', 'single-review', 'single-polish', 'single-change', 'single-handoff']
 const pages = {
   library: [$('h1').innerHTML, $('#intro-text').textContent, t('推荐排序', 'Recommended')],
   design: ['', '', t('推荐排序', 'Recommended')],
@@ -23,7 +24,7 @@ const pages = {
 const panel = $('#panel')
 const results = $('#results')
 const search = $('#search')
-const libraryHint = t('搜索或输入需求，如「我想做个记账软件」','Search or try “Build an expense tracker”')
+const libraryHint = t('试试「保存后出现两条记录」','Try “One save creates two records”')
 search.placeholder = libraryHint
 const suggest = $('#suggest')
 const filterPanel = $('#filter-panel')
@@ -52,7 +53,7 @@ function card(item, index) {
     <div class="card-foot">
       ${item.steps ? `${caseButton(item)}
         <span class="${progress ? 'progress' : ''}">${progress || t(`${total} 步`, `${total} steps`)} ${icon('arrow',15)}</span>` :
-        `<button data-copy="${item.id}" title="${t('复制原始提示词。如需复制修改版，请打开详情。', 'Copy the original prompt. Open the prompt to copy your edits.')}">${icon('copy', 15)}${t('复制原文','Copy original')}</button>`}
+        copyButton(item.id, item.title, carryRequest)}
     </div>
     ${bookmark(item)}
   </article>`
@@ -72,14 +73,25 @@ function render(chooseKind = false) {
   const emptyCollection = (state.page === 'saved' || state.page === 'recent') && !data[state.page].length
   $('.search').hidden = $('.toolbar').hidden = $('#intro-text').hidden = emptyCollection
   if (emptyCollection) resetOptions()
-  const selected = selectItems(design ? {...state, page:'library'} : picking ? {...state, query:''} : state, data)
   const shortcuts = state.page === 'library' && !picking ? suggestions(state.query) : []
+  // A keyword in an editing prompt can match a read-only request. Never pair
+  // that request with an editing instruction in the automatic results.
+  const reviewOnly = shortcuts[0]?.readOnly
+  const selected = reviewOnly ? [] :
+    selectItems(design ? {...state, page:'library'} : picking ? {...state, query:''} : state, data)
   carryRequest = picking || (state.page === 'library' && isTaskQuery(state.query) &&
     (!shortcuts.length || shortcuts.some(hit => hit.id !== 'projects' && hit.id !== 'presets')))
   showPicks(suggest, shortcuts, carryRequest, picking)
-  $('.catalog').hidden = !!shortcuts.length && !selected.length && state.category === '全部'
+  const duplicate = shortcuts.length === 1 && selected.length === 1 &&
+    selected[0].prompt && selected[0].id === shortcuts[0].id
+  $('.catalog').hidden = !!reviewOnly || (state.category === '全部' &&
+    (!!duplicate || (!!shortcuts.length && !selected.length)))
   $('.design-entry').hidden = design || state.category !== '界面设计'
   const grouped = { flows: selected.filter(i => i.steps), singles: selected.filter(i => !i.steps) }
+  if (state.page === 'library' && state.sort === 'default' && state.category === '全部' && !state.query) {
+    const rank = item => featured.includes(item.id) ? featured.indexOf(item.id) : featured.length
+    grouped.singles.sort((a,b) => rank(a) - rank(b))
+  }
   if (chooseKind && !grouped[state.kind].length && selected.length) {
     state.kind = grouped.flows.length ? 'flows' : 'singles'
   }
@@ -213,7 +225,11 @@ document.addEventListener('click', event => {
     container.querySelector(`[data-bookmark="${id}"]`)?.focus({preventScroll: true})
   }
   if (copyId) {
-    copy(findItem(copyId).prompt, t('已复制原始提示词', 'Original prompt copied'), () => {
+    const task = button.hasAttribute('data-include-task') ? state.query.trim() : ''
+    const message = task ? t('已复制需求和提示词，粘贴到 AI 对话中即可。', 'Request and prompt copied. Paste into your AI chat.')
+      : t('已复制提示词，粘贴到 AI 对话中即可。', 'Prompt copied. Paste into your AI chat.')
+    copy(copySuggestion(copyId, task), message, () => {
+      if (!findItem(copyId)) return
       const ok = remember(copyId)
       if (state.page === 'recent' || state.sort === 'recent') render()
       return ok
@@ -227,7 +243,7 @@ function route() {
   const hash = location.hash.slice(1)
   const item = findItem(hash)
   if (!results.children.length) {
-    state.kind = item && !item.steps ? 'singles' : 'flows'
+    state.kind = item?.steps ? 'flows' : 'singles'
     $('[data-page=library]').setAttribute('aria-current', 'page')
     render(true)
   }

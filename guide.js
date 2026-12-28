@@ -12,19 +12,19 @@ function topic(question, answer) {
 export function guideBody() {
   const steps = [
     [
-      t('用一句话描述想法', 'Describe one thing you want'),
-      t('例如「做个家务清单，勾选后刷新页面，完成的事还打着勾」。也可以先点「填入示例」。',
-        'Try “Make a chore list that keeps completed items checked after a refresh.” Or select Try example.'),
+      t('找到你遇到的问题', 'Find your problem'),
+      t('在首页直接选一条独立提示词，或搜索「点一次保存，列表多了两条记录」。',
+        'Choose a prompt on the home page or search for “I clicked Save once and got two records”.'),
     ],
     [
       t('把提示词发给 AI 编程助手', 'Send the prompt to your AI coding assistant'),
-      t('点「打开第一步」，再点「复制当前步骤」。打开你常用的助手，粘贴提示词并发送。',
-        'Select Open first step, then Copy step. Open your preferred assistant, paste the prompt, and send it.'),
+      t('点「复制原文」，粘贴到正在讨论这个问题的对话里。如果已经写下需求，点「带上需求复制」即可附上原话。想调整内容，点标题。',
+        'Select Copy original and paste into the chat where you discussed the problem. Copy with request includes your search text. Open the title to edit.'),
     ],
     [
       t('检查结果，再继续', 'Check the result before moving on'),
-      t('先看 AI 是否理解了你的想法。等页面能打开了，亲自勾一项再刷新。每一步符合预期后，回这里点「完成并继续」。',
-        'First check that the assistant understood your idea. Once the page runs, tick an item and refresh. When each step looks right, return here and select Mark done.'),
+      t('用测试数据按原来的操作再试一次。例如，只点一次保存，列表里应只新增一条，刷新后也只多一条。',
+        'Repeat the original action with test data. For example, click Save once. You should see just one new record, even after a reload.'),
     ],
   ]
   return `<div class="guide-body guide-manual">
@@ -33,7 +33,7 @@ export function guideBody() {
     <ol class="guide-steps">
       ${steps.map(([title, text]) => `<li><h3>${title}</h3><p>${text}</p></li>`).join('')}
     </ol>
-    <a class="primary guide-start" href="#start">${t('从第一条提示词开始', 'Create your first prompt')}${icon('arrow', 17)}</a>
+    <a class="primary guide-start" href="#start">${t('需要分步指导？打开新手起步', 'Try a guided workflow')}${icon('arrow', 17)}</a>
     <div class="guide-topics">
       ${topic(t('怎样用一句话找到模板？', 'How do I find a template for my request?'), t(
         '在首页输入「给我的书单加一个只看收藏的开关」。按回车带入首条推荐，或点「自己选模板」。点「查看案例」可以先试用书架。想用自己的原话就点「用我的需求」，想照着示例练习就点「带入案例」。首页的「继续任务」会回到上次实际编辑或推进的步骤。',

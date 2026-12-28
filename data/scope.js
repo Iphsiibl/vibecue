@@ -31,9 +31,9 @@ function build(input) {
   const steps = Object.keys(choices).filter(id => selected.includes(id)).map(id => '• ' + rules[id])
   return [
     task ? t('本轮修改', 'Requested change') + '\n' + task
-      : t('先问我需要改动哪个位置、当前表现和预期结果。确认目标前不要改文件。', 'Ask me which area to change, what happens now, and what should happen instead. Wait for a clear target before editing.'),
+      : t('从当前对话中找到我刚才指定的那一处改动。若仍无法确定，只问我需要改哪里、改成什么样。确认目标前不要改文件。', 'Use our conversation to identify the one change I requested. If unclear, ask which area to change and what it should do. Wait for a clear target before editing.'),
     extra && t('允许范围与保留项', 'Allowed scope and what to preserve') + '\n' + extra,
-    t('先检查相关文件，保护未提交的工作。只要求建议时不要动代码。若有多个可能的修改位置，先让我选。目标与限制冲突或必须扩大范围时，说明原因和最小调整，等我确认。', 'Inspect relevant files and protect any uncommitted work. Leave code untouched for advice-only requests. If several locations fit, ask me to choose. For conflicting constraints or a necessary scope increase, explain the smallest adjustment and wait for approval.'),
+    t('先检查相关文件，保护未提交的工作。只要求建议时不要动代码。目标明确就直接实现，只在不同选择会改变用户看到的结果时追问。目标与限制冲突或必须扩大范围时，说明原因和最小调整，等我确认。', 'Inspect relevant files and protect any uncommitted work. Leave code untouched for advice-only requests. If the target is clear, implement it. Ask only when different choices change the user-visible result. For conflicting constraints or a necessary scope increase, explain the smallest adjustment and wait for approval.'),
     steps.length && steps.join('\n'),
   ].filter(Boolean).join('\n\n')
 }

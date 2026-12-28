@@ -1,7 +1,9 @@
-import { $, markActivity, projectFor, save, utility } from './common.js'
+import { $, escapeText, markActivity, projectFor, save, utility } from './common.js'
 import { t } from './i18n.js'
 import { icon } from './icons.js'
-import { activateRound, findItem, newRound } from './library.js'
+import { activateRound, compose, findItem, newRound } from './library.js'
+import { scope } from './data/scope.js'
+import { acceptance } from './data/acceptance.js'
 import { clearToolExample, hints } from './toolkit.js'
 
 const purposes = {
@@ -10,20 +12,40 @@ const purposes = {
   projects: t('找回已保存的项目记录和任务。', 'Find saved project records and past tasks.'),
 }
 
+// Only offer tools whose default output works without a setup step.
+const directTools = new Map([['scope', scope], ['acceptance', acceptance]])
+
+export function copySuggestion(id, task) {
+  const tool = directTools.get(id)
+  if (tool) return tool.build({ task })
+  // A fresh round keeps drafts, previous edits and private notes out of the clipboard.
+  return compose(newRound(id, task))
+}
+
+export function copyButton(id, title, carry) {
+  const label = carry ? t('带上需求复制','Copy with request') : t('复制原文','Copy original')
+  const hint = carry ? t('只复制当前需求和模板原文，不含旧草稿。','Copy this request and the original template without saved drafts.')
+    : t('复制原始提示词。如需复制修改版，请打开详情。','Copy the original prompt. Open the prompt to copy your edits.')
+  return `<button type="button" data-copy="${id}" ${carry ? 'data-include-task' : ''}
+    aria-label="${label} · ${escapeText(title)}" title="${hint}">${icon('copy',15)}${label}</button>`
+}
+
 export function showPicks(root, hits, carry, picking) {
   root.hidden = !picking && !hits.length
-  root.classList.toggle('task-picks', carry)
-  if (!carry) {
+  const direct = id => !!findItem(id)?.prompt || directTools.has(id)
+  const detailed = carry || direct(hits[0]?.id)
+  root.classList.toggle('task-picks', detailed)
+  if (!detailed) {
     root.innerHTML = hits.length ? `<span>${t('试试看','Try this')}</span>` +
       hits.map(({id,title}) => `<a href="#${id}">${title}${icon('arrow',15)}</a>`).join('') : ''
     return
   }
   const heading = picking ? t('选择下方条目，自动填入原话','Pick an entry below to use your request')
     : hits[0]?.score === 0 ? t('没找到对应模板，可以先理清需求','No close match. Try clarifying your idea')
-      : t('用这句话开始','Start with your request')
+      : carry ? t('用这句话开始','Start with your request') : t('推荐提示词','Suggested prompts')
   root.innerHTML = `<div class="pick-head">
       <h2>${heading}</h2>
-      <button type="button" data-pick aria-pressed="${picking}">${picking ? t('返回搜索结果','Back to results') : t('自己选模板','Choose a template')}</button>
+      ${carry ? `<button type="button" data-pick aria-pressed="${picking}">${picking ? t('返回搜索结果','Back to results') : t('自己选模板','Choose a template')}</button>` : ''}
     </div>` + (picking ? '' : `<div class="pick-options">
       ${hits.map(({id,title}) => {
         const item = findItem(id)
@@ -33,7 +55,7 @@ export function showPicks(root, hits, carry, picking) {
             <span class="pick-name">${title}${icon('arrow',16)}</span>
             <span class="pick-why">${hint}</span>
           </a>
-          ${item?.steps ? caseButton(item) : ''}
+          ${item?.steps ? caseButton(item) : direct(id) ? copyButton(id, title, carry) : ''}
         </div>`
       }).join('')}
     </div>`)

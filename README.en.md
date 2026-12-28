@@ -7,7 +7,7 @@
 <h1 align="center">VibeCue</h1>
 
 <p align="center"><strong>A prompt library for vibe coding</strong></p>
-<p align="center">Turn an idea into steps your AI coding assistant can follow and you can check.</p>
+<p align="center">Find your problem, copy a prompt and paste it into your AI coding chat.</p>
 
 <p align="center">
   <a href="https://github.com/Iphsiibl/vibecue/actions/workflows/check.yml"><img alt="Bilingual content and behavior checks" src="https://github.com/Iphsiibl/vibecue/actions/workflows/check.yml/badge.svg?branch=main"></a>
@@ -15,9 +15,9 @@
 </p>
 
 <p align="center">
-  <a href="https://iphsiibl.github.io/vibecue/?lang=en#start"><strong>Quick start</strong></a>
+  <a href="https://iphsiibl.github.io/vibecue/?lang=en"><strong>Library</strong></a>
   &nbsp; · &nbsp;
-  <a href="https://iphsiibl.github.io/vibecue/?lang=en">Library</a>
+  <a href="https://iphsiibl.github.io/vibecue/?lang=en#start">Quick start</a>
   &nbsp; · &nbsp;
   <a href="https://github.com/Iphsiibl/vibecue/releases/latest">Download</a>
 </p>
@@ -28,11 +28,11 @@
 
 ## Your first prompt
 
-1. Open [Quick start](https://iphsiibl.github.io/vibecue/?lang=en#start). Describe your goal or select **Try example**.
+Open the [library](https://iphsiibl.github.io/vibecue/?lang=en), find a prompt that fits your problem and select **Copy original**. Paste it into the chat where you discussed the issue.
 
-2. Select **Open first step** → **Copy step**. Send it to your AI coding assistant.
+Or type “I clicked Save once and got two records” and select **Copy with request** on the suggestion. This copies your words and the original prompt together, leaving saved drafts out. Open a title to preview or edit.
 
-3. Check the result. When it matches your goal, select **Mark done**.
+Use a [read-only review](https://iphsiibl.github.io/vibecue/?lang=en#single-review) to check a fix. For step-by-step guidance, switch to **Workflows** or open [Quick start](https://iphsiibl.github.io/vibecue/?lang=en#start).
 
 No sign-in or API key required. Search suggestions run locally and your progress stays in this browser.
 

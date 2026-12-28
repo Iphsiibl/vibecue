@@ -32,6 +32,64 @@ def check_discovery(browser, base, width, height, english):
         expect(loc(field)).to_have_value(query)
         fits()
 
+    # A copy from the catalog is ready for an existing conversation. A request
+    # adds just what was typed, even when a different draft is already saved.
+    def copied(button):
+        page.evaluate('window.copied = null')
+        button.click()
+        page.wait_for_function("typeof window.copied === 'string'")
+        expect(loc('#panel')).not_to_be_visible()
+        expect(resume).to_be_hidden()
+        fits()
+        return page.evaluate('window.copied')
+
+    original = copied(loc('#results [data-copy=single-debug]'))
+    title = loc('#results a[href="#single-debug"]').inner_text()
+    click('#results a[href="#single-debug"]')
+    expect(loc('#body-text')).to_have_value(original)
+    loc('#task').fill('private-old-task')
+    click('[data-action=edit]')
+    loc('#body-text').fill('private-old-edit')
+    close()
+    search.fill(title)
+    plain = loc('#suggest [data-copy=single-debug]')
+    expect(plain).not_to_have_attribute('data-include-task', '')
+    assert copied(plain) == original
+    bug = ('I clicked Save once and got two records' if english else '点一次保存，列表多了两条记录') + f' <{marker}> & "test"'
+    search.fill(bug)
+    expect(plain).to_have_attribute('data-include-task', '')
+    expect(loc('#suggest [data-copy]').first).to_have_attribute('data-copy', 'single-debug')
+    combined = copied(plain)
+    prefix = 'Task: ' if english else '本轮任务：'
+    assert combined == prefix + bug + '\n\n' + original
+    assert page.evaluate('key => !JSON.stringify(localStorage).includes(key)', marker)
+    assert marker not in page.url
+    expect(loc(marker)).to_have_count(0)
+    click('#clear')
+    click('#results a[href="#single-debug"]')
+    expect(loc('#task')).to_have_value('private-old-task')
+    expect(loc('#body-text')).to_have_value('private-old-edit')
+    close()
+
+    for tool, request in [
+        ('scope', 'Only change the login button color' if english else '只修改登录按钮的颜色'),
+        ('acceptance', 'How do I check if login really works?' if english else '怎么验证登录功能真的生效了？'),
+    ]:
+        search.fill(request)
+        text = copied(loc(f'#suggest [data-copy="{tool}"]'))
+        assert text.count(request) == 1 and len(text) > len(request) + 100
+    # The failure symptom is identical. A request for verification must not
+    # be paired with an edit instruction anywhere on the results page.
+    for request in (['I only want to check: one save creates two records', 'Just check the fix']
+                    if english else ['只想核实，点一次保存，列表多了两条记录', '看看这次修改，先别改代码']):
+        search.fill(request)
+        expect(loc('[data-copy]:visible')).to_have_count(1)
+        text = copied(loc('#suggest [data-copy=single-review]'))
+        assert text.count(request) == 1
+        assert ('without editing code' if english else '只读') in text
+        expect(loc('[data-copy=single-debug]')).to_have_count(0)
+    click('#clear')
+
     # Browse the interactive example without persisting it, then use the original request.
     search.fill(task)
     search.press('ArrowDown')
@@ -69,6 +127,7 @@ def check_discovery(browser, base, width, height, english):
     fits()
 
     # Merely viewing another template or another step must not change Resume.
+    click('[data-kind=flows]')
     click('#results [data-case=mvp]')
     expect(loc('.ledger output')).to_contain_text('34')
     loc('#case-view .demo-switch button').last.click()
@@ -101,6 +160,7 @@ def check_discovery(browser, base, width, height, english):
     query = 'Zazula-314'
     search.fill(query)
     click('#results .empty [data-pick]')
+    click('[data-kind=flows]')
     click('#results .summary a[href="#debug"]')
     expect(loc('#task')).to_have_value(query)
     close()
@@ -150,7 +210,7 @@ def check_discovery(browser, base, width, height, english):
     search.press('Enter')
     loc('#ctx-doc').select_option('decisions')
     click('[data-page=library]')
-    goal = 'Please prepare my handoff' if english else '请帮我整理项目交接'
+    goal = 'Please update project memory' if english else '请帮我整理项目长期记忆'
     open_first(goal, 'memory', '[data-context=goal]')
     expect(loc('[data-context=goal]')).to_be_visible()
     expect(loc('#kit-preview')).to_contain_text(goal)
@@ -191,6 +251,12 @@ def check_discovery(browser, base, width, height, english):
     expect(search).to_have_value('')
     expect(loc('#suggest')).not_to_be_visible()
     expect(resume).to_be_hidden()
+    # A denied clipboard still lets the user copy the entire prompt manually.
+    page.evaluate('Object.defineProperty(navigator, "clipboard", {value:null})')
+    search.fill(bug)
+    click('#suggest [data-copy=single-debug]')
+    expect(loc('#utility textarea')).to_have_value(combined)
+    page.keyboard.press('Escape')
     assert not any(marker in address for address in requests)
     assert not errors, errors
     page.close()

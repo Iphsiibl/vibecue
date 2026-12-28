@@ -2,10 +2,9 @@
 import json
 import re
 import threading
-from http.server import ThreadingHTTPServer
 
 from playwright.sync_api import expect, sync_playwright
-from browser import BASE, CHANNEL, LocalSite, isolated_page
+from browser import BASE, CHANNEL, LocalSite, TestServer, isolated_page
 
 
 def check_roadmap(browser, base, width, height, english):
@@ -216,7 +215,7 @@ def check_roadmap(browser, base, width, height, english):
 
 if __name__ == '__main__':
     if not BASE:
-        server = ThreadingHTTPServer(('127.0.0.1', 0), LocalSite)
+        server = TestServer(('127.0.0.1', 0), LocalSite)
         threading.Thread(target=server.serve_forever, daemon=True).start()
         BASE = f'http://127.0.0.1:{server.server_port}/'
     with sync_playwright() as pw:

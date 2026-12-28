@@ -1,6 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { isTaskQuery, suggestions } from '../finder.js'
+import { singles } from '../data/singles.js'
+import { singles as english } from '../data/singles.en.js'
 
 test('common requests lead to actionable destinations across both languages', () => {
   for (const [id, ...queries] of [
@@ -54,8 +56,8 @@ test('whole requests match a task even when no template contains the sentence', 
     ['single-ui-review','我现在的首页已经不是这个图了','The screenshot shows an outdated homepage'],
     ['ui-redesign','帮我优化这个网站','Please redesign the homepage'],
     ['design','网页不好看','Please make my page look pretty'],
-    ['debug','刷新后收藏丢了','用户反馈按钮点了没有反应','点一次保存，列表多了两条记录','My bookmarks disappear on refresh','Clicking save does nothing','I can’t log in'],
-    ['rescue','AI 说修好了但还是报错','改了三次还是不行','My agent said it was fixed but it still fails'],
+    ['single-debug','刷新后收藏丢了','用户反馈按钮点了没有反应','点一次保存，列表多了两条记录','My bookmarks disappear on refresh','Clicking save does nothing','I can’t log in'],
+    ['single-debug','AI 说修好了但还是报错','改了三次还是不行','My agent said it was fixed but it still fails'],
     ['deploy','执行部署','部署后图片不显示','上线后白屏','The page is blank after deploying'],
     ['acceptance','怎么验证登录功能真的生效了？','How do I check if login really works?','How can I verify this bug is fixed?'],
   ]) {
@@ -67,6 +69,70 @@ test('whole requests match a task even when no template contains the sentence', 
       assert.equal(new Set(hits.map(hit => hit.id)).size, hits.length)
     }
   }
+})
+
+test('every single can be found by either localized name or its example, but only examples are tasks', () => {
+  for (const item of [...singles,...english]) {
+    for (const phrase of [item.title, item.example]) {
+      const first = suggestions(phrase)[0]
+      assert.equal(first?.id, item.id, phrase)
+      assert.equal(first.title, singles.find(s=>s.id===item.id).title, phrase)
+      assert.equal(isTaskQuery(phrase), phrase === item.example, phrase)
+    }
+  }
+  for (const old of ['定位报错根因','Pinpoint the root cause']) {
+    assert.equal(suggestions(old)[0].id, 'single-debug')
+    assert.equal(isTaskQuery(old), false)
+  }
+})
+
+test('everyday requests lead to a copyable prompt with specialist workflows available when requested', () => {
+  for (const [id,...queries] of [
+    ['single-debug','只按一下保存，结果多了两行','我就按了一下保存，列表里同一条内容出现了两遍','One click on save gives me two rows'],
+    ['single-race','切换太快，页面还显示上一条','快速切换两个项目后，偶尔看到旧的详情','When I switch tabs quickly I see the previous result'],
+    ['single-tests','帮我补几条测试用例','Write tests for the new behavior'],
+    ['single-handoff','换个对话接着做','I want to continue in a new chat'],
+    ['single-hero','首页不知道点哪里','Fix the hero section'],
+    ['single-polish','这个网页看起来很有 AI 味','My page looks generic'],
+    ['single-ci','GitHub Actions 红了','Our CI build failed'],
+    ['single-release','上线前还要检查什么','Are we ready to deploy?'],
+    ['single-change','增加一个搜索框会影响哪些功能','Would adding this affect existing features?'],
+    ['single-prototype','做个可点击的小程序原型','Build a clickable prototype'],
+    ['debug','我想分步排查这个报错','Use a step-by-step debugging workflow'],
+    ['rescue','打开 AI 卡死急救箱','Open the rescue kit'],
+    ['feature','给现有书架加一个收藏功能，不能影响原有搜索'],
+    ['scope','只改这一个按钮，其他别动','Only change the button color, do not change anything else'],
+  ]) {
+    for (const query of queries) assert.equal(suggestions(query)[0]?.id,id,query)
+  }
+  for (const query of ['这个问题还是没修好','AI修了三次，保存还是会出现两条数据','Tried three times but it still fails']) {
+    assert.deepEqual(suggestions(query).map(hit=>hit.id), ['single-debug','rescue','debug'], query)
+  }
+})
+
+test('verification and explicit no-edit requests never offer an editing shortcut', () => {
+  for (const [id,...queries] of [
+    ['single-review','AI 说修好了，我想确认一下','帮我检查这次修改','先别改，只检查为什么报错','先别改，帮我看看报错',
+      'The assistant says the bug is fixed. Can you confirm?', 'Review my changes', 'Just check the bug, do not edit files'],
+    ['single-ui-review','只检查首页布局，先别改','Review only the layout without changing it'],
+    ['single-release','只检查上线有没有问题','Just check if this release works'],
+  ]) {
+    for (const query of queries) assert.deepEqual(suggestions(query).map(hit=>hit.id),[id],query)
+  }
+})
+
+test('checking a reported failure stays read-only even with a strong repair keyword', () => {
+  for (const query of [
+    '只想核实，点一次保存，列表多了两条记录', '先别动手，帮我核对保存失败的原因', '只想确认旧功能是不是坏了',
+    'I only want to check: one save creates two records', 'Just confirm why Save failed',
+    'Check only: login fails', 'This bug persists. No code changes.',
+  ]) {
+    const hits = suggestions(query)
+    assert.deepEqual(hits.map(hit => hit.id), ['single-review'], query)
+    assert.equal(hits[0].readOnly, true)
+    assert.equal(isTaskQuery(query), true)
+  }
+  assert.equal(suggestions('请修复保存失败的问题，别动其他功能')[0].id, 'single-debug')
 })
 
 test('the object and context disambiguate common actions', () => {

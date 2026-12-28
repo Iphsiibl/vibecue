@@ -14,6 +14,7 @@ def check_cases(browser, base, width, height, english):
     preview = loc('dialog#case-view[open]')
     resume = loc('#jump-resume')
     cards = loc('#results .flow-card')
+    page.click('[data-kind=flows]')
     expect(cards).to_have_count(16)
     ids = cards.locator('h2 a').evaluate_all('links => links.map(link => link.hash.slice(1))')
     assert len(set(ids)) == 16

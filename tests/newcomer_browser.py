@@ -1,10 +1,9 @@
 """Check the beginner experience locally or on VIBECUE_URL with an isolated clipboard."""
 import re
 import threading
-from http.server import ThreadingHTTPServer
 
 from playwright.sync_api import expect, sync_playwright
-from browser import BASE, CHANNEL, LocalSite, isolated_page
+from browser import BASE, CHANNEL, LocalSite, TestServer, isolated_page
 
 
 def check_newcomer(browser, base, width, height, english):
@@ -128,7 +127,15 @@ def check_newcomer(browser, base, width, height, english):
     for kind, target in [('singles', 'mvp'), ('flows', 'single-spacing')]:
         click(f'[data-kind="{kind}"]')
         search.fill('Build an MVP from scratch' if target == 'mvp' else 'Give text room to breathe')
-        expect(loc(f'#results a[href="#{target}"]')).to_be_visible()
+        # A single exact match with a copy action appears once, in the recommendation.
+        visible = loc(f'#suggest a[href="#{target}"]:visible, #results a[href="#{target}"]:visible')
+        expect(visible.first).to_be_visible()
+        if target == 'single-spacing':
+            expect(visible).to_have_count(1)
+            expect(loc('#suggest [data-copy=single-spacing]')).to_be_visible()
+            expect(loc('[data-kind=singles]')).to_have_attribute('aria-pressed', 'true')
+        else:
+            expect(loc('#results a[href="#mvp"]')).to_be_visible()
         click('#clear')
         expect(loc(f'[data-kind="{kind}"]')).to_have_attribute('aria-pressed', 'true')
     assert not any('private-draft-937' in request for request in requests)
@@ -139,7 +146,7 @@ def check_newcomer(browser, base, width, height, english):
 
 if __name__ == '__main__':
     if not BASE:
-        server = ThreadingHTTPServer(('127.0.0.1', 0), LocalSite)
+        server = TestServer(('127.0.0.1', 0), LocalSite)
         threading.Thread(target=server.serve_forever, daemon=True).start()
         BASE = f'http://127.0.0.1:{server.server_port}/'
     with sync_playwright() as pw:
