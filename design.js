@@ -1,8 +1,8 @@
 import { english, t } from './i18n.js'
-import { $, copy, data, escapeText as esc, projectFor, save } from './common.js'
+import { $, copy, data, escapeText as esc, markActivity, projectFor, save } from './common.js'
 import { presetPicker } from './preset-picker.js'
 import { icon } from './icons.js'
-import { newRound } from './library.js'
+import { activateRound, newRound } from './library.js'
 import { designBrief, designDefaults, directions, focusAreas, modes, pages, readDesign } from './design-brief.js'
 
 const key = 'vibecue.design.v1'
@@ -52,12 +52,8 @@ function addToWorkflow(form, brief) {
   const task = form.mode === 'refine' ? t('仅精修反馈涉及的区域。','Refine only the areas in the feedback. ') + brief.context : brief.context
   const next = newRound(template, task, brief.notes)
   if (form.preset !== 'default') next.preset = form.preset
-  const existing = project.rounds.findIndex(r =>
-    r.template === template && r.task === task && r.notes === brief.notes && (r.preset ?? 'default') === form.preset)
-  if (existing !== -1) project.active = existing
-  else if (project.rounds.length === 1 && JSON.stringify(project.rounds[0]) === JSON.stringify(newRound(template))) {
-    project.rounds[0] = next
-  } else project.active = project.rounds.push(next) - 1
+  activateRound(project, next)
+  markActivity(template)
   save()
   location.hash = template
 }

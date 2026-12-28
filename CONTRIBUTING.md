@@ -26,11 +26,14 @@ python -m http.server 5173 --bind 127.0.0.1
 
 4. **给新工作流配图。** 将插画保存为 `assets/flows/<id>.svg`，使用 `viewBox="0 0 144 108"`。中英文共用一张图。可以参考[定位 Bug 的插画](assets/flows/debug.svg)，用一两个物件表现任务。
 
+5. **配一份可试用的案例。** 在 [cases.js](data/cases.js) 按工作流 `id` 填写中英文任务、约束、分步示例和验收方法，步骤与工作流逐一对应。在 [case-view.js](case-view.js) 注册本地演示。关闭预览应重置演示，保留用户原有的任务和进度。
+
 <details>
 <summary>其他源码位置</summary>
 
 - 语言与分类 · [i18n.js](i18n.js)
-- 新手起步与工具推荐 · [start.js](start.js) · [finder.js](finder.js) · [jump.js](jump.js)
+- 新手起步、需求匹配与带入 · [start.js](start.js) · [finder.js](finder.js) · [discovery.js](discovery.js)
+- 继续任务与进度恢复 · [jump.js](jump.js) · [storage.js](storage.js)
 - 搜索、拼接、进度与导出 · [library.js](library.js)
 - 目录、工作区与存储 · [app.js](app.js) · [workspace.js](workspace.js) · [storage.js](storage.js)
 - 工具箱与预设 · [toolkit.js](toolkit.js) · [toolkit.css](toolkit.css) · [presets.js](data/presets.js)
@@ -50,7 +53,7 @@ node --test
 <details>
 <summary>可选的浏览器测试</summary>
 
-测试默认启动临时本地站点，用独立会话和模拟剪贴板检查中英文切换、复制、草稿与进度、跨轮交接、导出和清除记录。
+测试默认启动临时本地站点，用独立会话和模拟剪贴板检查中英文切换、复制、草稿与进度、跨轮交接、导出和清除记录。修改搜索或案例时，另跑下方最后两项，检查需求带入、案例预览和继续任务。
 
 1. 运行 `python -m pip install playwright` 安装 Playwright。Windows 默认使用已安装的 Edge。其他平台请运行 `python -m playwright install chromium` 安装默认浏览器。
 2. 如需更换浏览器，设置 `BROWSER_CHANNEL`。如需测试已部署的站点，将 `VIBECUE_URL` 设为以斜杠结尾的站点地址。
@@ -62,6 +65,8 @@ python tests/toolkit_browser.py
 python tests/roadmap_browser.py
 python tests/newcomer_browser.py
 python tests/lessons_browser.py
+python tests/discovery_browser.py
+python tests/cases_browser.py
 ```
 
 </details>
@@ -98,11 +103,14 @@ Open the local site in [English](http://127.0.0.1:5173/?lang=en) or [Simplified 
 
 4. **Illustrate new workflows.** Save one illustration for both languages at `assets/flows/<id>.svg` with `viewBox="0 0 144 108"`. Use one or two objects to show the task, as in the [debugging illustration](assets/flows/debug.svg).
 
+5. **Add an interactive example.** In [cases.js](data/cases.js), use the workflow `id` to add a task, constraints, a walkthrough and a check in both languages. Match each step to its workflow step. Register the local demo in [case-view.js](case-view.js). Closing the preview should reset the demo and preserve the user's task and progress.
+
 <details>
 <summary>Other source files</summary>
 
 - Language and categories · [i18n.js](i18n.js)
-- Quick start and suggestions · [start.js](start.js) · [finder.js](finder.js) · [jump.js](jump.js)
+- Quick start, suggestions and request entry · [start.js](start.js) · [finder.js](finder.js) · [discovery.js](discovery.js)
+- Resuming tasks · [jump.js](jump.js) · [storage.js](storage.js)
 - Search, prompt assembly, progress, and exports · [library.js](library.js)
 - Catalog, workspace, and storage · [app.js](app.js) · [workspace.js](workspace.js) · [storage.js](storage.js)
 - Toolkit and presets · [toolkit.js](toolkit.js) · [toolkit.css](toolkit.css) · [presets.js](data/presets.js)
@@ -122,7 +130,7 @@ node --test
 <details>
 <summary>Optional browser tests</summary>
 
-The tests start a temporary local site by default. They use isolated sessions and a mock clipboard to check language switching, copied text, drafts, saved progress, handoffs, exports, and clearing records.
+The tests start a temporary local site by default. They use isolated sessions and a mock clipboard to check language switching, copied text, drafts, saved progress, handoffs, exports, and clearing records. For changes to search or examples, run the last two scripts below to check request entry, previews and resuming tasks.
 
 1. Run `python -m pip install playwright`. Windows uses installed Edge by default. On other platforms, run `python -m playwright install chromium` for the default browser.
 2. Set `BROWSER_CHANNEL` to select another browser. To test a deployed site, set `VIBECUE_URL` to the site URL with a trailing slash.
@@ -134,6 +142,8 @@ python tests/toolkit_browser.py
 python tests/roadmap_browser.py
 python tests/newcomer_browser.py
 python tests/lessons_browser.py
+python tests/discovery_browser.py
+python tests/cases_browser.py
 ```
 
 </details>

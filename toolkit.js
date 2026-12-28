@@ -54,7 +54,7 @@ const groups = [
   [t('协作与记忆','Collaboration'), ['memory','tokens','team','checkpoint']],
   [t('检查与交付','Quality & release'), ['audit','acceptance','deploy']],
 ]
-const hints = {
+export const hints = {
   rescue: t('反复修不好时，换个排查思路','Try a new approach when fixes keep failing.'),
   enhance: t('把一句需求写成可执行的提示词','Turn a rough idea into a clear prompt.'),
   scope: t('限定改动范围，保护已有功能','Limit edits and protect existing features.'),
@@ -75,6 +75,9 @@ const hints = {
 const title = t('开发工具箱', 'Coding toolkit')
 const key = 'vibecue.tools.v1.'
 const drafts = new Map()
+export function clearToolExample(id) {
+  if (drafts.get(id)?.samples.length) $('#kit-example').click()
+}
 export const isToolPage = page => page === 'tools' || page === 'projects' || Object.hasOwn(tools, page)
 
 function draftFor(id, reset = false) {

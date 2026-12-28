@@ -1,4 +1,5 @@
-import { $, data } from './common.js'
+import { $, data, reload } from './common.js'
+import { resumeTarget } from './storage.js'
 import { icon } from './icons.js'
 import { t } from './i18n.js'
 import { findItem } from './library.js'
@@ -46,7 +47,18 @@ export function setupJump() {
       </select>
     </label>
     <a href="#projects">${t('项目空间', 'Projects')}</a>
-    <button type="button" id="jump-resume" hidden>${t('继续任务', 'Resume')}${icon('arrow', 14)}</button>`
+    <button type="button" id="jump-resume" hidden>
+      ${t('继续任务', 'Resume')}<span class="resume-task"></span><span class="resume-step"></span>${icon('arrow', 14)}
+    </button>`
+  $('#jump-resume').onclick = () => {
+    reload()
+    const target = resumeTarget(data)
+    if (!target) return refreshJump()
+    const project = data.work[target.id]
+    project.active = target.index
+    project.rounds[target.index].index = target.step
+    location.hash = target.id
+  }
   $('#jump-situation').onchange = event => {
     const target = event.target.value
     event.target.value = ''
@@ -70,17 +82,21 @@ export function setupJump() {
 
 export function refreshJump() {
   const button = $('#jump-resume')
-  const id = data.recent.find(key => {
-    const project = data.work[key]
-    const round = project?.rounds[project.active]
-    return round && round.done.length < findItem(round.template)?.steps?.length
-  })
-  button.hidden = !id
-  if (!id) return
-  const project = data.work[id]
-  const round = project.rounds[project.active]
-  const step = findItem(round.template).steps[round.index]
-  button.title = [findItem(id).title, step?.title].filter(Boolean).join(' · ')
+  const target = resumeTarget(data)
+  button.hidden = !target
+  if (!target) {
+    button.querySelector('.resume-task').textContent = ''
+    button.querySelector('.resume-step').textContent = ''
+    button.removeAttribute('title')
+    button.removeAttribute('aria-label')
+    return
+  }
+  const round = data.work[target.id].rounds[target.index]
+  const template = findItem(round.template)
+  const task = round.task.trim().replace(/\s+/g, ' ') || template.title
+  const progress = `${target.step + 1}/${template.steps.length}`
+  button.querySelector('.resume-task').textContent = task
+  button.querySelector('.resume-step').textContent = t(`第 ${progress} 步`, `Step ${progress}`)
+  button.title = [task, progress, template.steps[target.step].title].join(' · ')
   button.setAttribute('aria-label', t('继续任务', 'Resume') + ' · ' + button.title)
-  button.onclick = () => { location.hash = id }
 }

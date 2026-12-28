@@ -1,7 +1,7 @@
 import { t } from './i18n.js'
-import { $, projectFor, save } from './common.js'
+import { $, markActivity, projectFor, save } from './common.js'
 import { icon } from './icons.js'
-import { newRound } from './library.js'
+import { activateRound, newRound } from './library.js'
 
 const goals = {
   mvp: [
@@ -98,11 +98,8 @@ export function openStart(show,closeButton) {
     const project = projectFor(id)
     const round = newRound(id, task)
     if (simple.checked) round.preset = 'beginner'
-    const existing = project.rounds.findIndex(r => r.template === id && r.task === task && r.preset === round.preset)
-    if (existing !== -1) project.active = existing
-    else if (project.rounds.length === 1 && JSON.stringify(project.rounds[0]) === JSON.stringify(newRound(id))) {
-      project.rounds[0] = round
-    } else project.active = project.rounds.push(round) - 1
+    activateRound(project, round)
+    markActivity(id)
     save()
     location.hash = id
   }

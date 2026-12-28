@@ -36,6 +36,31 @@ export function newRound(template, task = '', notes = '') {
   return { template, task, notes, handoffs: {}, edits: {}, index: 0, done: [] }
 }
 
+// Reopening the same request should keep its edits, step and handoffs.
+export function activateRound(project, next) {
+  const total = findItem(next.template).steps.length
+  let existing = -1
+  project.rounds.forEach((r, index) => {
+    if (r.template !== next.template || r.task !== next.task || r.done.length >= total) return
+    if (next.notes && next.notes !== r.notes) return
+    if (next.preset && next.preset !== r.preset) return
+    if (existing < 0 || (r.activity?.time ?? 0) >= (project.rounds[existing].activity?.time ?? 0)) existing = index
+  })
+  if (existing !== -1) {
+    project.active = existing
+    const round = project.rounds[existing]
+    const step = round.activity?.step
+    if (Number.isInteger(step) && step >= 0 && step < total) round.index = step
+    return
+  }
+  const current = project.rounds[project.active]
+  if (JSON.stringify(current) === JSON.stringify(newRound(next.template))) {
+    project.rounds[project.active] = next
+  } else {
+    project.active = project.rounds.push(next) - 1
+  }
+}
+
 export function finishStep(round) {
   const steps = findItem(round.template)?.steps
   if (!steps?.[round.index]) return

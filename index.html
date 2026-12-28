@@ -28,6 +28,8 @@
   <link rel="stylesheet" href="jump.css">
   <link rel="stylesheet" href="guide.css">
   <link rel="stylesheet" href="first.css">
+  <link rel="stylesheet" href="discovery.css">
+  <link rel="stylesheet" href="cases.css">
   <script type="module" src="app.js"></script>
 </head>
 <body>
@@ -52,10 +54,10 @@
     <section class="hero library-hero">
       <div class="intro">
         <h1><span>Vibe Coding<svg aria-hidden="true" viewBox="0 0 300 16" preserveAspectRatio="none"><path d="M3 13Q124 -4 296 8Q160 5 11 16Z" fill="#ff5b22"/></svg></span> 提示词工厂</h1>
-        <p id="intro-text" data-en="Copy a prompt and paste it into your AI coding assistant.">选好提示词，复制后发给你的 AI 编程助手。</p>
+        <p id="intro-text" data-en="Describe your task, then copy a prompt for your AI coding assistant.">说说想做什么，选好提示词后发给 AI 编程助手。</p>
         <div class="search">
           <i data-icon="search" data-size="21"></i>
-          <input id="search" type="search" aria-label="搜索工具、工作流和提示词" data-en-label="Search tools, workflows and prompts" autocomplete="off" placeholder="搜索工具或问题，如「网页不好看」">
+          <input id="search" type="search" aria-label="搜索提示词或描述需求" data-en-label="Search prompts or describe a task" aria-controls="suggest results" autocomplete="off" placeholder="搜索或输入需求，如「我想做个记账软件」">
           <kbd>/</kbd>
           <button class="quiet" id="clear" aria-label="清空搜索" data-en-label="Clear search" hidden><i data-icon="close"></i></button>
         </div>
@@ -108,6 +110,7 @@
   </footer>
   <dialog id="panel" aria-labelledby="panel-title"></dialog>
   <dialog id="utility" aria-labelledby="utility-title"></dialog>
+  <dialog id="case-view" aria-labelledby="case-title"></dialog>
   <div class="toast" role="status" id="toast" hidden></div>
 </body>
 </html>

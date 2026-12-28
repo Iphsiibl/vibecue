@@ -1,5 +1,5 @@
 import { t, siteLink } from './i18n.js'
-import { $, bookmark, clearData, copy, data, escapeText as esc, notify, projectFor, remember, save, utility } from './common.js'
+import { $, bookmark, clearData, copy, data, escapeText as esc, markActivity, notify, projectFor, remember, save, utility } from './common.js'
 import { compose, editKey, exportRounds, findItem, finishStep, newRound } from './library.js'
 import { icon } from './icons.js'
 import { clearDesign } from './design.js'
@@ -45,6 +45,7 @@ export function openGuide() {
       clearStart()
       clearDesign()
       clearTools()
+      $('#clear').click()
       dialog.close()
       panel.close()
       notify(t('已清除本地记录', 'Local data cleared'))
@@ -157,6 +158,7 @@ function startRound(item, project, round, iteration, refresh) {
     if (iteration && round.preset) next.preset = round.preset
     if (iteration) next.handoffs[0] = $('#previous').value.trim()
     project.active = project.rounds.push(next) - 1
+    markActivity(item.id)
     dialog.close()
     refresh()
   }
@@ -227,6 +229,7 @@ export function openWorkspace(item) {
     }
     panel.oninput = event => {
       const {id, value} = event.target
+      if (id === 'rounds') return
       status.hidden = true
       if (id === 'round-preset') {
         round.preset = value
@@ -245,6 +248,7 @@ export function openWorkspace(item) {
         $('[data-action=restore]').hidden = false
       }
       if ($('#length')) $('#length').textContent = lengthLabel(round)
+      markActivity(item.id)
       save()
     }
     panel.onclick = event => {
@@ -291,17 +295,20 @@ export function openWorkspace(item) {
         }
         case 'restore':
           delete round[editKey]?.[round.index]
+          markActivity(item.id)
           refresh()
           break
         case 'next':
           undoStep = {round, done: [...round.done], index: round.index}
           finishStep(round)
+          markActivity(item.id)
           refresh()
           break
         case 'undo-step':
           round.done = undoStep.done
           round.index = undoStep.index
           undoStep = null
+          markActivity(item.id)
           refresh()
           break
         case 'iteration': case 'fresh':

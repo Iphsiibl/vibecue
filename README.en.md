@@ -34,7 +34,13 @@
 
 3. Check the result. When it matches your goal, select **Mark done**.
 
-No sign-in or API key required. Your progress stays in this browser.
+No sign-in or API key required. Search suggestions run locally and your progress stays in this browser.
+
+## Start with your own request
+
+- On the [homepage](https://iphsiibl.github.io/vibecue/?lang=en), type “Add a favorites filter to my bookshelf and keep title search.” Select **Extend an existing app** to fill in the task with your words.
+- Want to try the filter first? Select **Example** on the suggested workflow and toggle **Favorites only**. Choose **Use my request** to keep your words or **Use example** to bring in the sample task, constraints and checks. Select **Choose a template** to browse other workflows.
+- **Resume** returns to the last unfinished round and step you worked on. Browsing other templates or previewing examples keeps your place.
 
 ## One app, three examples
 

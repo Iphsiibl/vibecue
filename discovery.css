@@ -1,0 +1,36 @@
+.flow-card .card-foot { flex-wrap: wrap; gap: 2px 22px }
+[data-case] { color: var(--muted); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: #d7d8dd }
+[data-case]:hover { text-decoration-color: currentColor; color: var(--strong) }
+.grid .flow-card .card-foot { gap: 0 16px; flex-direction: row-reverse; justify-content: flex-end; margin-block: -5px }
+.empty [data-pick] { margin: 8px }
+
+#suggest.task-picks { display: block; padding: 0 0 20px; margin-bottom: 0; border: none }
+.pick-head, .pick-name { display: flex; align-items: center; justify-content: space-between; gap: 10px }
+.pick-head { margin-bottom: 6px }
+.pick-head h2 { font-size: 15px; font-weight: 600; color: var(--ink) }
+.pick-head button { color: var(--strong); min-height: 36px; font-size: 13px; flex-shrink: 0 }
+.pick-head button:hover { text-decoration: underline; text-underline-offset: 3px }
+.pick-options { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(230px,100%),1fr)); gap: 14px }
+.pick-option {
+  position: relative; padding: 16px 18px; border-radius: 12px; border: 1px solid var(--line);
+}
+.pick-option:first-child { background: #fff8f3; border-color: #ffcfb8 }
+.pick-option:hover, .pick-option:focus-within { border-color: var(--accent) }
+#suggest .pick-option a { display: block; color: var(--ink) }
+.pick-option a::after { content: ""; position: absolute; inset: 0 }
+.pick-option [data-case] { position: relative; font-size: 13px; min-height: 36px; margin: 4px 0 -8px }
+.pick-name { font-size: 16px; font-weight: 650 }
+.pick-why { display: block; font-size: 14px; line-height: 1.65; color: var(--muted); font-weight: 400; margin-top: 6px }
+@media (max-width: 800px) {
+  .results .flow-card .card-foot { gap: 0 16px; flex-direction: row-reverse; justify-content: flex-end; margin-block: -5px }
+  .flow-card [data-case] { min-height: 36px }
+  .pick-options { grid-template-columns: 1fr; gap: 10px }
+  .pick-option { padding: 12px 15px }
+  .pick-name { font-size: 15px }
+  .pick-why { font-size: 13px; margin-top: 3px }
+}
+@media (max-width: 365px) {
+  .results .flow-card .card-foot { column-gap: 10px }
+  .flow-card [data-case] { font-size: 12px }
+  .pick-head h2 { font-size: 14px }
+}

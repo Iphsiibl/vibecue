@@ -180,7 +180,7 @@ kbd {
 @media (max-width: 740px) {
   .intro h1 { font-size: clamp(23px, 7.2vw, 35px) }
   :lang(en) .intro h1 { font-size: clamp(20px, 6.2vw, 34px) }
-  .library-hero { grid-template-columns: 1fr; gap: 14px; text-align: center; padding: 22px 0 20px }
+  .library-hero { grid-template-columns: minmax(0,1fr); gap: 14px; text-align: center; padding: 22px 0 20px }
   .library-hero .factory { grid-row: 1; width: min(48vw, 225px); justify-self: center }
   .library-hero #jump { justify-content: center }
 }

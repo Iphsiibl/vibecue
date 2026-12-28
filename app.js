@@ -1,12 +1,14 @@
 import { t, english, setupLanguage, categoryLabel } from './i18n.js'
 import { icon } from './icons.js'
 import { findItem, categories, selectItems } from './library.js'
-import { $, bookmark, copy, data, notify, remember, save } from './common.js'
+import { $, bookmark, copy, data, notify, reload, remember, save } from './common.js'
 import { openWorkspace, openGuide, openFirst } from './workspace.js'
 import { showDesigner } from './design.js'
 import { isToolPage, showTools } from './toolkit.js'
 import { setupJump, refreshJump } from './jump.js'
-import { suggestions } from './finder.js'
+import { isTaskQuery, suggestions } from './finder.js'
+import { caseButton, showPicks, startRequest } from './discovery.js'
+import { openCase } from './case-view.js'
 
 setupLanguage()
 setupJump()
@@ -21,11 +23,15 @@ const pages = {
 const panel = $('#panel')
 const results = $('#results')
 const search = $('#search')
+const libraryHint = t('搜索或输入需求，如「我想做个记账软件」','Search or try “Build an expense tracker”')
+search.placeholder = libraryHint
 const suggest = $('#suggest')
 const filterPanel = $('#filter-panel')
 const filterToggle = $('#filter-toggle')
 const activeFilters = $('#active-filters')
 let kindBeforeSearch
+let picking = false
+let carryRequest = false
 all('[data-icon]').forEach(el => { el.outerHTML = icon(el.dataset.icon, el.dataset.size) })
 
 function card(item, index) {
@@ -33,7 +39,7 @@ function card(item, index) {
   const round = project?.rounds[project.active]
   const count = round?.done.length
   const total = round ? findItem(round.template).steps?.length : item.steps?.length
-  const progress = count ? (count === total ? t('已完成', 'Completed') : t(`继续 · ${count}/${total}`, `Resume · ${count}/${total}`)) : ''
+  const progress = count ? (count === total ? t('已完成', 'Completed') : t(`已完成 ${count}/${total}`, `${count}/${total} done`)) : ''
   // Give short Chinese descriptions a natural break at the comma on narrow screens.
   const description = english ? item.desc : `<span>${item.desc.replaceAll('，', '，</span><span>')}</span>`
   return `<article class="card${item.steps ? ' flow-card' : ''}">
@@ -44,7 +50,8 @@ function card(item, index) {
       <p>${description}</p>
     </div>
     <div class="card-foot">
-      ${item.steps ? `<span class="${progress ? 'progress' : ''}">${progress || t(`${total} 步`, `${total} steps`)} ${icon('arrow',15)}</span>` :
+      ${item.steps ? `${caseButton(item)}
+        <span class="${progress ? 'progress' : ''}">${progress || t(`${total} 步`, `${total} steps`)} ${icon('arrow',15)}</span>` :
         `<button data-copy="${item.id}" title="${t('复制原始提示词。如需复制修改版，请打开详情。', 'Copy the original prompt. Open the prompt to copy your edits.')}">${icon('copy', 15)}${t('复制原文','Copy original')}</button>`}
     </div>
     ${bookmark(item)}
@@ -65,11 +72,11 @@ function render(chooseKind = false) {
   const emptyCollection = (state.page === 'saved' || state.page === 'recent') && !data[state.page].length
   $('.search').hidden = $('.toolbar').hidden = $('#intro-text').hidden = emptyCollection
   if (emptyCollection) resetOptions()
-  const selected = selectItems(design ? {...state, page:'library'} : state, data)
-  const shortcuts = state.page === 'library' ? suggestions(state.query) : []
-  suggest.hidden = !shortcuts.length
-  suggest.innerHTML = shortcuts.length ? `<span>${t('试试看','Try this')}</span>` +
-    shortcuts.map(({id,title}) => `<a href="#${id}">${title}${icon('arrow',15)}</a>`).join('') : ''
+  const selected = selectItems(design ? {...state, page:'library'} : picking ? {...state, query:''} : state, data)
+  const shortcuts = state.page === 'library' && !picking ? suggestions(state.query) : []
+  carryRequest = picking || (state.page === 'library' && isTaskQuery(state.query) &&
+    (!shortcuts.length || shortcuts.some(hit => hit.id !== 'projects' && hit.id !== 'presets')))
+  showPicks(suggest, shortcuts, carryRequest, picking)
   $('.catalog').hidden = !!shortcuts.length && !selected.length && state.category === '全部'
   $('.design-entry').hidden = design || state.category !== '界面设计'
   const grouped = { flows: selected.filter(i => i.steps), singles: selected.filter(i => !i.steps) }
@@ -100,7 +107,8 @@ function render(chooseKind = false) {
       state.page === 'saved' ? t('点击提示词旁的书签，即可加入收藏', 'Use the bookmark beside a prompt to save it here.') : t('使用过的提示词会显示在这里', 'Your recently used prompts will appear here.')
     const target = selected.length ? (state.kind === 'flows' ? t('独立提示词', 'prompts') : t('工作流', 'workflows')) : ''
     results.innerHTML = `<div class="empty">${icon(selected.length || filtered ? 'search' : state.page === 'saved' ? 'bookmark' : 'history',30)}
-      <h2>${message}</h2><button class="outline">${target ? t('查看', 'Show ') + target : filtered ? t('清空筛选', 'Clear filters') : t('浏览提示词库', 'Explore the library')}</button></div>`
+      <h2>${message}</h2><button class="outline">${target ? t('查看', 'Show ') + target : filtered ? t('清空筛选', 'Clear filters') : t('浏览提示词库', 'Explore the library')}</button>
+      ${state.page === 'library' && !target && state.query.trim() && !picking ? `<button class="primary" data-pick>${t('带着原话选模板','Choose a template for this request')}</button>` : ''}</div>`
     results.querySelector('button').onclick = () => {
       if (target) render(true)
       else if (filtered) reset()
@@ -115,6 +123,7 @@ function resetFilters() {
 }
 
 function resetOptions() {
+  picking = false
   if (kindBeforeSearch && state.page !== 'design') state.kind = kindBeforeSearch
   kindBeforeSearch = null
   state.query = search.value = ''
@@ -131,6 +140,7 @@ filterToggle.onclick = () => showFilters(filterPanel.hidden)
 activeFilters.querySelector('button').onclick = () => { resetFilters(); render(true); filterToggle.focus() }
 $('#filters').innerHTML = categories.map(c => `<button data-category="${c}">${categoryLabel(c)}</button>`).join('')
 search.oninput = () => {
+  picking = false
   if (!state.query && search.value) kindBeforeSearch = state.kind
   if (!search.value && kindBeforeSearch) {
     state.kind = kindBeforeSearch
@@ -142,6 +152,10 @@ search.oninput = () => {
 search.onkeydown = event => {
   if (event.isComposing || event.keyCode === 229) return
   if (event.key === 'Enter' && !suggest.hidden) suggest.querySelector('a')?.click()
+  if (event.key === 'ArrowDown' && !suggest.hidden && suggest.querySelector('a')) {
+    event.preventDefault()
+    suggest.querySelector('a').focus()
+  }
   if (event.key === 'Escape' && search.value) $('#clear').click()
 }
 $('#clear').onclick = () => { search.value = ''; search.oninput(); search.focus() }
@@ -168,8 +182,26 @@ document.addEventListener('keydown', event => {
   }
 })
 document.addEventListener('click', event => {
+  const link = event.target.closest('#suggest a, #results .summary a')
+  if (link && carryRequest && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+    event.preventDefault()
+    startRequest(link.hash.slice(1), state.query.trim())
+    return
+  }
   const button = event.target.closest('button')
   if (!button) return
+  if (button.hasAttribute('data-pick')) {
+    picking = !picking
+    if (picking) resetFilters()
+    render(true)
+    if (picking) results.querySelector('.summary a')?.focus()
+    else search.focus()
+    return
+  }
+  if (button.dataset.case) {
+    openCase(findItem(button.dataset.case), carryRequest ? state.query.trim() : '')
+    return
+  }
   const { bookmark: id, copy: copyId } = button.dataset
   if (id) {
     const active = data.saved.includes(id)
@@ -191,6 +223,7 @@ document.addEventListener('click', event => {
 
 function route() {
   showFilters(false)
+  if ($('#case-view').open) $('#case-view').close()
   const hash = location.hash.slice(1)
   const item = findItem(hash)
   if (!results.children.length) {
@@ -217,9 +250,7 @@ function route() {
   $('.hero').classList.toggle('library-hero', page === 'library')
   $('.hero').hidden = design || kit
   suggest.hidden = true
-  search.placeholder = page === 'library'
-    ? t('搜索工具或问题，如「网页不好看」','Search tools or describe a problem…')
-    : t('搜索工作流或提示词','Search workflows or prompts…')
+  search.placeholder = page === 'library' ? libraryHint : t('搜索工作流或提示词','Search workflows or prompts…')
   $('.catalog').hidden = kit
   $('#toolkit').hidden = !kit
   $('#filters').hidden = design
@@ -254,8 +285,18 @@ panel.addEventListener('close', () => {
   if (panel.open) return
   const hash = location.hash.slice(1)
   if (findItem(hash) || hash === 'guide' || hash === 'start') history.replaceState(null, '', '#' + state.page)
+  reload()
   render()
   results.querySelector(`a[href="#${CSS.escape(hash)}"]`)?.focus({preventScroll:true})
+})
+// Keep the label in sync with other tabs without replacing an editor's live draft.
+window.addEventListener('storage', () => {
+  if (panel.open || state.page !== 'library') return
+  reload()
+  refreshJump()
+})
+$('#case-view').addEventListener('close', event => {
+  if (!event.target.open) event.target.replaceChildren()
 })
 window.addEventListener('hashchange', route)
 route()

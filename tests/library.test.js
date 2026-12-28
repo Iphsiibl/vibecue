@@ -1,12 +1,35 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {
-  compose, exportRounds, findItem, finishStep, library, newRound, selectItems,
+  activateRound, compose, exportRounds, findItem, finishStep, library, newRound, selectItems,
 } from '../library.js'
 
 const mvp = findItem('mvp')
 const feature = findItem('feature')
 const single = findItem('single-handoff')
+
+test('再次带入原话，沿用最近编辑的未完轮次、备注、预设和步骤', () => {
+  const project = { active:0, rounds:[newRound(mvp.id)] }
+  const request = newRound(mvp.id, '给书架加筛选')
+  activateRound(project, request)
+  assert.equal(project.rounds.length, 1)
+  request.notes = '保留排序'
+  request.preset = 'beginner'
+  finishStep(request)
+  request.activity = { time:25, step:1 }
+  request.index = 0
+  activateRound(project, newRound(mvp.id, request.task, '另一份要求'))
+  assert.equal(project.active, 1)
+  activateRound(project, newRound(mvp.id, request.task))
+  assert.equal(project.active, 0)
+  assert.equal(request.index, 1)
+  assert.equal(request.notes, '保留排序')
+  assert.equal(request.preset, 'beginner')
+  while (request.index < mvp.steps.length) finishStep(request)
+  activateRound(project, newRound(mvp.id, request.task, request.notes))
+  assert.equal(project.active, 2)
+  assert.deepEqual(project.rounds[2].done, [])
+})
 
 test('单条复制省略空白输入、使用说明和示例，允许覆盖正文', () => {
   const round = newRound(single.id, '   ', '\n')

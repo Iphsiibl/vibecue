@@ -3,7 +3,37 @@ import { findItem, newRound } from './library.js'
 import { isPreset } from './data/presets.js'
 
 const key = 'vibecue.local.v1'
-const empty = () => ({ saved: [], recent: [], view: 'list', work: {}, generation: 0, preset: '', records: [] })
+const empty = () => ({ version: 2, saved: [], recent: [], view: 'list', work: {}, generation: 0, preset: '', records: [] })
+
+function canResume(round, step) {
+  const steps = findItem(round.template)?.steps
+  if (!Number.isInteger(step) || !steps?.[step] || round.done.length >= steps.length) return false
+  return round.done.length || round.task.trim() || round.notes.trim() ||
+    [round.handoffs, round.edits, round.editsEn].some(fields =>
+      Object.values(fields ?? {}).some(text => typeof text === 'string' && text.trim()))
+}
+
+// A round's last edited step is independent of the step currently being viewed.
+function recordActivity(round, time) {
+  if (canResume(round, round.index)) {
+    round.activity = { time, step: round.index }
+  } else {
+    delete round.activity
+  }
+}
+
+export function resumeTarget(data) {
+  let target
+  for (const [id, project] of Object.entries(data.work)) {
+    project.rounds.forEach((round, index) => {
+      const activity = round.activity
+      if (!Number.isSafeInteger(activity?.time) || activity.time <= (target?.time ?? 0)) return
+      if (!canResume(round, activity.step)) return
+      target = { id, index, step: activity.step, time: activity.time }
+    })
+  }
+  return target
+}
 
 function read(raw) {
   const data = empty()
@@ -24,6 +54,19 @@ function read(raw) {
         Array.isArray(round.done) && Number.isInteger(round.index) && round.index >= 0 &&
         round.index <= (item.steps?.length ?? 0) && round.edits && round.handoffs
     })) data.work[id] = project
+  }
+  // Older versions stored visit order only. Freeze that estimate before the next visit.
+  if (!value.version) {
+    let rank = 0
+    for (const id of [...new Set([...data.recent, ...Object.keys(data.work)])].reverse()) {
+      const project = data.work[id]
+      if (!project || !findItem(id)?.steps) continue
+      const active = project.rounds[project.active]
+      for (const round of project.rounds) {
+        if (round !== active) recordActivity(round, ++rank)
+      }
+      recordActivity(active, ++rank)
+    }
   }
   return data
 }
@@ -56,12 +99,14 @@ function merge(base, local, latest, active) {
 export function createStore(storage, warn) {
   const data = empty()
   let snapshot = null
+  let lastActivity = 0
 
   function reload() {
     try {
       const raw = storage().getItem(key)
       if (raw !== snapshot && JSON.stringify(data) === JSON.stringify(read(snapshot))) {
         Object.assign(data, read(raw))
+        lastActivity = resumeTarget(data)?.time ?? 0
         snapshot = raw
       }
     } catch {
@@ -106,8 +151,15 @@ export function createStore(storage, warn) {
     return data.work[id] ??= { active: 0, rounds: [newRound(id)] }
   }
 
+  function markActivity(id) {
+    const project = data.work[id]
+    if (!project || !findItem(id)?.steps) return
+    lastActivity = Math.max(Date.now(), lastActivity + 1)
+    recordActivity(project.rounds[project.active], lastActivity)
+  }
+
   return {
-    data, projectFor, save, reload,
+    data, projectFor, markActivity, save, reload,
     remember: id => save({ active: id, recent: id }),
     clearData: () => save({ clear: true }),
   }

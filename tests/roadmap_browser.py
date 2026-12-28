@@ -44,7 +44,9 @@ def check_roadmap(browser, base, width, height, english):
 
     jump = loc('#jump-situation')
     expect(jump.locator('optgroup')).to_have_count(4)
-    expect(jump.locator('option')).to_have_count(18)
+    expect(jump.locator('option')).to_have_count(20)
+    for option in ('single-ui-minimal', 'single-readme-minimal'):
+        expect(jump.locator(f'option[value="{option}"]')).to_have_count(1)
     jump.select_option('single-first-visit')
     expect(page).to_have_url(url + '#single-first-visit')
     expect(loc('#panel-title')).to_have_text('First-time user walkthrough' if english else '新手视角全站体验与改进')

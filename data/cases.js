@@ -1,0 +1,421 @@
+// These are worked examples. Only task and keep go into a new round.
+export const cases = {
+  mvp: {
+    zh: {
+      title: '按月查看分类支出',
+      task: '做一个本地记账网页。每笔支出填日期、金额和分类，选一个月就能看到总支出和各类小计。',
+      keep: '无需登录，记录留在当前浏览器。刷新后能找回，金额为空或小于等于零时不记账。',
+      steps: [
+        '首版只做记支出和查月账，先不做预算提醒或多设备同步。',
+        '金额按分保存，先按年月筛选，再按分类相加。',
+        '在空账本记下 7 月餐饮 28 元、交通 6 元，再记 8 月餐饮 20 元。',
+        '输入负数时保留日期和分类，提示修正金额，月合计不变。',
+        '写下首次记账和查看其他月份的步骤，请试用者找出 7 月花得最多的分类。',
+      ],
+      check: '刷新后选 7 月，应看到餐饮 28 元、交通 6 元，合计 34 元。切到 8 月，合计应为 20 元。',
+    },
+    en: {
+      title: 'Monthly spending by category',
+      task: 'Build a local expense tracker. Enter a date, amount and category, then pick a month to see the total and a breakdown by category.',
+      keep: 'No sign-in. Keep entries in this browser after a refresh. Reject blank amounts, zero and negative values.',
+      steps: [
+        'Start with expense entry and monthly totals. Leave budget alerts and device sync for later.',
+        'Store amounts in cents. Filter by year and month before adding up each category.',
+        'In an empty ledger, enter $28 for food and $6 for transit in July, then $20 for food in August.',
+        'For a negative amount, keep the date and category, flag the amount and leave the total unchanged.',
+        'Write a quick guide to entering an expense and changing months. Ask a tester to find the largest July category.',
+      ],
+      check: 'Refresh and select July. Food should show $28 and transit $6, for a total of $34. Switch to August and expect $20.',
+    },
+  },
+  feature: {
+    zh: {
+      title: '给书架加收藏筛选',
+      task: '我的网页书架已经能搜书名。给每本书加一颗可以点亮和取消的星星，再加一个「只看收藏」开关。',
+      keep: '搜索和收藏筛选要同时生效。关闭开关时保留搜索词和原排序，刷新后保留星标。',
+      steps: [
+        '用《小王子》《小岛》《月亮与六便士》试用。只给《小王子》加星。',
+        '找出书籍编号、搜索结果和排序分别在哪里处理，收藏状态按编号保存。',
+        '打开开关后从当前搜索结果中筛出收藏，取消星标时立即更新列表。',
+        '对照开关前后的书名和顺序，再试一次取消最后一项收藏。',
+      ],
+      check: '搜「小」应有两本书。打开「只看收藏」应只剩《小王子》，关掉后《小岛》重新出现，搜索词还在。',
+    },
+    en: {
+      title: 'Favorite books on a shelf',
+      task: 'My web bookshelf already has title search. Add a star I can toggle on each book and a Favorites only switch.',
+      keep: 'Apply both filters together. Keep the query and original order when I turn the switch off. Preserve stars after a refresh.',
+      steps: [
+        'Start with The Little Prince, Little Island and The Moon and Sixpence. Star only The Little Prince.',
+        'Locate the book IDs, title search and sorting logic. Store favorites by book ID.',
+        'Filter the current results when the switch is on. Update the list immediately when a star is removed.',
+        'Compare titles and order with the switch on and off. Try removing the last favorite.',
+      ],
+      check: 'Search for “Little” to see two books. Favorites only should leave The Little Prince. Turn it off to restore Little Island and keep the query.',
+    },
+  },
+  debug: {
+    zh: {
+      title: '同名书的星标一起亮了',
+      task: '书架上有两本《小王子》，编号为 17 和 42。给 17 加星时，42 也亮了。找出原因，让两本书能分别收藏。',
+      keep: '保留已有收藏和搜索。先用测试书架复现，查清同名记录在哪一步被混在了一起。',
+      steps: [
+        '给 17 加星，记录 42 的状态。再把 42 临时改成另一个书名作对照。',
+        '跟踪点击时传入的编号、保存的值和显示星标的条件，找出第一个混淆两本书的位置。',
+        '先写出旧代码会失败的同名用例。若证实按书名判断，就在出错处改用唯一编号。',
+        '分别收藏、取消和刷新，再用不同书名复查原有行为。',
+      ],
+      check: '只给 17 加星并刷新，42 应保持未选。再给 42 加星，取消 17 后应只剩 42 亮着。',
+    },
+    en: {
+      title: 'Two copies of the same book',
+      task: 'My shelf has two copies of The Little Prince, IDs 17 and 42. Starring 17 also stars 42. Find the cause and let me save them separately.',
+      keep: 'Preserve existing favorites and search. Reproduce the bug on a test shelf and find where the two records get mixed up.',
+      steps: [
+        'Star 17 and note what happens to 42. Repeat with a different title for 42 as a control.',
+        'Trace the clicked ID, the stored value and the display rule to find the first point where the copies become indistinguishable.',
+        'Write a failing duplicate-title test. If a title comparison is the cause, use the unique ID at that point.',
+        'Retry starring, unstarring and refreshing. Recheck the different-title case.',
+      ],
+      check: 'Star only 17 and refresh. Copy 42 should stay unstarred. Star 42 and unstar 17. Only 42 should remain starred.',
+    },
+  },
+  ui: {
+    zh: {
+      title: '能回到原图的摄影作品集',
+      task: '把摄影作品集草图做成网页。访客可以切换系列、打开大图，关闭时回到刚才的照片。',
+      keep: '手机不靠悬停就能操作。桌面支持键盘浏览，长标题和竖幅照片都要完整可见。',
+      steps: [
+        '先展示系列名称和代表作，把拍摄器材等说明放进大图详情。',
+        '宽屏并排展示缩略图，窄屏让长标题自然换行，横竖照片各试一张。',
+        '记录打开大图的缩略图，关闭时恢复该图的键盘焦点和浏览位置。',
+        '在 390 和 1440 像素宽度对照同一系列，检查裁切、焦点和页面横向滚动。',
+      ],
+      check: '滚到第二屏，用键盘打开一张照片再按 Esc。页面应留在原处，焦点回到那张缩略图。',
+    },
+    en: {
+      title: 'A photo gallery that remembers your place',
+      task: 'Turn my portfolio sketch into a responsive site. Visitors can switch collections, open a photo and return to it when they close the viewer.',
+      keep: 'Make every action available by touch and keyboard. Show full titles and portrait photos without clipping.',
+      steps: [
+        'Lead with the collection name and a featured photo. Put camera details in the viewer.',
+        'Arrange thumbnails side by side on wide screens and wrap long titles on phones. Try landscape and portrait images.',
+        'Remember the thumbnail that opened the viewer. Restore its focus and scroll position on close.',
+        'Compare the same collection at 390 and 1440 pixels. Check cropping, focus and horizontal overflow.',
+      ],
+      check: 'Scroll down one screen, open a photo with the keyboard and press Esc. The page should stay put with focus back on the thumbnail.',
+    },
+  },
+  refactor: {
+    zh: {
+      title: '订单页和导出共用折扣规则',
+      task: '订单页和导出脚本各算一次九折价。确认两处规则一致后，把计算逻辑提取到一处。',
+      keep: '老订单仍按原方式舍入到分。保留导出列顺序、金额格式和无效金额提示。',
+      steps: [
+        '比较两处折扣计算的输入和舍入时机，保留各自的展示格式。',
+        '用 100 元、会产生半分钱的 10.05 元和空金额，记录两处原始输出或报错。',
+        '先提取折扣函数，再逐个替换订单页和导出脚本的调用，每次都重跑用例。',
+        '对照重构前后的页面和导出文件，确认下次改折扣率只需改一个地方。',
+      ],
+      check: '打开 10.05 元的测试订单并导出。折后金额应与旧版记录一致，文件列名和顺序也应保持原样。',
+    },
+    en: {
+      title: 'One discount rule for orders and exports',
+      task: 'The order page and export script each calculate a 10% discount. Confirm they use the same rule and move the calculation to one place.',
+      keep: 'Preserve cent rounding for old orders, export column order, amount formatting and invalid amount messages.',
+      steps: [
+        'Compare inputs and when rounding occurs. Keep display formatting specific to each caller.',
+        'Record both outputs or errors for $100, a half-cent rounding case of $10.05 and a blank amount.',
+        'Extract the discount calculation, switch one caller at a time and run the checks after each change.',
+        'Compare the page and export against the originals. Check that a future rate change would touch one place.',
+      ],
+      check: 'Open and export the $10.05 test order. Compare the discounted amount with the old result and verify that column names and order are unchanged.',
+    },
+  },
+  release: {
+    zh: {
+      title: '让文档站的文章链接可直接打开',
+      task: '把静态文档站发布到 GitHub Pages 的 /guide/ 子路径。用户从聊天里直接打开入门文章时，也要能看到配图。',
+      keep: '先在本地按相同子路径预览。只发布公开文件，发布前和我确认目标仓库及版本。',
+      steps: [
+        '核对发布目录、文章地址和配图路径，排除本地配置与测试数据。',
+        '在本地直接打开 /guide/start.html，刷新并检查样式和配图是否加载。',
+        '确认目标和授权后发布已核对的版本，记下线上地址、构建记录和恢复方法。',
+        '用新窗口核对线上版本，再从首页和直达链接各进入一次入门文章。',
+      ],
+      check: '把线上入门文章链接粘到无痕窗口，刷新后配图应可见，点「返回首页」应回到 /guide/。',
+    },
+    en: {
+      title: 'Share a direct link to a guide',
+      task: 'Publish a static docs site under /guide/ on GitHub Pages. Someone opening the getting-started article from a chat should see its images.',
+      keep: 'Preview locally at the same path. Publish only public files and confirm the repository and version with me first.',
+      steps: [
+        'Check the publish directory, article URLs and image paths. Exclude local settings and test data.',
+        'Open /guide/start.html directly on the local server. Reload and check the styles and images.',
+        'Once the target and permission are clear, publish the reviewed version. Record the URL, build and recovery steps.',
+        'Check the live version in a fresh window. Reach the article through the homepage and by direct link.',
+      ],
+      check: 'Paste the live article URL into a private window. Images should survive a reload and Back to home should lead to /guide/.',
+    },
+  },
+  api: {
+    zh: {
+      title: '给笔记生成三条摘要',
+      task: '给笔记编辑器加一个「生成摘要」按钮。选中文字后预览三条要点，确认后才追加到原文下方。',
+      keep: '只发送选区，密钥留在服务端。取消或请求失败时保留原文，未经授权只用模拟数据。',
+      steps: [
+        '用一段含日期、负责人和交付物的会议记录定标准，信息不足时不编造细节。',
+        '用模拟响应试一遍预览、取消、失败重试，确认旧请求不会覆盖新摘要。',
+        '在服务端校验长度和返回格式。缺少安全入口或调用授权时保留模拟模式。',
+        '逐条对照原文中的三项事实，分开记录模拟结果和真实调用的耗时、用量。',
+      ],
+      check: '选中「小林周五提交样稿」，生成后先取消，原文应不变。再次生成并确认，摘要只追加一次。',
+    },
+    en: {
+      title: 'Preview a three-point note summary',
+      task: 'Add a Summarize button to my notes editor. Preview three points from selected text and append them below the note only after I confirm.',
+      keep: 'Send only the selection. Keep keys on the server and the note intact on cancellation or failure. Use mock data until authorized.',
+      steps: [
+        'Use meeting notes with a date, owner and deliverable. Leave missing details unspecified.',
+        'Mock preview, cancellation and retry after failure. Check that a late reply cannot overwrite a newer summary.',
+        'Check length and response format on the server. Stay in mock mode until a secure endpoint and permission are available.',
+        'Compare all three facts with the source. Separate mock results from measured latency and usage for live calls.',
+      ],
+      check: 'Select “Lin will send the draft on Friday.” Generate and cancel to keep the note unchanged. Generate again and confirm to append one summary.',
+    },
+  },
+  performance: {
+    zh: {
+      title: '一万条笔记里快速搜索',
+      task: '笔记有一万条时，每输入一个字都要等。请找出搜索停顿的原因，缩短从输入到结果出现的时间。',
+      keep: '搜索范围、结果顺序和数量保持一致。编辑笔记后必须能立即搜到新内容。',
+      steps: [
+        '固定设备和一万条样例，多次输入「旅行」，记录结果出现的耗时和匹配编号。',
+        '分别测量文本处理、筛选、排序和列表绘制，找出阻塞显示的环节。',
+        '若重复处理文本最慢，只预存可搜索文本，并在笔记编辑后更新它。',
+        '按原条件对比耗时中位数和波动，再用小数据集检查额外开销。',
+      ],
+      check: '搜索「旅行」并对照原有结果顺序。给一条无关笔记加上「旅行」，再搜时应多出这条记录。',
+    },
+    en: {
+      title: 'Search 10,000 notes without typing lag',
+      task: 'With 10,000 notes, typing in search stalls after each letter. Find the cause and shorten the wait between typing and seeing results.',
+      keep: 'Keep search scope, result order and counts intact. Edited text must become searchable immediately.',
+      steps: [
+        'On one device, search the same 10,000 notes for “travel” repeatedly. Record time to results and matching IDs.',
+        'Time text processing, filtering, sorting and drawing the list separately to find what blocks display.',
+        'If repeated text processing dominates, precompute the searchable text and update it on edit.',
+        'Compare median times and variation under the same conditions. Check overhead on a smaller set too.',
+      ],
+      check: 'Search for “travel” and compare the sequence with the original results. Add “travel” to an unrelated note. The next search should include that extra note.',
+    },
+  },
+  creative: {
+    zh: {
+      title: '亲手连出星座的贺卡',
+      task: '做一张星空贺卡。手指划过星星时连线，松开后点亮星座，还能清空重画。',
+      keep: '鼠标、触屏和键盘都能完成。开启减少动态效果时直接显示亮起的星座，不自动对外发送。',
+      steps: [
+        '用一颗亮星提示起点，依次展示等待、划过、松手点亮和重画四个画面。',
+        '让划过的星星依次连线，松手保留图案，点「重画」清空路径。',
+        '触到星星立即高亮。键盘可逐颗选星，再确认完成这次连线。',
+        '在手机上试中途松手和旋转屏幕，检查重画后是否残留旧线，再整理分享方法。',
+      ],
+      check: '连三颗星后松手，应出现两段亮线。连续重画两次，最后一幅图只保留最后一次的线条。',
+    },
+    en: {
+      title: 'Draw a constellation on a greeting card',
+      task: 'Make a starry greeting card. Drag across stars to join them, release to light up the constellation and clear it to draw again.',
+      keep: 'Support touch, mouse and keyboard. With reduced motion, show the lit pattern immediately. Do not send the card automatically.',
+      steps: [
+        'Mark the starting point with a bright star. Sketch the idle, drag, release and redraw states.',
+        'Connect stars in the order touched. Keep the path on release and clear it on Redraw.',
+        'Highlight a star as soon as it is touched. Let keyboard users choose stars and confirm the path.',
+        'Try interrupting a touch and rotating a phone. Check for stray lines after a reset and explain how to share.',
+      ],
+      check: 'Join three stars and release. Two lines should light up. Redraw twice and check that only the last drawing remains.',
+    },
+  },
+  'web-design': {
+    zh: {
+      title: '带新手找到陶艺体验课',
+      task: '给陶艺工作室做体验课首页。让新手一眼看懂能做一只手捏杯、课程用时 90 分钟，并能查看可约场次。',
+      keep: '使用工作室提供的作品照和排期。没有预约入口时说明如何咨询，不显示虚假的预约成功提示。',
+      steps: [
+        '用「90 分钟，亲手做一只杯子」回答新手最关心的问题，主按钮写「查看场次」。',
+        '首屏用杯子近景配标题，手机上保留杯口和手捏纹理，按钮紧跟课程信息。',
+        '依次说明制作过程、烧制和取件安排，按钮跳到实际排期。',
+        '在手机和桌面检查照片、标题和场次入口，补齐没有空位时的说明。',
+      ],
+      check: '在手机上打开首页，应能找到作品和时长。点「查看场次」应看到排期或明确的咨询办法。',
+    },
+    en: {
+      title: 'Help beginners find a pottery class',
+      task: 'Build a studio homepage where beginners can see the cup they will shape by hand, the 90-minute duration and available sessions.',
+      keep: 'Use studio photos and schedules. If booking is unavailable, give contact instructions and avoid false confirmations.',
+      steps: [
+        'Lead with “Shape a cup by hand in 90 minutes” and a View sessions button.',
+        'Pair the headline with a close-up. Keep the rim and finger marks visible on phones and the button near the class details.',
+        'Explain shaping, firing and pickup in order. Link the button to the actual schedule.',
+        'Check the photo, headline and sessions link on mobile and desktop. Explain what to do when classes are full.',
+      ],
+      check: 'On a phone, find the cup and class duration. Tap View sessions to reach the schedule or clear contact instructions.',
+    },
+  },
+  'ui-redesign': {
+    zh: {
+      title: '从拥挤的订单页找出待处理订单',
+      task: '订单后台的筛选区占了大半屏。请根据现有截图调整布局，让客服能先看到待处理订单。',
+      keep: '保留已选筛选条件、列排序和批量操作。只改展示方式，不改订单状态。',
+      steps: [
+        '对照截图，标出首次看到订单前要经过的筛选项和重复说明。',
+        '先试一行常用筛选，把其余条件收到「更多筛选」，收起后显示生效条件。',
+        '突出待处理状态和订单号，统一日期、金额的对齐方式，给批量操作留出位置。',
+        '用同一批订单对照前后布局，复查筛选、排序和跨行选择。',
+      ],
+      check: '选「待处理」并按金额排序，收起筛选区后勾选两行。列表应保持原顺序，批量操作应显示选中两单。',
+    },
+    en: {
+      title: 'Find pending orders on a crowded screen',
+      task: 'Filters take up most of the order dashboard. Use the current screenshot to make pending orders easier for support staff to spot.',
+      keep: 'Preserve active filters, sorting and bulk actions. Leave order status data intact.',
+      steps: [
+        'Mark the filters and repeated instructions above the first visible order in the screenshot.',
+        'Try one row of common filters. Move the rest under More filters and keep active conditions visible when collapsed.',
+        'Emphasize pending status and order IDs. Align dates and amounts and leave room for bulk actions.',
+        'Compare both layouts with the same orders. Check filtering, sorting and selecting multiple rows.',
+      ],
+      check: 'Filter to Pending, sort by amount, collapse the filters and select two rows. The order should hold and bulk actions should show two selected.',
+    },
+  },
+  'ui-system': {
+    zh: {
+      title: '统一选课和报名页面',
+      task: '课程列表、详情和报名表的按钮样式各不相同。以详情页为准，统一字体、主色和按钮状态。',
+      keep: '列表每屏能看到的课程数不能减少。报名出错时，保留输入并指出哪一项要改。',
+      steps: [
+        '并排比较「查看课程」「立即报名」「提交报名」的字号、颜色和焦点样式。',
+        '把详情页的主色、字重和圆角记成共用规则，区分常规、聚焦和禁用状态。',
+        '先替换列表按钮，再替换表单按钮，原有跳转和校验逻辑各自保留。',
+        '保留三页同宽截图及错误状态示例，记录哪些场景可以用紧凑按钮。',
+      ],
+      check: '从课程列表进入详情，点「立即报名」后留空必填项并提交。三页主按钮风格应一致，表单应指出漏填项。',
+    },
+    en: {
+      title: 'Consistent buttons from course list to signup',
+      task: 'Buttons look different on the course list, course details and signup form. Use the details page to set type, color and button states.',
+      keep: 'Keep as many courses visible per screen. On form errors, retain typed values and identify the field to fix.',
+      steps: [
+        'Compare the font size, color and focus style of View course, Sign up and Submit side by side.',
+        'Share the details page color, weight and corner radius. Define default, focused and disabled states.',
+        'Update list buttons first and form buttons next. Keep existing navigation and validation behavior.',
+        'Save matching-width views of all three pages and a form error. Document when to use a compact button.',
+      ],
+      check: 'Open a course from the list and choose Sign up. Submit with one required field blank. Primary buttons should match and the form should flag the omission.',
+    },
+  },
+  'prompt-lab': {
+    zh: {
+      title: '把重画截图的经验写成提示词',
+      task: '回看把书架教程的模糊截图换成流程图的开发记录，提炼一条能给其他项目使用的提示词，再用记账教程试一次。',
+      keep: '去掉原项目路径和私人信息。图中只画资料能证实的步骤，缺少结果时先问清楚。',
+      steps: [
+        '找出返工原因，例如只重画按钮，却没画出点完以后发生了什么。',
+        '草稿要求先核对输入、操作和结果，再画成手机上能读清的三步图。',
+        '换成记账示例，核对「输入 28 元、保存、月支出增加 28 元」，再试一份缺少结果的材料。',
+        '把草稿、用法和反例一起存入提示词库，试搜「截图太糊」并核对复制内容。',
+      ],
+      check: '把提示词用于记账教程。图中应出现 28 元和月支出的变化，不应出现书架的星标或原项目路径。',
+    },
+    en: {
+      title: 'Turn a diagram fix into a reusable prompt',
+      task: 'Review how we replaced blurry bookshelf screenshots with a diagram. Write a reusable prompt and try it on an expense tracker tutorial.',
+      keep: 'Remove private details and project paths. Draw only supported steps and ask about missing outcomes.',
+      steps: [
+        'Identify what caused rework, such as showing a button without showing what changed after the click.',
+        'Draft instructions to confirm the input, action and result before drawing a three-step diagram legible on a phone.',
+        'Try entering $28, saving and seeing monthly spending rise by $28. Repeat with the outcome omitted.',
+        'Save the prompt, usage notes and failure case together. Search for “blurry screenshot” and check the copied text.',
+      ],
+      check: 'Try the prompt on the expense tutorial. The diagram should show $28 and its effect on the total, with no bookshelf stars or old project paths.',
+    },
+  },
+  roadmap: {
+    zh: {
+      title: '分两批修好家庭菜谱',
+      task: '菜谱网站刷新后收藏丢了，搜「土豆」也找不到「马铃薯」。请写进路线图，分两批修好这两个问题。',
+      keep: '保留旧收藏。菜单分享只记在以后再做的清单里，本轮不发布。',
+      steps: [
+        '分别复现收藏丢失和同义词漏搜，优先处理影响已有数据的收藏问题。',
+        '在路线图中给两个问题分别编号，写明每批的测试动作，另列以后再做的菜单分享。',
+        '先修复收藏保存和读取，再补全同义词匹配。每批单独记录改动和验证结果。',
+        '从同义词搜索走到收藏和刷新，检查旧数据，把未测项和下一步留给接手人。',
+      ],
+      check: '搜「土豆」，收藏搜到的「马铃薯炖牛肉」再刷新。打开收藏夹，新菜和原有收藏都应在。',
+    },
+    en: {
+      title: 'Two fixes for a family recipe site',
+      task: 'Recipe favorites disappear on refresh and searching for “aubergine” misses “eggplant.” Put both issues on a roadmap and fix them in two batches.',
+      keep: 'Preserve older favorites. Leave menu sharing in the backlog and keep this round local.',
+      steps: [
+        'Reproduce lost favorites and missed synonyms separately. Prioritize the issue affecting stored data.',
+        'Give each fix an ID and a test on the roadmap. List menu sharing separately for later.',
+        'Fix saving and loading favorites first, then add synonym matching. Record changes and test outcomes for each batch.',
+        'Test the full search, favorite and reload path. Check old data and leave untested items and next steps in the handoff.',
+      ],
+      check: 'Search for “aubergine,” save the eggplant stew result and reload. Favorites should include the stew and every previously saved recipe.',
+    },
+  },
+  bilingual: {
+    zh: {
+      title: '旅行清单切换语言不丢勾选',
+      task: '给旅行清单网站和使用说明增加英文版。默认简体中文，两版 README 都能直接打开对应语言的行李清单。',
+      keep: '切换时保留手写物品、勾选和未提交草稿。导出标题跟随界面语言，用户输入原样保留。',
+      steps: [
+        '把按钮和示例列入翻译范围，给物品保留固定编号，手写内容不翻译。',
+        '切换语言时让同一个清单继续显示，草稿与勾选状态共用一份记录。',
+        '让中英文说明互相链接，并分别直达对应语言的行李清单。',
+        '用同一份混合语言清单在手机和电脑上切换、刷新并导出，对照标题和条目。',
+      ],
+      check: '勾选「USB 充电线」，再输入「雨伞」但先不提交。切到英文后，勾选和草稿应都在，导出标题应为英文。',
+    },
+    en: {
+      title: 'Keep a packing list intact across languages',
+      task: 'Add English to my travel checklist and its guides. Default to Simplified Chinese. Each README should open the packing list in its own language.',
+      keep: 'Keep custom entries, check marks and unsaved drafts on language changes. Translate export headings and preserve user text.',
+      steps: [
+        'Translate controls and sample entries. Keep stable item IDs and preserve typed text.',
+        'Keep the current list open and share draft and check mark data across languages.',
+        'Cross-link the guides and link each one directly to the packing list in the matching language.',
+        'Switch languages, reload and export the same mixed-language list on mobile and desktop. Compare headings and entries.',
+      ],
+      check: 'Check “USB cable” and type “parapluie” without submitting. Switch to English. The check mark and draft should remain and export headings should be in English.',
+    },
+  },
+  showcase: {
+    zh: {
+      title: '让访客用两行书单试用表格工具',
+      task: '我的开源工具能把表格转成 Markdown。请改进 GitHub 仓库首页，让新访客用一份两行书单就能试出效果。',
+      keep: '中英文 README 都保留本地运行方法和许可说明。只用已核实的链接，不修改仓库设置。',
+      steps: [
+        '让首屏回答「粘贴表格后会得到什么」，选书名和状态两列作为示例。',
+        '给出《小王子》已读、《小岛》待读两行数据，说明粘贴位置和转换按钮。',
+        '把原表、转换动作和 Markdown 预览画在一张图里，给两种语言补上图片说明。',
+        '用未登录窗口从两版 README 分别试用，核对示例和结果，再找到反馈入口。',
+      ],
+      check: '从 README 复制书单并转换，把结果放进 Markdown 预览。应有两列、两行数据，每本书的状态都应对应。',
+    },
+    en: {
+      title: 'Try a table converter with two books',
+      task: 'My open-source tool turns tables into Markdown. Improve the GitHub README so a new visitor can try it with a two-row reading list.',
+      keep: 'Retain local setup and license information in both guides. Use verified links and leave repository settings alone.',
+      steps: [
+        'Show what pasting a table produces near the top of the page. Use Title and Status columns.',
+        'List The Little Prince as read and Little Island as to read. Show where to paste and which button converts the table.',
+        'Illustrate the source table, conversion and Markdown preview in one diagram. Provide alt text in both languages.',
+        'Try each guide while signed out, compare the example with the output and locate the feedback link.',
+      ],
+      check: 'Copy the sample table from the README and convert it. A Markdown preview should show two columns and two data rows with the right status for each book.',
+    },
+  },
+}

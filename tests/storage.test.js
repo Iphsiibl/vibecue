@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { createStore } from '../storage.js'
+import { createStore, resumeTarget } from '../storage.js'
+import { findItem, finishStep, newRound } from '../library.js'
 
 // Tabs share the backing store but keep independent in-memory drafts.
 function browser() {
@@ -13,6 +14,82 @@ function browser() {
   const tab = () => createStore(() => storage, message => warnings.push(message))
   return { tab, warnings, storage, items }
 }
+
+test('浏览空模板、查看旧步骤或切换轮次，不会挤掉最近实际推进的轮次和步骤', () => {
+  const { tab } = browser()
+  const store = tab()
+  const project = store.projectFor('debug')
+  const [first] = project.rounds
+  assert.equal(resumeTarget(store.data), undefined)
+  first.task = '修复重复保存'
+  store.markActivity('debug')
+  project.active = project.rounds.push(newRound('feature', '增加收藏开关')) - 1
+  const second = project.rounds[1]
+  finishStep(second)
+  store.markActivity('debug')
+  const target = resumeTarget(store.data)
+  assert.equal(target.id, 'debug')
+  assert.equal(target.index, 1)
+  assert.equal(target.step, 1)
+  second.index = 0
+  project.active = 0
+  store.remember('debug')
+  store.projectFor('mvp').rounds[0].index = 2
+  store.remember('mvp')
+  store.projectFor('single-mvp').rounds[0].task = '单条草稿'
+  store.markActivity('single-mvp')
+  store.remember('single-mvp')
+  assert.deepEqual(tab().data.recent, ['single-mvp', 'mvp', 'debug'])
+  assert.deepEqual(resumeTarget(tab().data), target)
+})
+
+test('已完成的任务和清空的草稿让位给上一个有效工作流，清除记录后无残留', () => {
+  const { tab } = browser()
+  const store = tab()
+  const draft = store.projectFor('mvp').rounds[0]
+  draft.editsEn = { 0:'Keep the local files' }
+  store.markActivity('mvp')
+  const current = store.projectFor('feature').rounds[0]
+  finishStep(current)
+  store.markActivity('feature')
+  assert.equal(resumeTarget(store.data).id, 'feature')
+  for (let i = 1; i < findItem('feature').steps.length; i++) finishStep(current)
+  store.markActivity('feature')
+  assert.equal(resumeTarget(store.data).id, 'mvp')
+  draft.editsEn[0] = '  '
+  store.markActivity('mvp')
+  assert.equal(resumeTarget(store.data), undefined)
+  draft.handoffs[0] = '修复排序'
+  store.markActivity('mvp')
+  store.save()
+  assert.equal(resumeTarget(tab().data).id, 'mvp')
+  store.clearData()
+  assert.equal(resumeTarget(tab().data), undefined)
+})
+
+test('升级前的旧草稿按原有记录推断顺序，之后仅浏览不会改变顺序', () => {
+  const { tab, storage } = browser()
+  const recent = newRound('debug', '修复重复保存')
+  finishStep(recent)
+  storage.setItem('vibecue.local.v1', JSON.stringify({
+    saved: [], recent: ['ui', 'debug', 'mvp'],
+    work: {
+      mvp: { active: 0, rounds: [newRound('mvp','做书架')] },
+      debug: { active: 1, rounds: [recent,newRound('feature')] },
+      ui: { active: 0, rounds: [newRound('ui')] },
+    }
+  }))
+  const store = tab()
+  assert.equal(resumeTarget(store.data).id, 'debug')
+  assert.equal(resumeTarget(store.data).index, 0)
+  store.remember('mvp')
+  const reopened = tab()
+  assert.deepEqual(resumeTarget(reopened.data), resumeTarget(store.data))
+  reopened.data.work.mvp.rounds[0].notes = '只保存在本机'
+  reopened.markActivity('mvp')
+  reopened.save()
+  assert.equal(resumeTarget(tab().data).id, 'mvp')
+})
 
 test('浏览器默认预设与每轮选择分别保存，在其他标签写入收藏后仍保留，清除时一起移除', () => {
   const {tab} = browser()

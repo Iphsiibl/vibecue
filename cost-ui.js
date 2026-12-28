@@ -92,6 +92,9 @@ export function showCost(root) {
           <button id="cost-example">${t('填入示例','Try example')}</button>
           <button id="cost-reset">${t('重置','Reset')}</button>
         </div>
+        <label class="cost-field">${t('项目与估算目标 · 选填','Project and estimate goal · Optional')}
+          <input id="cost-task">
+        </label>
         <div class="cost-fields cost-settings">
           <label class="cost-field">${t('币种','Currency')}
             <select id="cost-currency">${currencies.map(c => `<option>${c}</option>`).join('')}</select>
@@ -125,6 +128,7 @@ export function showCost(root) {
     <p class="kit-info">${t('仅在本地估算。费用清单保留在当前标签页。复制前请移除来源中的私人信息。', 'Calculated locally. Expenses stay in this tab. Remove private details from sources before copying.')}</p>`
 
   const rows = find('#cost-rows')
+  const task = find('#cost-task')
   const budget = find('#cost-budget')
   const currency = find('#cost-currency')
   const preset = find('#cost-preset')
@@ -132,6 +136,7 @@ export function showCost(root) {
   function update(rebuild = false) {
     if (rebuild) {
       rows.innerHTML = draft.rows.map(rowForm).join('')
+      task.value = draft.task
       budget.value = draft.budget
       currency.value = draft.currency
       preset.value = draft.preset
@@ -156,7 +161,8 @@ export function showCost(root) {
   }
   update(true)
   function edit(target) {
-    if (target === budget) draft.budget = budget.value
+    if (target === task) draft.task = task.value
+    else if (target === budget) draft.budget = budget.value
     else if (target === currency) draft.currency = currency.value
     else if (target === preset) draft.preset = preset.value
     else {

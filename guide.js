@@ -35,6 +35,10 @@ export function guideBody() {
     </ol>
     <a class="primary guide-start" href="#start">${t('从第一条提示词开始', 'Create your first prompt')}${icon('arrow', 17)}</a>
     <div class="guide-topics">
+      ${topic(t('怎样用一句话找到模板？', 'How do I find a template for my request?'), t(
+        '在首页输入「给我的书单加一个只看收藏的开关」。按回车带入首条推荐，或点「自己选模板」。点「查看案例」可以先试用书架。想用自己的原话就点「用我的需求」，想照着示例练习就点「带入案例」。首页的「继续任务」会回到上次实际编辑或推进的步骤。',
+        'Type “Add a favorites-only toggle to my reading list” on the home page. Press Enter to use the first match or select Choose a template. Select Example to try the bookshelf, then Use my request or Use example. Resume returns to the last step you edited or advanced to.'
+      ))}
       ${topic(t('什么时候用工作流？', 'When should I use a workflow?'), t(
         '新建项目、修 Bug、加功能时，工作流会把任务拆成几步。目标已经明确，也可以「复制整套」。只想检查一段代码或补测试，选独立提示词。在<a href="#library">提示词库</a>按 <kbd>/</kbd> 搜索，点书签收藏常用条目。步骤里的灯泡提示仅供参考，不会一起复制。',
         'Workflows break building an app, fixing a bug, or adding a feature into steps. Use Copy all if the goal is clear. For a single review or test, choose a standalone prompt. In the <a href="#library">library</a>, press <kbd>/</kbd> to search and bookmark favorites. Lightbulb tips stay here when you copy.'
