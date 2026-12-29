@@ -145,7 +145,7 @@
 
 ## 导航与下一次开发
 
-[首页](https://iphsiibl.github.io/vibecue/)提供[新手起步](https://iphsiibl.github.io/vibecue/#start)、按四组整理的 17 种问题入口和「继续任务」。可以直接搜索「网页不好看」或[新手视角](https://iphsiibl.github.io/vibecue/#single-first-visit)。提示词库保留工作流与独立模板，[工具箱](https://iphsiibl.github.io/vibecue/#tools)按问题分组，[项目空间](https://iphsiibl.github.io/vibecue/#projects)支持保存快照、恢复记忆和载入历史轮次，[我的收藏](https://iphsiibl.github.io/vibecue/#saved)保留常用模板。项目记忆草稿只在当前标签页保留，需长期使用时请主动保存快照或导出文件。
+[首页](https://iphsiibl.github.io/vibecue/)提供[新手起步](https://iphsiibl.github.io/vibecue/#start)、「按问题找」和「继续任务」。可以直接搜索「网页不好看」或[新手视角](https://iphsiibl.github.io/vibecue/#single-first-visit)，也可以从「角色代入」选择[前端设计师](https://iphsiibl.github.io/vibecue/#single-design-tour)、[业务负责人](https://iphsiibl.github.io/vibecue/#single-business-demo)等六个角色，用 Computer Use 先体验、后优化。提示词库保留工作流与独立模板，[工具箱](https://iphsiibl.github.io/vibecue/#tools)按问题分组，[项目空间](https://iphsiibl.github.io/vibecue/#projects)支持保存快照、恢复记忆和载入历史轮次，[我的收藏](https://iphsiibl.github.io/vibecue/#saved)保留常用模板。项目记忆草稿只在当前标签页保留，需长期使用时请主动保存快照或导出文件。
 
 ### 可直接交给下一次会话的提示词
 

@@ -2,8 +2,8 @@
 export function readOnlyRoute(query) {
   const compact = query.replaceAll(' ','')
   const has = (zh,en) => zh.test(compact) || en.test(query)
-  const readOnly = has(/只读|(?:仅|只)(?:做|想|要|需要|想要)?(?:帮我)?(?:检查|验证|确认|核实|核对|复核|验收|审[查核]|评审|排查|分析|诊断|看看)|只想知道.{0,15}原因|(?:先|暂时)(?:别|不要|不)(?:修改|改动|改|动|修复|动手)(?!其他|别的)|(?:别|不要|不用|不许)(?:改|改动|修改|动)(?:代码|文件)/,
-    /\b(read[ -]only|(?:just|only) (?:want to |need to )?(?:review|check|inspect|verify|confirm|diagnose|validate|test)|(?:review|check|verification|verify|diagnosis) only|(?:don't|do not|without) (?:edit|change|modify|fix|touch|editing|changing|modifying|fixing)(?! (?:anything else|other|any other|the rest))|no (?:code )?(?:edits?|changes?|fixes))\b/)
+  const readOnly = has(/只读|(?:仅|只)(?:做|想|要|需要|想要)?(?:帮我)?(?:检查|验证|确认|核实|核对|复核|验收|审[查核]|评审|排查|分析|诊断|看看|走查|演示)|只想知道.{0,15}原因|(?:先|暂时)(?:别|不要|不)(?:修改|改动|改|动|修复|动手)(?!其他|别的)|(?:别|不要|不用|不许)(?:改|改动|修改|动)(?:代码|文件|项目)/,
+    /\b(read[ -]only|(?:just|only) (?:want to |need to )?(?:review|check|inspect|verify|confirm|diagnose|validate|test|demo|walk through)|(?:review|check|verification|verify|diagnosis|demo|walkthrough) only|(?:don't|do not|without) (?:edit|change|modify|fix|touch|editing|changing|modifying|fixing)(?! (?:anything else|other|any other|the rest))|no (?:code )?(?:edits?|changes?|fixes))\b/)
   const check = has(/检查|验证|复查|验收|确认|核对|核实|复核|是否|到底|真的|了吗|没改坏|有没有改坏/,
     /\b(verify|check|confirm|review|really|actually|double.check)\b/)
   const fixClaim = has(/(?:说|已|是否|是不是|真[的得]?|确认).{0,8}(?:修好|修复|改好|做好|做完)|修好.{0,6}(?:没|吗)/,
@@ -25,6 +25,17 @@ export function readOnlyRoute(query) {
 export function requestRoutes(query) {
   const compact = query.replaceAll(' ', '')
   const has = (zh, en) => zh.test(compact) || en.test(query)
+
+  // A walkthrough can mention a bug or a redesign as part of the scenario.
+  if (has(/作为|代入|扮演|视角.{2}|像.{1,12}一样|体验|走查|试用|演示|演练|computer-?use/,
+      /\b(act as|as an?|pretend|walkthrough|walk through|try out|demo|computer[ -]use)\b/)) {
+    if (has(/前端设计师|ui设计师|设计师视角/, /\b(front[ -]?end|ui) designer\b/)) return ['single-design-tour']
+    if (has(/业务负责人|业务链|业务流程|全公司演示/, /\b(business (owner|lead|demo)|company-wide demo|end-to-end demo)\b/)) return ['single-business-demo']
+    if (has(/一线运营|运营专员|运营人员/, /\b(frontline operations|operations (agent|specialist))\b/)) return ['single-ops-shift']
+    if (has(/客服专员|一线客服|客服视角|扮演客服|作为客服|像客服/, /\b(customer support|support (agent|specialist))\b/)) return ['single-support-recovery']
+    if (has(/键盘用户|只用键盘|不用鼠标/, /\b(keyboard[ -]only|keyboard user|without a mouse)\b/)) return ['single-keyboard']
+    if (has(/数据分析师|核对报表/, /\b(data analyst|reconcile reports)\b/)) return ['single-data-check']
+  }
 
   const deploy = has(/上线|部署|发布|线上|生产环境|域名/,
     /\b(deploy(?:ed|ing|ment)?|publish(?:ed|ing)?|live site|production|go live|hosting|github pages)\b/)

@@ -6,13 +6,13 @@
 
 Pick a task below and use the copy button on its code block. Add your goal and constraints above the prompt before sending it to your coding assistant. For a workflow, verify each step before moving on. Open any title in the app to customize the prompt and save progress.
 
-| [Workflows](#all-workflows) · 16 | [Standalone prompts](#all-prompts) · 43 |
+| [Workflows](#all-workflows) · 16 | [Standalone prompts](#all-prompts) · 49 |
 | --- | --- |
 | [Build an MVP from scratch](#mvp) · [Prototype an interaction](#creative) | [What goes in the first release?](#single-mvp) · [Which tools fit this project?](#single-stack) · [How should we store this data?](#single-model) · [Build a demo I can click through](#single-prototype) · [Find a memorable project name](#single-name) |
-| [Extend an existing app](#feature) · [Integrate an AI feature](#api) · [From user pain points to delivery](#roadmap) · [Localize a site and its docs](#bilingual) | [What could this feature affect?](#single-change) · [What happens when I click this?](#single-trace) · [Will the upgrade keep my data?](#single-migrate) · [Replace sample data with a live API](#single-api) · [Where do users get stuck?](#single-pain-points) · [Save this discussion as Markdown](#single-roadmap) |
-| [Find and fix a bug](#debug) · [Fix a performance bottleneck](#performance) | [Fix this bug](#single-debug) · [Why does this page feel slow?](#single-performance) · [Switching fast shows the previous item](#single-race) · [It works locally. Why did CI fail?](#single-ci) |
-| [Design a responsive page](#ui) · [Design a landing page](#web-design) · [Redesign an existing page](#ui-redesign) · [Unify a product’s UI](#ui-system) | [Make this page feel polished](#single-polish) · [Build the page in this image](#single-reference) · [Content gets cut off on mobile](#single-mobile) · [Did my click work?](#single-states) · [First-time user walkthrough](#single-first-visit) · [Give text room to breathe](#single-spacing) · [Make the main button stand out](#single-color) · [Make the next step obvious on the homepage](#single-hero) · [Make images and icons feel consistent](#single-assets) · [Show whether an action worked](#single-motion) · [Help me spot exceptions in this dashboard](#single-dashboard) · [Fix a long form that loses my input](#single-form) · [Why does this page feel generic?](#single-ui-review) · [Turn a blurry README screenshot into a diagram](#single-diagram) · [Make hard-to-find features easier to reach](#single-navigation) · [Declutter the page and keep every feature](#single-ui-minimal) |
-| [Refactor in small steps](#refactor) · [Turn project history into prompts](#prompt-lab) | [Test the cases most likely to fail](#single-tests) · [Did the fix break anything else?](#single-review) · [Make this code easier to change](#single-refactor) · [Where should I look in the code?](#single-context) · [Save what worked as a reusable prompt](#single-extract) |
+| [Extend an existing app](#feature) · [Integrate an AI feature](#api) · [From user pain points to delivery](#roadmap) · [Localize a site and its docs](#bilingual) | [What could this feature affect?](#single-change) · [What happens when I click this?](#single-trace) · [Will the upgrade keep my data?](#single-migrate) · [Replace sample data with a live API](#single-api) · [Demo the full process as the business lead](#single-business-demo) · [Work a queue as an operations specialist](#single-ops-shift) · [Where do users get stuck?](#single-pain-points) · [Save this discussion as Markdown](#single-roadmap) |
+| [Find and fix a bug](#debug) · [Fix a performance bottleneck](#performance) | [Fix this bug](#single-debug) · [Why does this page feel slow?](#single-performance) · [Switching fast shows the previous item](#single-race) · [It works locally. Why did CI fail?](#single-ci) · [Trace a submission as a support agent](#single-support-recovery) |
+| [Design a responsive page](#ui) · [Design a landing page](#web-design) · [Redesign an existing page](#ui-redesign) · [Unify a product’s UI](#ui-system) | [Make this page feel polished](#single-polish) · [Build the page in this image](#single-reference) · [Content gets cut off on mobile](#single-mobile) · [Did my click work?](#single-states) · [First-time user walkthrough](#single-first-visit) · [Review every page as a front-end designer](#single-design-tour) · [Can a keyboard user finish the task?](#single-keyboard) · [Give text room to breathe](#single-spacing) · [Make the main button stand out](#single-color) · [Make the next step obvious on the homepage](#single-hero) · [Make images and icons feel consistent](#single-assets) · [Show whether an action worked](#single-motion) · [Help me spot exceptions in this dashboard](#single-dashboard) · [Fix a long form that loses my input](#single-form) · [Why does this page feel generic?](#single-ui-review) · [Turn a blurry README screenshot into a diagram](#single-diagram) · [Make hard-to-find features easier to reach](#single-navigation) · [Declutter the page and keep every feature](#single-ui-minimal) |
+| [Refactor in small steps](#refactor) · [Turn project history into prompts](#prompt-lab) | [Test the cases most likely to fail](#single-tests) · [Did the fix break anything else?](#single-review) · [Make this code easier to change](#single-refactor) · [Where should I look in the code?](#single-context) · [Reconcile reports as a data analyst](#single-data-check) · [Save what worked as a reusable prompt](#single-extract) |
 | [Deploy a static site](#release) · [Make a GitHub project easy to try](#showcase) | [Continue in a new chat](#single-handoff) · [Help newcomers run the project](#single-readme) · [Is this ready to launch?](#single-release) · [Write release notes for users](#single-changelog) · [Put my project on GitHub for the first time](#single-github-start) · [Commit each change after it passes](#single-checkpoints) · [Shorten the README and get readers started](#single-readme-minimal) |
 
 <a name="all-workflows"></a>
@@ -1327,6 +1327,138 @@ Start at the homepage in a clean browser session as a first-time user. Follow th
 Fix blockers, lost input, and unclear feedback. Keep the design consistent and remove unnecessary steps first. For copy actions, paste into a blank local text field. Verify the content is ready to use, retains the goal, and excludes unrelated examples.
 
 Repeat the original path on desktop and mobile in supported languages. Report the obstacles, before-and-after results, and untested pages. Check and commit independent fixes in batches. Push to the designated GitHub repository or deploy only with permission for each action. If deployed, verify the live result.
+```
+
+[↑ Back to index](#index)
+
+<a name="single-design-tour"></a>
+
+### [Review every page as a front-end designer ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-design-tour)
+
+Check what draws the eye and where to click next. Fix recurring issues after the tour.
+
+**Example task** · Try the bookshelf homepage, search results, details, and favorites. Does a long title push the favorite button off a phone screen?
+
+> Use this when individual pages look good but people have to find the same action all over again.
+
+```text
+You’re the senior front-end designer responsible for the whole product experience. Use type, space, and color to guide the eye. List every page from the navigation and routes. Add secondary entry points and dialogs as you discover them. Operate the interface with computer-use. Try any authorized feature locally or in an approved test environment. Use test data and simulate payments, outbound messages, deletions, and publishing.
+
+Try the main action on each page at desktop and phone widths. Compare what catches your eye first with what the user needs to do. Is the next step clear? Can you tell what happened afterward? Compare button placement, styling, and feedback across pages. Try long text, empty lists, and recovery from errors. Save redacted screenshots or quote the relevant interface text.
+
+Stay in character and leave the project unchanged throughout the walkthrough. Log the entry point, action, expected and actual results, and impact of each issue. If blocked, note why and try other paths. If you cannot use the interface, explain what you need. Only fix issues you observed directly.
+
+After the full tour, fix blocked actions, misleading controls, and recurring inconsistencies first. Then refine type sizes, spacing, and contrast. Reuse existing components and preserve the brand and business logic. List matters of taste separately. Repeat the paths with the same data and viewport sizes. Show before-and-after comparisons and list pages covered and gaps.
+```
+
+[↑ Back to index](#index)
+
+<a name="single-business-demo"></a>
+
+### [Demo the full process as the business lead ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-business-demo)
+
+Follow one case across teams and show the whole company who acts next and where the result appears.
+
+**Example task** · Rehearse a leave request for the all-hands. A manager sends it back, the employee adds details, the manager approves it, and both can find the outcome.
+
+> Rehearse before a presentation. The assistant narrates the demo, fixes issues afterward, and leaves a script you can reuse.
+
+```text
+You’re the business lead rehearsing a company-wide demo of this project. Open with one sentence about who needs help, what they struggle with, and what everyone will see by the end. Operate the interface with computer-use. Try any authorized feature locally or in an approved test environment. Use test data and simulate payments, outbound messages, deletions, and publishing.
+
+Follow one test case through the core business process from the initial request to delivery and finding the outcome again. Narrate each key action for nontechnical colleagues. Explain who acts, what changes on screen, and who takes over. Check each handoff from the receiving role with authorized access. Also demonstrate recovery from a returned request, cancellation, or failure the product supports.
+
+Stay in character and leave the project unchanged throughout the walkthrough. Log the entry point, action, expected and actual results, and impact of each issue. If blocked, note why and try other paths. If you cannot use the interface, explain what you need. Only fix issues you observed directly.
+
+Only after the presentation, fix confirmed gaps in order of impact, such as a submitted request missing from the next person’s queue. Flag unclear rules and preserve approval policies and permissions. Run the same demo again. Give me a short script pairing each action with a spoken line and a visible result. Separately list before-and-after findings and any steps you could not demonstrate.
+```
+
+[↑ Back to index](#index)
+
+<a name="single-ops-shift"></a>
+
+### [Work a queue as an operations specialist ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-ops-shift)
+
+Work through five items and count repeated filters, lost places, and duplicate typing.
+
+**Example task** · On page two, find five submissions due today. Review four and leave one for follow-up. Can I pick up where I left off each time?
+
+> For repetitive admin work. Compare the actual steps needed to handle the same batch before and after.
+
+```text
+You’re an operations specialist on shift. Work through five similar items in a queue without missing any or changing the wrong one. Operate the interface with computer-use. Try any authorized feature locally or in an approved test environment. Use test data and simulate payments, outbound messages, deletions, and publishing.
+
+Choose a frequent task in this product and write down the five IDs and their target states. Filter, open, process, and return as usual. Skip one item for later. Leave the queue midway and come back to find the next item. Count clicks, repeated entries, and times you have to find your place again.
+
+Stay in character and leave the project unchanged throughout the walkthrough. Log the entry point, action, expected and actual results, and impact of each issue. If blocked, note why and try other paths. If you cannot use the interface, explain what you need. Only fix issues you observed directly.
+
+After the entire batch, reduce the most costly repeated steps. Keep necessary checks, confirmations, and permissions. Restore the same test conditions and repeat the batch. Compare counts and check each final state, including the skipped item. Report steps saved, unintended changes, and untested cases.
+```
+
+[↑ Back to index](#index)
+
+<a name="single-support-recovery"></a>
+
+### [Trace a submission as a support agent ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-support-recovery)
+
+Help someone find out whether a submission worked before deciding if a retry is safe.
+
+**Example task** · I closed the page right after registering for an event. How can I tell if I have a spot without signing up twice?
+
+> For situations where a user cannot tell what happened and worries a second click will create a duplicate.
+
+```text
+You’re a support agent. A user asks, “I left the page right after submitting. Should I click again?” Choose the corresponding action in this product. Operate the interface with computer-use. Try any authorized feature locally or in an approved test environment. Use test data and simulate payments, outbound messages, deletions, and publishing.
+
+Submit successfully once. Note an ID or detail that identifies this attempt. Leave, return, and find the result using only cues available to the user. With a separate sample, try a submission that clearly fails and see how to correct it and continue. When the outcome is uncertain, look for the original record before retrying.
+
+Stay in character and leave the project unchanged throughout the walkthrough. Log the entry point, action, expected and actual results, and impact of each issue. If blocked, note why and try other paths. If you cannot use the interface, explain what you need. Only fix issues you observed directly.
+
+After both cases, fix the most confusing feedback or cause of duplicate submissions you observed. Repeat the paths. Check that the success case produced exactly one record and that a failed attempt retains input and allows a safe retry. Report before-and-after results and gaps. Draft a short reply explaining where to check, when to retry, and when to ask for help. Leave it unsent.
+```
+
+[↑ Back to index](#index)
+
+<a name="single-keyboard"></a>
+
+### [Can a keyboard user finish the task? ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-keyboard)
+
+Leave the mouse aside. Check visible focus, dialog exits, and where focus returns.
+
+**Example task** · Choose an event, open registration, correct a missing field, and submit by keyboard. Can I continue to the next event after closing the dialog?
+
+> Useful for custom controls, forms, and dialogs. Keyboard checks cover one aspect of accessibility.
+
+```text
+You rely entirely on the keyboard. Pick a common task in this product and go from the entry point to a result you can confirm. Operate the interface with computer-use. Try any authorized feature locally or in an approved test environment. Use test data and simulate payments, outbound messages, deletions, and publishing.
+
+Move forward and backward with Tab and Shift+Tab. Use arrow keys, Enter, Space, and Esc. Check focus visibility and order at each step. Correct an error in a form where available. Open, cancel, and reopen any dialogs. Note the last keys and focus position before each obstacle. Keep the test keyboard-only, without mouse or script shortcuts.
+
+Stay in character and leave the project unchanged throughout the walkthrough. Log the entry point, action, expected and actual results, and impact of each issue. If blocked, note why and try other paths. If you cannot use the interface, explain what you need. Only fix issues you observed directly.
+
+After the walkthrough, fix unreachable controls, traps, and lost focus first. Prefer native controls. Retry the same key sequence, then check reverse navigation and where focus lands after a dialog closes. Report the shortest sequence to reproduce each issue, focus before and after, whether you finished the task, and any gaps.
+```
+
+[↑ Back to index](#index)
+
+<a name="single-data-check"></a>
+
+### [Reconcile reports as a data analyst ↗](https://iphsiibl.github.io/vibecue/?lang=en#single-data-check)
+
+Use a small sample you can count by hand to find which filter causes a mismatch.
+
+**Example task** · Three people registered today and one of them canceled. One more registered yesterday. Today’s active count, details, and export should all show two people.
+
+> Use when a dashboard total differs from the list. Check what each figure counts before treating the difference as an error.
+
+```text
+You’re a data analyst explaining a report to your team. Choose a key metric with underlying records. Confirm what it counts, the time range, eligible statuses, and how duplicates are handled. Operate the interface with computer-use. Try any authorized feature locally or in an approved test environment. Use test data and simulate payments, outbound messages, deletions, and publishing.
+
+Prepare a few identifiable samples including one just outside the range and another with a different status. Work out the expected IDs and total by hand. Change one filter at a time. Compare the summary, details across all pages, and any existing export. At the first discrepancy, identify the extra or missing records.
+
+Stay in character and leave the project unchanged throughout the walkthrough. Log the entry point, action, expected and actual results, and impact of each issue. If blocked, note why and try other paths. If you cannot use the interface, explain what you need. Only fix issues you observed directly.
+
+After reconciliation, fix calculations or displays that contradict confirmed rules. Explain any intentional differences in what the views count and preserve them. Rerun the original samples, then change one status and retest. For each filter, report the expected value and actual values before and after, open questions, and gaps.
 ```
 
 [↑ Back to index](#index)

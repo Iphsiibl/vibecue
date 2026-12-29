@@ -11,6 +11,10 @@ SINGLES = (
     'single-name', 'single-pain-points', 'single-roadmap', 'single-checkpoints',
     'single-diagram', 'single-navigation', 'single-extract', 'single-github-start',
 )
+ROLES = (
+    'single-design-tour', 'single-business-demo', 'single-ops-shift',
+    'single-support-recovery', 'single-keyboard', 'single-data-check',
+)
 
 
 def check_lessons(browser, base, width, height, english):
@@ -45,6 +49,25 @@ def check_lessons(browser, base, width, height, english):
         localized(result)
         return result
 
+    loc('#search').fill('Computer Use' if english else '角色代入')
+    expect(loc('#results [data-copy]')).to_have_count(len(ROLES))
+    expect(loc('#results [data-include-task]')).to_have_count(0)
+    for key in ROLES:
+        title = loc(f'#results a[href="#{key}"]').inner_text().strip()
+        click(f'#results [data-copy="{key}"]')
+        original = page.evaluate('window.copied')
+        assert 'computer-use' in original, key
+        loc('#jump-situation').select_option(key)
+        expect(page).to_have_url(url + '#' + key)
+        expect(loc('#panel-title')).to_have_text(title)
+        expect(loc('#task')).to_have_value('')
+        expect(loc('#body-text')).to_have_value(original)
+        check_panel()
+        click('[data-action=example]')
+        assert copied('copy').endswith(original)
+        click('[data-action=close]')
+        expect(page).to_have_url(url + '#library')
+    click('#clear')
     loc('#jump-situation').select_option('prompt-lab')
     expect(page).to_have_url(url + '#prompt-lab')
     click('[data-action=close]')

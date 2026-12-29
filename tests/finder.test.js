@@ -28,6 +28,47 @@ test('unrelated words and empty searches produce no shortcuts', () => {
   for (const q of ['','  ','digital','breakfast','不存在的工作流','<img src=x>','build a happy home','blank','get']) assert.deepEqual(suggestions(q),[])
 })
 
+test('role names navigate without starting a task and shared tags leave the full group visible', () => {
+  for (const [id,...terms] of [
+    ['single-design-tour','前端设计师','front-end designer','全站视觉走查'],
+    ['single-business-demo','业务负责人','business owner','业务链'],
+    ['single-ops-shift','一线运营','operations specialist','连续处理待办'],
+    ['single-support-recovery','客服专员','support agent','找回提交结果'],
+    ['single-keyboard','键盘用户','keyboard user','keyboard accessibility'],
+    ['single-data-check','数据分析师','data analyst','报表核对'],
+  ]) {
+    for (const term of terms) {
+      assert.equal(suggestions(term)[0]?.id,id,term)
+      assert.equal(isTaskQuery(term),false,term)
+    }
+  }
+  for (const term of ['角色代入','代入角色','computer-use','Computer Use']) {
+    assert.deepEqual(suggestions(term),[],term)
+    assert.equal(isTaskQuery(term),false,term)
+  }
+})
+
+test('a requested role takes precedence over incidental actions during a walkthrough', () => {
+  for (const [id,...queries] of [
+    ['single-design-tour','作为专业的前端设计师，请用 computer-use 把所有页面体验一遍，问题先记下来，等体验结束再优化网站。','As a front-end designer, review every page before improving the UI.'],
+    ['single-business-demo','作为项目的业务负责人，向整个公司演示这个项目，用 computer-use 完整展示业务链，发现业务问题先记下来，讲演结束再优化。','Use Computer Use to give a company-wide demo.'],
+    ['single-ops-shift','从一线运营视角连续处理五条待办'],
+    ['single-support-recovery','扮演客服专员，复现提交失败后重试的场景'],
+    ['single-keyboard','Walk through the checkout as a keyboard user and verify focus.'],
+    ['single-data-check','像数据分析师一样核对报表和明细'],
+  ]) {
+    for (const query of queries) {
+      assert.equal(suggestions(query)[0]?.id,id,query)
+      assert.equal(isTaskQuery(query),true,query)
+    }
+  }
+  assert.deepEqual(suggestions('以前端设计师视角只检查布局，先别改').map(hit=>hit.id),['single-ui-review'])
+  assert.deepEqual(suggestions('作为业务负责人只演示业务链').map(hit=>hit.id),['single-review'])
+  assert.deepEqual(suggestions('Business demo only').map(hit=>hit.id),['single-review'])
+  assert.deepEqual(suggestions('As a data analyst, just verify the report.').map(hit=>hit.id),['single-review'])
+  assert.equal(suggestions('体验客服系统时出现白屏')[0]?.id,'single-debug')
+})
+
 test('spelling mistakes only fall back to close long keywords', () => {
   for (const input of ['peformance','performnace','performence','performancee']) {
     assert.equal(suggestions(input)[0]?.id,'performance',input)

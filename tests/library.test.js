@@ -120,6 +120,23 @@ test('检索支持全角、大小写、多个关键词取交集，并结合分�
   }
 })
 
+test('按角色代入或 Computer Use 找到整组独立提示词，也能叠加角色名', () => {
+  const roles = [
+    'single-design-tour', 'single-business-demo', 'single-ops-shift',
+    'single-support-recovery', 'single-keyboard', 'single-data-check',
+  ]
+  for (const query of ['角色代入', '代入角色', 'Role play', 'role-play', 'Computer Use', 'computer-use']) {
+    assert.deepEqual(ids({ query }), roles, query)
+  }
+  assert.deepEqual(ids({ query: 'Computer Use 业务负责人' }), ['single-business-demo'])
+  for (const id of roles) {
+    const text = compose(newRound(id))
+    assert.match(text, /computer-use/)
+    assert.match(text, /只记录问题，不改项目/)
+    assert.ok(!text.includes(findItem(id).example))
+  }
+})
+
 test('收藏顺序、最近使用和按名称排序互不污染，未使用条目保留原顺序', () => {
   const original = library.map(item => item.id)
   assert.deepEqual(ids({ page: 'saved' }), history.saved)

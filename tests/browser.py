@@ -9,6 +9,7 @@ from playwright.sync_api import sync_playwright, expect
 ROOT = Path(__file__).resolve().parents[1]
 BASE = os.environ.get('VIBECUE_URL')
 CHANNEL = os.environ.get('BROWSER_CHANNEL', 'msedge' if os.name == 'nt' else 'chromium')
+SINGLE_COUNT = 49
 
 
 class TestServer(ThreadingHTTPServer):
@@ -67,7 +68,7 @@ def check_page(browser, base, width=1366, height=820, english=False):
     expect(loc('#results')).to_have_class('results list')
     expect(loc('.card .number').first).to_have_text('01')
     expect(loc('[data-kind=singles]')).to_have_attribute('aria-pressed', 'true')
-    expect(loc('#results [data-copy]')).to_have_count(43)
+    expect(loc('#results [data-copy]')).to_have_count(SINGLE_COUNT)
     expect(loc('#results [data-copy]').first).to_have_attribute('data-copy', 'single-debug')
     click('[data-kind=flows]')
     check_workflow_art()
@@ -90,7 +91,7 @@ def check_page(browser, base, width=1366, height=820, english=False):
     expect(loc('#sort')).to_have_value('default')
     page.reload(wait_until='networkidle')
     expect(loc('#results')).to_have_class('results grid')
-    expect(loc('#results [data-copy]')).to_have_count(43)
+    expect(loc('#results [data-copy]')).to_have_count(SINGLE_COUNT)
     click('[data-kind=flows]')
     check_workflow_art()
     click('#filter-toggle')
@@ -184,7 +185,7 @@ def check_page(browser, base, width=1366, height=820, english=False):
     assert '增加月度视图' in md and '只评估本地方案' in md
     close()
     click('[data-kind=singles]')
-    expect(loc('.card')).to_have_count(43)
+    expect(loc('.card')).to_have_count(SINGLE_COUNT)
     expect(loc('.card .flow-art')).to_have_count(0)
     click('[href="#single-mvp"]')
     fits()
@@ -311,7 +312,7 @@ def check_english(page, base, fits):
     assert whole in md and '- [x]' in md and '- [ ]' in md
     click('[data-action=close]')
     click('[data-kind=singles]')
-    expect(loc('.card')).to_have_count(43)
+    expect(loc('.card')).to_have_count(SINGLE_COUNT)
     english_ui()
     original = copied('[data-copy=single-mvp]')
     click('[href="#single-mvp"]')

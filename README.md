@@ -93,6 +93,24 @@
 </details>
 
 <details>
+<summary><strong>角色代入</strong>　让 AI 用 Computer Use 先体验，后优化</summary>
+
+在首页点 **按问题找 → 角色代入**，或搜索 **computer-use**。选一个角色，复制到能实际操作项目界面的编程助手中。助手会用测试数据走完任务，途中只记问题，结束后再修复，按原路径复测。
+
+| 选择角色 | 看哪一步 |
+| --- | --- |
+| [前端设计师](https://iphsiibl.github.io/vibecue/#single-design-tour) | 逐页试用桌面和窄屏界面，换页后还能一眼找到主操作吗？ |
+| [业务负责人](https://iphsiibl.github.io/vibecue/#single-business-demo) | 向全公司演示一笔业务，交接后双方都看得到结果吗？ |
+| [一线运营](https://iphsiibl.github.io/vibecue/#single-ops-shift) | 连续处理五条待办，哪一步总要重复做？ |
+| [客服专员](https://iphsiibl.github.io/vibecue/#single-support-recovery) | 提交后关了页面，怎样查结果、避免重复提交？ |
+| [键盘用户](https://iphsiibl.github.io/vibecue/#single-keyboard) | 不用鼠标能纠正错误、关闭弹窗并继续吗？ |
+| [数据分析师](https://iphsiibl.github.io/vibecue/#single-data-check) | 总数和明细不一致，究竟多算或漏算了哪条？ |
+
+换个角色时，把职责、具体任务和能证明完成的结果一起写进提示词。例如「你是图书管理员，试着把两本同名书中的第二本借出去。刷新后，第一本仍可借，第二本显示已借出。」
+
+</details>
+
+<details>
 <summary><strong>项目实战</strong>　规划、开发、开源与复盘</summary>
 
 **规划**
@@ -127,7 +145,7 @@
 <details>
 <summary><strong>提示词库与进度</strong>　复制、保存与分享</summary>
 
-- 目前有 16 套工作流、65 个步骤和 43 条独立提示词。
+- 目前有 16 套工作流、65 个步骤和 49 条独立提示词。
 - **复制原文** 只取模板。编辑后用 **预览全文** 核对内容再复制。
 - 切换语言会保留进度和输入。中英文正文的修改分别保存。
 - [项目空间](https://iphsiibl.github.io/vibecue/#projects)可以恢复已保存的快照。换设备前请导出 JSON。

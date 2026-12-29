@@ -20,7 +20,9 @@ for (const item of [...flows, ...singles, ...enFlows, ...enSingles]) {
 }
 
 export function selectItems({ page, query, category, sort }, { saved, recent }) {
-  const words = query.trim().split(/\s+/).map(normalize)
+  // Keep the two walkthrough tags together so “computer” and “use” cannot match unrelated sentences.
+  const terms = query.normalize('NFKC').replace(/\bcomputer\s+use\b/gi, 'computeruse').replace(/\brole[\s-]+play\b/gi, 'roleplay')
+  const words = terms.trim().split(/\s+/).map(normalize)
   const result = library.filter(item =>
     (page === 'library' || (page === 'saved' ? saved : recent).includes(item.id)) &&
     (category === '全部' || item.category === category) &&

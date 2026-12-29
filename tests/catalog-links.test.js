@@ -10,7 +10,10 @@ import { compose, exportRounds, finishStep, newRound } from '../library.js'
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8')
 const root = 'https://iphsiibl.github.io/vibecue/'
 const workflows = ['prompt-lab', 'roadmap', 'bilingual', 'showcase']
-const standalone = ['name', 'github-start', 'pain-points', 'roadmap', 'diagram', 'navigation', 'checkpoints', 'extract', 'readme-minimal', 'ui-minimal']
+const standalone = [
+  'name', 'github-start', 'pain-points', 'roadmap', 'diagram', 'navigation', 'checkpoints', 'extract', 'readme-minimal', 'ui-minimal',
+  'design-tour', 'business-demo', 'ops-shift', 'support-recovery', 'keyboard', 'data-check',
+]
   .map(name => 'single-' + name)
 
 test('both READMEs link to every project lesson in the right language', () => {

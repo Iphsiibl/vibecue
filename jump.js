@@ -19,6 +19,10 @@ const situations = [
     ['bilingual', t('想让网站和文档支持中英文', 'Add Chinese and English to the site and docs')],
     ['showcase', t('想让访客一看 GitHub 就能上手', 'Make my GitHub project easy to try')],
   ]],
+  [t('角色代入 · Computer Use', 'Role play · Computer Use'), [
+    'single-design-tour', 'single-business-demo', 'single-ops-shift',
+    'single-support-recovery', 'single-keyboard', 'single-data-check',
+  ].map(id => [id, findItem(id).title])],
   [t('与 AI 协作', 'Working with AI'), [
     ['rescue', t('同一个 Bug 总是修不好', 'My agent keeps missing the same bug')],
     ['restore', t('AI 改坏了功能，想恢复', 'I need to recover a broken feature')],

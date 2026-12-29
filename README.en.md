@@ -96,6 +96,24 @@ that match the search.
 </details>
 
 <details>
+<summary><strong>Role play</strong> · Try the product with Computer Use before fixing it</summary>
+
+Choose **Find by issue → Role play** on the homepage or search for **computer-use**. Copy a prompt into a coding assistant that can operate your interface. It works through a task with test data, logs issues along the way, then makes fixes and repeats the same steps.
+
+| Choose a role | What to check |
+| --- | --- |
+| [Front-end designer](https://iphsiibl.github.io/vibecue/?lang=en#single-design-tour) | Can you spot the main action on every page at desktop and phone widths? |
+| [Business lead](https://iphsiibl.github.io/vibecue/?lang=en#single-business-demo) | In a company-wide demo, can both sides see the result of a handoff? |
+| [Operations specialist](https://iphsiibl.github.io/vibecue/?lang=en#single-ops-shift) | Which steps keep repeating as you process five items? |
+| [Support agent](https://iphsiibl.github.io/vibecue/?lang=en#single-support-recovery) | Can users find their submission after closing the page and avoid duplicates? |
+| [Keyboard user](https://iphsiibl.github.io/vibecue/?lang=en#single-keyboard) | Can you correct an error, close a dialog, and continue without a mouse? |
+| [Data analyst](https://iphsiibl.github.io/vibecue/?lang=en#single-data-check) | Which missing or extra record explains a mismatch between the total and the details? |
+
+To adapt a prompt, give the new role a concrete task and a visible sign of success. For example, “You’re a librarian. Check out the second of two copies with the same title. After a refresh, the first should still be available and the second on loan.”
+
+</details>
+
+<details>
 <summary><strong>Project prompts</strong> · Plan to release</summary>
 
 **Plan**
@@ -130,7 +148,7 @@ that match the search.
 <details>
 <summary><strong>Library and progress</strong> · Save and share</summary>
 
-- The library includes 16 workflows, 65 steps, and 43 standalone prompts.
+- The library includes 16 workflows, 65 steps, and 49 standalone prompts.
 - **Copy original** copies the template. Use **Preview** to check your edits before copying.
 - Switching languages keeps your inputs and progress. Prompt edits are saved separately in each language.
 - Restore snapshots in [Projects](https://iphsiibl.github.io/vibecue/?lang=en#projects). Export JSON before switching devices.

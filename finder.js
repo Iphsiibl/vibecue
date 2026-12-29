@@ -7,6 +7,12 @@ import { requestRoutes, readOnlyRoute } from './data/intents.js'
 
 // Ordinary questions rarely include the exact name of a tool. Keep this index local.
 const entries = [
+  ['single-design-tour','前端设计师','Front-end designer','设计师视角|全站设计走查|全站视觉走查|ui设计师|frontend designer|front end designer|ui designer|site-wide design review'],
+  ['single-business-demo','业务负责人','Business owner','业务演示|业务链|演示业务流程|全公司演示|业务流程演示|business lead|business demo|end-to-end demo|company-wide demo'],
+  ['single-ops-shift','一线运营','Operations specialist','运营专员|运营人员|连续处理待办|批量处理待办|frontline operations|operations agent|process a queue'],
+  ['single-support-recovery','客服专员','Support agent','一线客服|客服视角|找回提交结果|客服排障|customer support|customer support agent|support specialist|submission recovery'],
+  ['single-keyboard','键盘用户','Keyboard user','只用键盘|键盘操作|键盘无障碍|键盘导航|不用鼠标|keyboard only|keyboard-only|keyboard navigation|keyboard accessibility|without a mouse'],
+  ['single-data-check','数据分析师','Data analyst','核对报表|报表核对|核对明细|报表与明细|报表和明细|报表对账|reconcile reports|report reconciliation|check report totals'],
   ['single-readme-minimal','精简 GitHub README','Simplify a GitHub README','精简readme|简化readme|极简readme|readme极简|readme排版|readme太挤|readme字太多|readme太长|readme太乱|readme太密|精简文档|示例编号|declutter my readme|declutter readme|simplify my readme|simplify readme|minimal readme|readme is too long|readme layout|crowded readme'],
   ['single-ui-minimal','精简网页，保留原有功能','Simplify a page without losing features','极简|精简网页|简化界面|保留原有功能|保留功能|减少视觉干扰|减少干扰|减少分心|呼吸感|页面留白|页面太挤|网页太挤|太拥挤|界面拥挤|网页太乱|reduce visual clutter|declutter my page|declutter the ui|busy page|too busy|breathing room|more whitespace|minimalism|minimalist redesign|keep all features'],
   ['prompt-lab','从开发记录提炼提示词','Turn project history into prompts','项目复盘|回顾项目|回顾开发过程|从对话提炼|提炼提示词|提示词工厂|整理提示词库|沉淀提示词|项目经验|project retrospective|project history|prompt library|prompt factory|extract prompts'],

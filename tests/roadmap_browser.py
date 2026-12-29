@@ -42,8 +42,8 @@ def check_roadmap(browser, base, width, height, english):
         return event.value.path().read_bytes()
 
     jump = loc('#jump-situation')
-    expect(jump.locator('optgroup')).to_have_count(4)
-    expect(jump.locator('option')).to_have_count(20)
+    expect(jump.locator('optgroup')).to_have_count(5)
+    expect(jump.locator('option')).to_have_count(26)
     for option in ('single-ui-minimal', 'single-readme-minimal'):
         expect(jump.locator(f'option[value="{option}"]')).to_have_count(1)
     jump.select_option('single-first-visit')
